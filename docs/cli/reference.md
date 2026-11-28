@@ -3696,7 +3696,6 @@ immichpy notifications update-notification [OPTIONS] {id}
 Example: 2024-01-01T00:00:00.000Z
 
 * `--unset <read-at>`: Set a field to null, repeat for several
-
 * `--help`: Show this message and exit.
 
 ### `immichpy notifications update-notifications`
@@ -3719,7 +3718,6 @@ immichpy notifications update-notifications [OPTIONS]
 Example: 2024-01-01T00:00:00.000Z
 
 * `--unset <read-at>`: Set a field to null, repeat for several
-
 * `--help`: Show this message and exit.
 
 ## `immichpy notifications-admin`
