@@ -26,6 +26,17 @@ The following directories contain auto-generated code and **must not be modified
 
 To run tests, run any of the `mise run test-*` tasks. Make sure all tests pass before submitting a pull request. To run End-to-End tests against a local server, replicate the CI workflow commands locally.
 
+## Immich release cycles
+
+An Immich release with release candidates runs as a cycle on the `immich-nextgen` branch. The sync bot opens it on the first rc of a new Immich major, or when you run the *Upstream Immich Sync* workflow with a minor rc tag. `main` keeps syncing stable releases.
+
+1. Merge every bot sync PR into the branch it targets. Don't merge a sync PR for the new Immich line into `main` before the cycle has ended.
+2. Target your own PRs at `immich-nextgen` if they need the new Immich API, otherwise at `main`.
+3. To publish a pre-release, run `mise run nextgen-release` (it asks for confirmation; `--yes` skips it).
+4. To end the cycle, once the final release is merged into `immich-nextgen`: run `mise run nextgen-catchup`, then squash-merge a PR from `immich-nextgen` into `main`. The branch is deleted on merge.
+
+`main` must be merged into `immich-nextgen` with a merge commit, so git records it as merged and the final squash only contains `immich-nextgen`'s own commits.
+
 ## Issues
 
 - **Immich API/spec problems** (missing/incorrect endpoints, schema issues, breaking API changes): open an issue in the [upstream Immich repository](https://github.com/immich-app/immich/issues).

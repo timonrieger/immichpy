@@ -96,6 +96,11 @@ build_command = """
 match = "main"
 prerelease = false
 
+[tool.semantic_release.branches.nextgen]
+match = "immich-nextgen"
+prerelease = true
+prerelease_token = "rc"
+
 [tool.semantic_release.branches.backport]
 match = "^backport-.+"
 prerelease = false

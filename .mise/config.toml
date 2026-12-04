@@ -90,3 +90,8 @@ run = [
     "git add -A",
     { task = "lint-fix" },
 ]
+
+[tasks.nextgen-release]
+description = "Publish a pre-release from immich-nextgen"
+confirm = "Publish an immichpy pre-release from immich-nextgen?"
+run = "gh workflow run cd.yml --ref immich-nextgen"
