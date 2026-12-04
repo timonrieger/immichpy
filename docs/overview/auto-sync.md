@@ -18,3 +18,9 @@ From the Immich OpenAPI spec, the project generates:
 ## Single source of truth
 
 The single source of truth is the upstream Immich OpenAPI spec: [immich-openapi-specs.json](https://github.com/immich-app/immich/blob/main/open-api/immich-openapi-specs.json)
+
+## Pre-releases
+
+Release candidates of the next Immich major are synced to the `immich-nextgen` branch and tested end-to-end against the matching Immich release candidate. Selected ones are published as pre-releases (for example `11.0.0rc1`).
+
+Pre-releases are only installed when requested explicitly, e.g. `pip install immichpy==11.0.0rc1` or `uv tool install --prerelease allow immichpy`.

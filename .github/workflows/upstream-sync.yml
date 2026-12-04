@@ -23,10 +23,16 @@ jobs:
   sync:
     runs-on: ubuntu-latest
 
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [main, immich-nextgen]
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
           persist-credentials: false
@@ -34,77 +40,86 @@ jobs:
       - name: Determine tag to sync
         id: tag_to_use
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$INPUT_TAG" != "latest" ]; then
-            echo "Using tag from workflow_dispatch input: $INPUT_TAG"
-            TAG="$INPUT_TAG"
+          # versionsort.suffix sorts v4.0.0-rc.N below v4.0.0
+          ALL_TAGS=$(git -c versionsort.suffix=-rc ls-remote --tags --refs --sort='-v:refname' https://github.com/immich-app/immich.git | sed -nE 's#.*refs/tags/(v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?)$#\1#p')
+          [ "$INPUT_TAG" = "latest" ] && INPUT_TAG=""
+          TAGS=${INPUT_TAG:-$ALL_TAGS}
+
+          MAIN_TAG=$(tr -d '[:space:]' < IMMICH-VERSION)
+          MAIN_MAJOR=${MAIN_TAG%%.*}
+          MAIN_MAJOR=${MAIN_MAJOR#v}
+          STORED_TAG=$MAIN_TAG
+          NEXTGEN_EXISTS=false
+          git rev-parse -q --verify origin/immich-nextgen > /dev/null && NEXTGEN_EXISTS=true
+
+          TAG=""
+          CREATE_BRANCH=false
+          if [ "$BRANCH" = "main" ]; then
+            # While a cycle is open, its final release (a tag that had rcs) belongs to nextgen
+            for T in $(echo "$TAGS" | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$'); do
+              [ "$T" = "$MAIN_TAG" ] && break
+              if [ "$NEXTGEN_EXISTS" = "true" ] && echo "$ALL_TAGS" | grep -q "^$T-rc\."; then
+                continue
+              fi
+              TAG="$T"
+              break
+            done
           else
-            echo "Fetching latest stable tag"
-            TAGS=$(git ls-remote --tags --sort='-v:refname' https://github.com/immich-app/immich.git | grep -E 'refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$' | head -1)
-            if [ -z "$TAGS" ]; then
-              exit 1
+            CANDIDATE=$(echo "$TAGS" | grep -E '^v[0-9]+\.[0-9]+\.0(-rc\.[0-9]+)?$' | head -1)
+            CANDIDATE_MAJOR=${CANDIDATE%%.*}
+            CANDIDATE_MAJOR=${CANDIDATE_MAJOR#v}
+            if [ "$NEXTGEN_EXISTS" = "true" ]; then
+              TAG="$CANDIDATE"
+              git switch "$BRANCH"
+              STORED_TAG=$(tr -d '[:space:]' < IMMICH-VERSION)
+            elif [[ "$CANDIDATE" == *-rc.* ]] && { [ "$CANDIDATE_MAJOR" -gt "$MAIN_MAJOR" ] || [ -n "$INPUT_TAG" ]; }; then
+              TAG="$CANDIDATE"
+              CREATE_BRANCH=true
             fi
-            TAG=$(echo "$TAGS" | sed 's/.*refs\/tags\///')
           fi
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+          SYNC_NEEDED=false
+          [ -n "$TAG" ] && [ "$TAG" != "$STORED_TAG" ] && SYNC_NEEDED=true
+          echo "Tag for $BRANCH: ${TAG:-none} (stored: $STORED_TAG, sync needed: $SYNC_NEEDED)"
+          {
+            echo "tag=$TAG"
+            echo "stored_tag=$STORED_TAG"
+            echo "sync_needed=$SYNC_NEEDED"
+            echo "create_branch=$CREATE_BRANCH"
+          } >> "$GITHUB_OUTPUT"
         env:
           INPUT_TAG: ${{ github.event.inputs.tag }}
-
-      - name: Read stored upstream tag
-        id: stored_tag
-        run: |
-          STATE_FILE="IMMICH-VERSION"
-          STORED_TAG=$(cat "$STATE_FILE" | tr -d '[:space:]')
-          echo "stored_tag=$STORED_TAG" >> "$GITHUB_OUTPUT"
-
-      - name: Check if sync is needed
-        id: check_sync
-        run: |
-          if [ "$TAG" = "$STORED_TAG" ]; then
-            echo "sync_needed=false" >> "$GITHUB_OUTPUT"
-            echo "No new tag: $TAG"
-            exit 0
-          fi
-
-          echo "sync_needed=true" >> "$GITHUB_OUTPUT"
-          echo "New tag found: $TAG (was $STORED_TAG)"
-        env:
-          TAG: ${{ steps.tag_to_use.outputs.tag }}
-          STORED_TAG: ${{ steps.stored_tag.outputs.stored_tag }}
+          BRANCH: ${{ matrix.branch }}
 
       - name: Check for breaking API changes
         id: oasdiff_breaking
-        if: steps.check_sync.outputs.sync_needed == 'true'
+        if: steps.tag_to_use.outputs.sync_needed == 'true'
         continue-on-error: true
         uses: oasdiff/oasdiff-action/breaking@9e56cf8b3aff7edb326d5767d3d23f96127e20c3 # v0.1.21
         with:
-          base: https://raw.githubusercontent.com/immich-app/immich/refs/tags/${{ steps.stored_tag.outputs.stored_tag }}/open-api/immich-openapi-specs.json
+          base: https://raw.githubusercontent.com/immich-app/immich/refs/tags/${{ steps.tag_to_use.outputs.stored_tag }}/open-api/immich-openapi-specs.json
           revision: https://raw.githubusercontent.com/immich-app/immich/refs/tags/${{ steps.tag_to_use.outputs.tag }}/open-api/immich-openapi-specs.json
           fail-on: ERR
           review: false
 
       - name: Generate API changelog
         id: oasdiff_changelog
-        if: steps.check_sync.outputs.sync_needed == 'true'
+        if: steps.tag_to_use.outputs.sync_needed == 'true'
         uses: oasdiff/oasdiff-action/changelog@9e56cf8b3aff7edb326d5767d3d23f96127e20c3 # v0.1.21
         with:
-          base: https://raw.githubusercontent.com/immich-app/immich/refs/tags/${{ steps.stored_tag.outputs.stored_tag }}/open-api/immich-openapi-specs.json
+          base: https://raw.githubusercontent.com/immich-app/immich/refs/tags/${{ steps.tag_to_use.outputs.stored_tag }}/open-api/immich-openapi-specs.json
           revision: https://raw.githubusercontent.com/immich-app/immich/refs/tags/${{ steps.tag_to_use.outputs.tag }}/open-api/immich-openapi-specs.json
           format: markdown
           review: false
 
       - name: Determine commit message type
         id: commit_msg
-        if: steps.check_sync.outputs.sync_needed == 'true'
+        if: steps.tag_to_use.outputs.sync_needed == 'true'
         run: |
           RELEASE_URL="https://github.com/immich-app/immich/releases/tag/$TAG"
 
-          # Remove 'v' prefix for comparison
-          LATEST_VERSION=$(echo "$TAG" | sed 's/^v//')
-          STORED_VERSION=$(echo "$STORED_TAG" | sed 's/^v//')
-
-          # Parse version components
-          IFS='.' read -r LATEST_MAJOR LATEST_MINOR LATEST_PATCH <<< "$LATEST_VERSION"
-          IFS='.' read -r STORED_MAJOR STORED_MINOR STORED_PATCH <<< "$STORED_VERSION"
+          IFS='.' read -r LATEST_MAJOR LATEST_MINOR _ <<< "${TAG#v}"
+          IFS='.' read -r STORED_MAJOR STORED_MINOR _ <<< "${STORED_TAG#v}"
 
           # Determine commit type based on semver diff or breaking changes
           if [ "$OASDIFF_BREAKING_OUTCOME" = "failure" ]; then
@@ -121,8 +136,6 @@ jobs:
             COMMIT_BODY=""
           fi
 
-          echo "commit_type=$COMMIT_TYPE" >> "$GITHUB_OUTPUT"
-
           # Build commit message
           COMMIT_MESSAGE="$COMMIT_TYPE: sync client to [Immich $TAG]($RELEASE_URL)"
           if [ -n "$COMMIT_BODY" ]; then
@@ -135,12 +148,12 @@ jobs:
           } >> "$GITHUB_OUTPUT"
         env:
           TAG: ${{ steps.tag_to_use.outputs.tag }}
-          STORED_TAG: ${{ steps.stored_tag.outputs.stored_tag }}
+          STORED_TAG: ${{ steps.tag_to_use.outputs.stored_tag }}
           OASDIFF_BREAKING_OUTCOME: ${{ steps.oasdiff_breaking.outcome }}
 
       - name: Compute PR branch name
         id: pr_branch
-        if: steps.check_sync.outputs.sync_needed == 'true'
+        if: steps.tag_to_use.outputs.sync_needed == 'true'
         run: |
           # keep it deterministic so create-pull-request can update the same PR
           echo "branch=automation/sync-${TAG}" >> "$GITHUB_OUTPUT"
@@ -148,23 +161,32 @@ jobs:
           TAG: ${{ steps.tag_to_use.outputs.tag }}
 
       - name: Install mise
+        if: steps.tag_to_use.outputs.sync_needed == 'true'
         uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d # v5.2.4
 
       - name: Generate client code
-        if: steps.check_sync.outputs.sync_needed == 'true'
+        if: steps.tag_to_use.outputs.sync_needed == 'true'
         env:
           IMMICH_OPENAPI_REF: ${{ steps.tag_to_use.outputs.tag }}
         run: mise run ci-gen
 
       - name: Update stored tag file
-        if: steps.check_sync.outputs.sync_needed == 'true'
+        if: steps.tag_to_use.outputs.sync_needed == 'true'
         run: |
           echo "$TAG" > IMMICH-VERSION
         env:
           TAG: ${{ steps.tag_to_use.outputs.tag }}
 
+      - name: Create nextgen branch
+        if: steps.tag_to_use.outputs.create_branch == 'true'
+        run: gh api "repos/$REPO/git/refs" -f ref="refs/heads/$BRANCH" -f sha="$(git rev-parse origin/main)"
+        env:
+          BRANCH: ${{ matrix.branch }}
+          GH_TOKEN: ${{ secrets.SYNC_PAT }}
+          REPO: ${{ github.repository }}
+
       - name: Create or update PR
-        if: steps.check_sync.outputs.sync_needed == 'true'
+        if: steps.tag_to_use.outputs.sync_needed == 'true'
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
         with:
           token: ${{ secrets.SYNC_PAT }}
@@ -172,10 +194,12 @@ jobs:
           committer: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
           assignees: timonrieger
           branch: ${{ steps.pr_branch.outputs.branch }}
-          base: main
+          base: ${{ matrix.branch }}
           title: Sync Immich ${{ steps.tag_to_use.outputs.tag }}
           body: |
             Automatically generated client for [Immich ${{ steps.tag_to_use.outputs.tag }}](https://github.com/immich-app/immich/releases/tag/${{ steps.tag_to_use.outputs.tag }}).
+
+            Diffed against [Immich ${{ steps.tag_to_use.outputs.stored_tag }}](https://github.com/immich-app/immich/releases/tag/${{ steps.tag_to_use.outputs.stored_tag }}).
 
             **Has Breaking Changes?** ${{ steps.oasdiff_breaking.outcome == 'failure' }}
 

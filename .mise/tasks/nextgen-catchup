@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+#MISE description="Merge main into immich-nextgen, regenerate against nextgen's Immich version, and push"
+set -euo pipefail
+
+GENERATED=(
+  IMMICH-VERSION
+  immichpy/client/generated/
+  immichpy/client/.openapi-generator/
+  immichpy/cli/commands/
+  docs/client/reference/
+  docs/cli/reference.md
+)
+
+[ -z "$(git status --porcelain)" ] || { echo "Working tree is not clean" >&2; exit 1; }
+
+git fetch origin
+git switch immich-nextgen
+git merge --ff-only origin/immich-nextgen
+git merge --no-commit --no-ff origin/main || true
+[ -f "$(git rev-parse --git-path MERGE_HEAD)" ] || { echo "Already up to date with main"; exit 0; }
+
+# Conflicts in generated files don't matter: ci-gen regenerates them below
+UNRESOLVED=()
+while read -r FILE; do
+  [ -n "$FILE" ] || continue
+  MATCH=false
+  for PREFIX in "${GENERATED[@]}"; do
+    [[ "$FILE" == "$PREFIX"* ]] && MATCH=true
+  done
+  if [ "$MATCH" = "true" ]; then
+    git checkout --ours -- "$FILE" 2> /dev/null || git rm -q -- "$FILE"
+  else
+    UNRESOLVED+=("$FILE")
+  fi
+done <<< "$(git diff --name-only --diff-filter=U)"
+
+if [ "${#UNRESOLVED[@]}" -gt 0 ]; then
+  printf 'Resolve by hand, then run `IMMICH_OPENAPI_REF=$(cat IMMICH-VERSION) mise run ci-gen` and commit:\n' >&2
+  printf '  %s\n' "${UNRESOLVED[@]}" >&2
+  exit 1
+fi
+
+git checkout HEAD -- IMMICH-VERSION
+IMMICH_OPENAPI_REF=$(tr -d '[:space:]' < IMMICH-VERSION) mise run ci-gen
+git add -A
+git commit --no-edit
+git push origin immich-nextgen

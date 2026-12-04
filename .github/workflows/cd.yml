@@ -2,9 +2,10 @@ name: Continuous Delivery
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, immich-nextgen]
   push:
-    branches: [main]
+    branches: [main, immich-nextgen]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -119,7 +120,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     needs: [lint, test, test-lowest, e2e-tests]
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: (github.ref == 'refs/heads/main' && github.event_name == 'push') || (github.ref == 'refs/heads/immich-nextgen' && github.event_name == 'workflow_dispatch')
     concurrency:
       group: ${{ github.workflow }}-release-${{ github.ref_name }}
       cancel-in-progress: false
@@ -146,6 +147,7 @@ jobs:
           directory: ./
           github_token: ${{ secrets.RELEASE_PAT }}
           changelog: false # github releases are sufficient
+          commit: ${{ github.ref_name == 'main' }} # nextgen pre-releases are tag-only, so nextgen never diverges in version files
 
       - name: Upload | Distribution Artifacts
         if: steps.release.outputs.released == 'true'
