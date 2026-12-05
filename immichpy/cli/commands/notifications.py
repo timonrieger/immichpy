@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from datetime import datetime
-from enum import Enum
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID
 
@@ -12,13 +10,12 @@ import typer
 if TYPE_CHECKING:
     from immichpy import AsyncClient
 
-from immichpy.cli.runtime import parse_datetime, print_response, run_command, set_nested
+from immichpy.cli.runtime import print_response, run_command, set_nested
 from immichpy.client.generated.models import (
     NotificationDeleteAllDto,
     NotificationLevel,
     NotificationType,
     NotificationUpdateAllDto,
-    NotificationUpdateDto,
 )
 
 app = typer.Typer(
@@ -60,6 +57,20 @@ def delete_notifications(
     kwargs["notification_delete_all_dto"] = notification_delete_all_dto
     client: AsyncClient = ctx.obj["client"]
     result = run_command(client.notifications.delete_notifications, ctx=ctx, **kwargs)
+    print_response(result, ctx=ctx)
+
+
+@app.command("get-apprise-tags", deprecated=False, rich_help_panel="API commands")
+def get_apprise_tags(
+    ctx: typer.Context,
+) -> None:
+    """Retrieve Apprise tags
+
+    [link=https://api.immich.app/endpoints/notifications/getAppriseTags]Immich API documentation[/link]
+    """
+    kwargs = {}
+    client: AsyncClient = ctx.obj["client"]
+    result = run_command(client.notifications.get_apprise_tags, ctx=ctx, **kwargs)
     print_response(result, ctx=ctx)
 
 
@@ -107,47 +118,20 @@ def get_notifications(
     print_response(result, ctx=ctx)
 
 
-class UpdateNotificationUnset(str, Enum):
-    READ_AT = "read-at"
-
-
 @app.command("update-notification", deprecated=False, rich_help_panel="API commands")
 def update_notification(
     ctx: typer.Context,
     id: UUID = typer.Argument(..., help=r""""""),
-    read_at: datetime | None = typer.Option(
-        None,
-        "--read-at",
-        help=r"""Date when notification was read
-
-Example: 2024-01-01T00:00:00.000Z""",
-        parser=parse_datetime,
-        metavar="<ISO 8601>",
-    ),
-    unset: list[UpdateNotificationUnset] = typer.Option(
-        [], "--unset", help="Set a field to null, repeat for several"
-    ),
 ) -> None:
     """Update a notification
 
     [link=https://api.immich.app/endpoints/notifications/updateNotification]Immich API documentation[/link]
     """
     kwargs = {}
-    json_data = {}
     kwargs["id"] = id
-    if read_at is not None:
-        set_nested(json_data, ["readAt"], read_at)
-    for field in unset:
-        set_nested(json_data, {"read-at": ["readAt"]}[field.value], None)
-    notification_update_dto = NotificationUpdateDto.model_validate(json_data)
-    kwargs["notification_update_dto"] = notification_update_dto
     client: AsyncClient = ctx.obj["client"]
     result = run_command(client.notifications.update_notification, ctx=ctx, **kwargs)
     print_response(result, ctx=ctx)
-
-
-class UpdateNotificationsUnset(str, Enum):
-    READ_AT = "read-at"
 
 
 @app.command("update-notifications", deprecated=False, rich_help_panel="API commands")
@@ -155,18 +139,6 @@ def update_notifications(
     ctx: typer.Context,
     ids: list[UUID] = typer.Option(
         ..., "--ids", help=r"""Notification IDs to update"""
-    ),
-    read_at: datetime | None = typer.Option(
-        None,
-        "--read-at",
-        help=r"""Date when notifications were read
-
-Example: 2024-01-01T00:00:00.000Z""",
-        parser=parse_datetime,
-        metavar="<ISO 8601>",
-    ),
-    unset: list[UpdateNotificationsUnset] = typer.Option(
-        [], "--unset", help="Set a field to null, repeat for several"
     ),
 ) -> None:
     """Update notifications
@@ -176,10 +148,6 @@ Example: 2024-01-01T00:00:00.000Z""",
     kwargs = {}
     json_data = {}
     set_nested(json_data, ["ids"], ids)
-    if read_at is not None:
-        set_nested(json_data, ["readAt"], read_at)
-    for field in unset:
-        set_nested(json_data, {"read-at": ["readAt"]}[field.value], None)
     notification_update_all_dto = NotificationUpdateAllDto.model_validate(json_data)
     kwargs["notification_update_all_dto"] = notification_update_all_dto
     client: AsyncClient = ctx.obj["client"]

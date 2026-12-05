@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from enum import Enum
 from pathlib import Path
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID
@@ -284,6 +283,35 @@ def update_my_preferences(
     albums_default_asset_order: AssetOrder | None = typer.Option(
         None, "--albums-default-asset-order", help=r"""Asset sort order"""
     ),
+    apprise_notifications_album_invite: Literal["true", "false"] | None = typer.Option(
+        None,
+        "--apprise-notifications-album-invite",
+        help=r"""Whether to receive Apprise notifications for album invites""",
+    ),
+    apprise_notifications_album_update: Literal["true", "false"] | None = typer.Option(
+        None,
+        "--apprise-notifications-album-update",
+        help=r"""Whether to receive Apprise notifications for album updates""",
+    ),
+    apprise_notifications_enabled: Literal["true", "false"] | None = typer.Option(
+        None,
+        "--apprise-notifications-enabled",
+        help=r"""Whether Apprise notifications are enabled""",
+    ),
+    apprise_notifications_tag: str | None = typer.Option(
+        None,
+        "--apprise-notifications-tag",
+        help=r"""Tag to notify in that configuration""",
+    ),
+    apprise_notifications_urls: list[str] | None = typer.Option(
+        None, "--apprise-notifications-urls", help=r"""Apprise URLs to notify"""
+    ),
+    apprise_notifications_use_server_config: Literal["true", "false"]
+    | None = typer.Option(
+        None,
+        "--apprise-notifications-use-server-config",
+        help=r"""Whether to notify through the Apprise configuration set by the administrator instead of the URLs""",
+    ),
     avatar_color: UserAvatarColor | None = typer.Option(
         None, "--avatar-color", help=r"""User avatar color"""
     ),
@@ -397,6 +425,38 @@ def update_my_preferences(
         set_nested(
             json_data, ["albums", "defaultAssetOrder"], albums_default_asset_order
         )
+    if apprise_notifications_album_invite is not None:
+        set_nested(
+            json_data,
+            ["appriseNotifications", "albumInvite"],
+            apprise_notifications_album_invite.lower() == "true",
+        )
+    if apprise_notifications_album_update is not None:
+        set_nested(
+            json_data,
+            ["appriseNotifications", "albumUpdate"],
+            apprise_notifications_album_update.lower() == "true",
+        )
+    if apprise_notifications_enabled is not None:
+        set_nested(
+            json_data,
+            ["appriseNotifications", "enabled"],
+            apprise_notifications_enabled.lower() == "true",
+        )
+    if apprise_notifications_tag is not None:
+        set_nested(
+            json_data, ["appriseNotifications", "tag"], apprise_notifications_tag
+        )
+    if apprise_notifications_urls is not None:
+        set_nested(
+            json_data, ["appriseNotifications", "urls"], apprise_notifications_urls
+        )
+    if apprise_notifications_use_server_config is not None:
+        set_nested(
+            json_data,
+            ["appriseNotifications", "useServerConfig"],
+            apprise_notifications_use_server_config.lower() == "true",
+        )
     if avatar_color is not None:
         set_nested(json_data, ["avatar", "color"], avatar_color)
     if cast_g_cast_enabled is not None:
@@ -502,26 +562,10 @@ def update_my_preferences(
     print_response(result, ctx=ctx)
 
 
-class UpdateMyUserUnset(str, Enum):
-    AVATAR_COLOR = "avatar-color"
-
-
 @app.command("update-my-user", deprecated=False, rich_help_panel="API commands")
 def update_my_user(
     ctx: typer.Context,
-    avatar_color: str | None = typer.Option(
-        None, "--avatar-color", help=r"""User avatar color"""
-    ),
     email: str | None = typer.Option(None, "--email", help=r"""User email"""),
-    name: str | None = typer.Option(None, "--name", help=r"""User name"""),
-    password: str | None = typer.Option(
-        None,
-        "--password",
-        help=r"""User password (deprecated, use change password endpoint)""",
-    ),
-    unset: list[UpdateMyUserUnset] = typer.Option(
-        [], "--unset", help="Set a field to null, repeat for several"
-    ),
 ) -> None:
     """Update current user
 
@@ -529,16 +573,8 @@ def update_my_user(
     """
     kwargs = {}
     json_data = {}
-    if avatar_color is not None:
-        set_nested(json_data, ["avatarColor"], avatar_color)
     if email is not None:
         set_nested(json_data, ["email"], email)
-    if name is not None:
-        set_nested(json_data, ["name"], name)
-    if password is not None:
-        set_nested(json_data, ["password"], password)
-    for field in unset:
-        set_nested(json_data, {"avatar-color": ["avatarColor"]}[field.value], None)
     user_update_me_dto = UserUpdateMeDto.model_validate(json_data)
     kwargs["user_update_me_dto"] = user_update_me_dto
     client: AsyncClient = ctx.obj["client"]

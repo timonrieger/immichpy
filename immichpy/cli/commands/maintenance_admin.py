@@ -66,11 +66,7 @@ def get_integrity_report(
         None, "--cursor", help=r"""Cursor for pagination"""
     ),
     limit: int | None = typer.Option(
-        None,
-        "--limit",
-        help=r"""Number of items per page""",
-        min=0,
-        max=9007199254740991,
+        None, "--limit", help=r"""Number of items per page""", max=9007199254740991
     ),
     type: IntegrityReport = typer.Option(..., "--type", help=r""""""),
 ) -> None:

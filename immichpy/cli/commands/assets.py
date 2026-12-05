@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from datetime import datetime
-from enum import Enum
 from pathlib import Path
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID
@@ -528,11 +527,6 @@ def run_asset_jobs(
     print_response(result, ctx=ctx)
 
 
-class UpdateAssetUnset(str, Enum):
-    LIVE_PHOTO_VIDEO_ID = "live-photo-video-id"
-    RATING = "rating"
-
-
 @app.command("update-asset", deprecated=False, rich_help_panel="API commands")
 def update_asset(
     ctx: typer.Context,
@@ -540,33 +534,17 @@ def update_asset(
     date_time_original: str | None = typer.Option(
         None, "--date-time-original", help=r"""Original date and time"""
     ),
-    description: str | None = typer.Option(
-        None, "--description", help=r"""Asset description"""
-    ),
     is_favorite: Literal["true", "false"] | None = typer.Option(
         None, "--is-favorite", help=r"""Mark as favorite"""
     ),
     latitude: float | None = typer.Option(
         None, "--latitude", help=r"""Latitude coordinate""", min=-90, max=90
     ),
-    live_photo_video_id: UUID | None = typer.Option(
-        None, "--live-photo-video-id", help=r"""Live photo video ID"""
-    ),
     longitude: float | None = typer.Option(
         None, "--longitude", help=r"""Longitude coordinate""", min=-180, max=180
     ),
-    rating: int | None = typer.Option(
-        None,
-        "--rating",
-        help=r"""Rating in range [1-5] (starred), -1 (rejected), or null (unrated)""",
-        min=-1,
-        max=5,
-    ),
     visibility: AssetVisibility | None = typer.Option(
         None, "--visibility", help=r"""Asset visibility"""
-    ),
-    unset: list[UpdateAssetUnset] = typer.Option(
-        [], "--unset", help="Set a field to null, repeat for several"
     ),
 ) -> None:
     """Update an asset
@@ -578,28 +556,14 @@ def update_asset(
     kwargs["id"] = id
     if date_time_original is not None:
         set_nested(json_data, ["dateTimeOriginal"], date_time_original)
-    if description is not None:
-        set_nested(json_data, ["description"], description)
     if is_favorite is not None:
         set_nested(json_data, ["isFavorite"], is_favorite.lower() == "true")
     if latitude is not None:
         set_nested(json_data, ["latitude"], latitude)
-    if live_photo_video_id is not None:
-        set_nested(json_data, ["livePhotoVideoId"], live_photo_video_id)
     if longitude is not None:
         set_nested(json_data, ["longitude"], longitude)
-    if rating is not None:
-        set_nested(json_data, ["rating"], rating)
     if visibility is not None:
         set_nested(json_data, ["visibility"], visibility)
-    for field in unset:
-        set_nested(
-            json_data,
-            {"live-photo-video-id": ["livePhotoVideoId"], "rating": ["rating"]}[
-                field.value
-            ],
-            None,
-        )
     update_asset_dto = UpdateAssetDto.model_validate(json_data)
     kwargs["update_asset_dto"] = update_asset_dto
     client: AsyncClient = ctx.obj["client"]
@@ -635,11 +599,6 @@ As a JSON string with keys: key (string), value (object)""",
     print_response(result, ctx=ctx)
 
 
-class UpdateAssetsUnset(str, Enum):
-    DUPLICATE_ID = "duplicate-id"
-    RATING = "rating"
-
-
 @app.command("update-assets", deprecated=False, rich_help_panel="API commands")
 def update_assets(
     ctx: typer.Context,
@@ -653,12 +612,6 @@ def update_assets(
         min=-9007199254740991,
         max=9007199254740991,
     ),
-    description: str | None = typer.Option(
-        None, "--description", help=r"""Asset description"""
-    ),
-    duplicate_id: str | None = typer.Option(
-        None, "--duplicate-id", help=r"""Duplicate ID"""
-    ),
     ids: list[UUID] = typer.Option(..., "--ids", help=r"""Asset IDs to update"""),
     is_favorite: Literal["true", "false"] | None = typer.Option(
         None, "--is-favorite", help=r"""Mark as favorite"""
@@ -669,21 +622,11 @@ def update_assets(
     longitude: float | None = typer.Option(
         None, "--longitude", help=r"""Longitude coordinate""", min=-180, max=180
     ),
-    rating: int | None = typer.Option(
-        None,
-        "--rating",
-        help=r"""Rating in range [1-5] (starred), -1 (rejected), or null (unrated)""",
-        min=-1,
-        max=5,
-    ),
     time_zone: str | None = typer.Option(
         None, "--time-zone", help=r"""Time zone (IANA timezone)"""
     ),
     visibility: AssetVisibility | None = typer.Option(
         None, "--visibility", help=r"""Asset visibility"""
-    ),
-    unset: list[UpdateAssetsUnset] = typer.Option(
-        [], "--unset", help="Set a field to null, repeat for several"
     ),
 ) -> None:
     """Update assets
@@ -696,10 +639,6 @@ def update_assets(
         set_nested(json_data, ["dateTimeOriginal"], date_time_original)
     if date_time_relative is not None:
         set_nested(json_data, ["dateTimeRelative"], date_time_relative)
-    if description is not None:
-        set_nested(json_data, ["description"], description)
-    if duplicate_id is not None:
-        set_nested(json_data, ["duplicateId"], duplicate_id)
     set_nested(json_data, ["ids"], ids)
     if is_favorite is not None:
         set_nested(json_data, ["isFavorite"], is_favorite.lower() == "true")
@@ -707,18 +646,10 @@ def update_assets(
         set_nested(json_data, ["latitude"], latitude)
     if longitude is not None:
         set_nested(json_data, ["longitude"], longitude)
-    if rating is not None:
-        set_nested(json_data, ["rating"], rating)
     if time_zone is not None:
         set_nested(json_data, ["timeZone"], time_zone)
     if visibility is not None:
         set_nested(json_data, ["visibility"], visibility)
-    for field in unset:
-        set_nested(
-            json_data,
-            {"duplicate-id": ["duplicateId"], "rating": ["rating"]}[field.value],
-            None,
-        )
     asset_bulk_update_dto = AssetBulkUpdateDto.model_validate(json_data)
     kwargs["asset_bulk_update_dto"] = asset_bulk_update_dto
     client: AsyncClient = ctx.obj["client"]

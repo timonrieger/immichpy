@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from datetime import datetime
-from enum import Enum
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID
 
@@ -12,7 +10,7 @@ import typer
 if TYPE_CHECKING:
     from immichpy import AsyncClient
 
-from immichpy.cli.runtime import parse_datetime, print_response, run_command, set_nested
+from immichpy.cli.runtime import print_response, run_command, set_nested
 from immichpy.client.generated.models import (
     AssetIdsDto,
     SharedLinkCreateDto,
@@ -47,13 +45,6 @@ def add_shared_link_assets(
     print_response(result, ctx=ctx)
 
 
-class CreateSharedLinkUnset(str, Enum):
-    DESCRIPTION = "description"
-    EXPIRES_AT = "expires-at"
-    PASSWORD = "password"  # nosec B105
-    SLUG = "slug"
-
-
 @app.command("create-shared-link", deprecated=False, rich_help_panel="API commands")
 def create_shared_link(
     ctx: typer.Context,
@@ -69,27 +60,10 @@ def create_shared_link(
     asset_ids: list[UUID] | None = typer.Option(
         None, "--asset-ids", help=r"""Asset IDs (for individual assets)"""
     ),
-    description: str | None = typer.Option(
-        None, "--description", help=r"""Link description"""
-    ),
-    expires_at: datetime | None = typer.Option(
-        None,
-        "--expires-at",
-        help=r"""Expiration date
-
-Example: 2024-01-01T00:00:00.000Z""",
-        parser=parse_datetime,
-        metavar="<ISO 8601>",
-    ),
-    password: str | None = typer.Option(None, "--password", help=r"""Link password"""),
     show_metadata: Literal["true", "false"] | None = typer.Option(
         None, "--show-metadata", help=r"""Show metadata"""
     ),
-    slug: str | None = typer.Option(None, "--slug", help=r"""Custom URL slug"""),
     type: SharedLinkType = typer.Option(..., "--type", help=r"""Shared link type"""),
-    unset: list[CreateSharedLinkUnset] = typer.Option(
-        [], "--unset", help="Set a field to null, repeat for several"
-    ),
 ) -> None:
     """Create a shared link
 
@@ -105,28 +79,9 @@ Example: 2024-01-01T00:00:00.000Z""",
         set_nested(json_data, ["allowUpload"], allow_upload.lower() == "true")
     if asset_ids is not None:
         set_nested(json_data, ["assetIds"], asset_ids)
-    if description is not None:
-        set_nested(json_data, ["description"], description)
-    if expires_at is not None:
-        set_nested(json_data, ["expiresAt"], expires_at)
-    if password is not None:
-        set_nested(json_data, ["password"], password)
     if show_metadata is not None:
         set_nested(json_data, ["showMetadata"], show_metadata.lower() == "true")
-    if slug is not None:
-        set_nested(json_data, ["slug"], slug)
     set_nested(json_data, ["type"], type)
-    for field in unset:
-        set_nested(
-            json_data,
-            {
-                "description": ["description"],
-                "expires-at": ["expiresAt"],
-                "password": ["password"],
-                "slug": ["slug"],
-            }[field.value],
-            None,
-        )
     shared_link_create_dto = SharedLinkCreateDto.model_validate(json_data)
     kwargs["shared_link_create_dto"] = shared_link_create_dto
     client: AsyncClient = ctx.obj["client"]
@@ -264,13 +219,6 @@ Example: password""",
     print_response(result, ctx=ctx)
 
 
-class UpdateSharedLinkUnset(str, Enum):
-    DESCRIPTION = "description"
-    EXPIRES_AT = "expires-at"
-    PASSWORD = "password"  # nosec B105
-    SLUG = "slug"
-
-
 @app.command("update-shared-link", deprecated=False, rich_help_panel="API commands")
 def update_shared_link(
     ctx: typer.Context,
@@ -281,25 +229,8 @@ def update_shared_link(
     allow_upload: Literal["true", "false"] | None = typer.Option(
         None, "--allow-upload", help=r"""Allow uploads"""
     ),
-    description: str | None = typer.Option(
-        None, "--description", help=r"""Link description"""
-    ),
-    expires_at: datetime | None = typer.Option(
-        None,
-        "--expires-at",
-        help=r"""Expiration date
-
-Example: 2024-01-01T00:00:00.000Z""",
-        parser=parse_datetime,
-        metavar="<ISO 8601>",
-    ),
-    password: str | None = typer.Option(None, "--password", help=r"""Link password"""),
     show_metadata: Literal["true", "false"] | None = typer.Option(
         None, "--show-metadata", help=r"""Show metadata"""
-    ),
-    slug: str | None = typer.Option(None, "--slug", help=r"""Custom URL slug"""),
-    unset: list[UpdateSharedLinkUnset] = typer.Option(
-        [], "--unset", help="Set a field to null, repeat for several"
     ),
 ) -> None:
     """Update a shared link
@@ -313,27 +244,8 @@ Example: 2024-01-01T00:00:00.000Z""",
         set_nested(json_data, ["allowDownload"], allow_download.lower() == "true")
     if allow_upload is not None:
         set_nested(json_data, ["allowUpload"], allow_upload.lower() == "true")
-    if description is not None:
-        set_nested(json_data, ["description"], description)
-    if expires_at is not None:
-        set_nested(json_data, ["expiresAt"], expires_at)
-    if password is not None:
-        set_nested(json_data, ["password"], password)
     if show_metadata is not None:
         set_nested(json_data, ["showMetadata"], show_metadata.lower() == "true")
-    if slug is not None:
-        set_nested(json_data, ["slug"], slug)
-    for field in unset:
-        set_nested(
-            json_data,
-            {
-                "description": ["description"],
-                "expires-at": ["expiresAt"],
-                "password": ["password"],
-                "slug": ["slug"],
-            }[field.value],
-            None,
-        )
     shared_link_edit_dto = SharedLinkEditDto.model_validate(json_data)
     kwargs["shared_link_edit_dto"] = shared_link_edit_dto
     client: AsyncClient = ctx.obj["client"]

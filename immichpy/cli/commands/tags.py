@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from enum import Enum
 from typing import TYPE_CHECKING
 from uuid import UUID
 
@@ -16,6 +15,7 @@ from immichpy.client.generated.models import (
     BulkIdsDto,
     TagBulkAssetsDto,
     TagCreateDto,
+    TagsForAssetsDto,
     TagUpdateDto,
     TagUpsertDto,
 )
@@ -46,22 +46,31 @@ def bulk_tag_assets(
     print_response(result, ctx=ctx)
 
 
-class CreateTagUnset(str, Enum):
-    COLOR = "color"
-    PARENT_ID = "parent-id"
+@app.command("bulk-untag-assets", deprecated=False, rich_help_panel="API commands")
+def bulk_untag_assets(
+    ctx: typer.Context,
+    asset_ids: list[UUID] = typer.Option(..., "--asset-ids", help=r"""Asset IDs"""),
+    tag_ids: list[UUID] = typer.Option(..., "--tag-ids", help=r"""Tag IDs"""),
+) -> None:
+    """Untag assets
+
+    [link=https://api.immich.app/endpoints/tags/bulkUntagAssets]Immich API documentation[/link]
+    """
+    kwargs = {}
+    json_data = {}
+    set_nested(json_data, ["assetIds"], asset_ids)
+    set_nested(json_data, ["tagIds"], tag_ids)
+    tag_bulk_assets_dto = TagBulkAssetsDto.model_validate(json_data)
+    kwargs["tag_bulk_assets_dto"] = tag_bulk_assets_dto
+    client: AsyncClient = ctx.obj["client"]
+    result = run_command(client.tags.bulk_untag_assets, ctx=ctx, **kwargs)
+    print_response(result, ctx=ctx)
 
 
 @app.command("create-tag", deprecated=False, rich_help_panel="API commands")
 def create_tag(
     ctx: typer.Context,
-    color: str | None = typer.Option(None, "--color", help=r"""Tag color (hex)"""),
     name: str = typer.Option(..., "--name", help=r"""Tag name"""),
-    parent_id: UUID | None = typer.Option(
-        None, "--parent-id", help=r"""Parent tag ID"""
-    ),
-    unset: list[CreateTagUnset] = typer.Option(
-        [], "--unset", help="Set a field to null, repeat for several"
-    ),
 ) -> None:
     """Create a tag
 
@@ -69,17 +78,7 @@ def create_tag(
     """
     kwargs = {}
     json_data = {}
-    if color is not None:
-        set_nested(json_data, ["color"], color)
     set_nested(json_data, ["name"], name)
-    if parent_id is not None:
-        set_nested(json_data, ["parentId"], parent_id)
-    for field in unset:
-        set_nested(
-            json_data,
-            {"color": ["color"], "parent-id": ["parentId"]}[field.value],
-            None,
-        )
     tag_create_dto = TagCreateDto.model_validate(json_data)
     kwargs["tag_create_dto"] = tag_create_dto
     client: AsyncClient = ctx.obj["client"]
@@ -133,6 +132,27 @@ def get_tag_by_id(
     print_response(result, ctx=ctx)
 
 
+@app.command("query-tags-for-assets", deprecated=False, rich_help_panel="API commands")
+def query_tags_for_assets(
+    ctx: typer.Context,
+    asset_ids: list[UUID] = typer.Option(
+        ..., "--asset-ids", help=r"""Asset IDs to retrieve tags for"""
+    ),
+) -> None:
+    """Retrieve tags for assets
+
+    [link=https://api.immich.app/endpoints/tags/queryTagsForAssets]Immich API documentation[/link]
+    """
+    kwargs = {}
+    json_data = {}
+    set_nested(json_data, ["assetIds"], asset_ids)
+    tags_for_assets_dto = TagsForAssetsDto.model_validate(json_data)
+    kwargs["tags_for_assets_dto"] = tags_for_assets_dto
+    client: AsyncClient = ctx.obj["client"]
+    result = run_command(client.tags.query_tags_for_assets, ctx=ctx, **kwargs)
+    print_response(result, ctx=ctx)
+
+
 @app.command("tag-assets", deprecated=False, rich_help_panel="API commands")
 def tag_assets(
     ctx: typer.Context,
@@ -175,19 +195,11 @@ def untag_assets(
     print_response(result, ctx=ctx)
 
 
-class UpdateTagUnset(str, Enum):
-    COLOR = "color"
-
-
 @app.command("update-tag", deprecated=False, rich_help_panel="API commands")
 def update_tag(
     ctx: typer.Context,
     id: UUID = typer.Argument(..., help=r""""""),
-    color: str | None = typer.Option(None, "--color", help=r"""Tag color (hex)"""),
     name: str | None = typer.Option(None, "--name", help=r"""Tag name"""),
-    unset: list[UpdateTagUnset] = typer.Option(
-        [], "--unset", help="Set a field to null, repeat for several"
-    ),
 ) -> None:
     """Update a tag
 
@@ -196,12 +208,8 @@ def update_tag(
     kwargs = {}
     json_data = {}
     kwargs["id"] = id
-    if color is not None:
-        set_nested(json_data, ["color"], color)
     if name is not None:
         set_nested(json_data, ["name"], name)
-    for field in unset:
-        set_nested(json_data, {"color": ["color"]}[field.value], None)
     tag_update_dto = TagUpdateDto.model_validate(json_data)
     kwargs["tag_update_dto"] = tag_update_dto
     client: AsyncClient = ctx.obj["client"]

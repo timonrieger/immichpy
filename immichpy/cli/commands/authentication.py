@@ -11,6 +11,8 @@ if TYPE_CHECKING:
 
 from immichpy.cli.runtime import print_response, run_command, set_nested
 from immichpy.client.generated.models import (
+    AuthCodeCreateDto,
+    AuthCodeExchangeDto,
     ChangePasswordDto,
     LoginCredentialDto,
     OAuthCallbackDto,
@@ -103,6 +105,50 @@ Example: 123456""",
     kwargs["pin_code_change_dto"] = pin_code_change_dto
     client: AsyncClient = ctx.obj["client"]
     result = run_command(client.auth.change_pin_code, ctx=ctx, **kwargs)
+    print_response(result, ctx=ctx)
+
+
+@app.command("create-auth-code", deprecated=False, rich_help_panel="API commands")
+def create_auth_code(
+    ctx: typer.Context,
+    code_challenge: str = typer.Option(
+        ..., "--code-challenge", help=r"""PKCE code challenge (S256, base64url)"""
+    ),
+) -> None:
+    """Create app login code
+
+    [link=https://api.immich.app/endpoints/authentication/createAuthCode]Immich API documentation[/link]
+    """
+    kwargs = {}
+    json_data = {}
+    set_nested(json_data, ["codeChallenge"], code_challenge)
+    auth_code_create_dto = AuthCodeCreateDto.model_validate(json_data)
+    kwargs["auth_code_create_dto"] = auth_code_create_dto
+    client: AsyncClient = ctx.obj["client"]
+    result = run_command(client.auth.create_auth_code, ctx=ctx, **kwargs)
+    print_response(result, ctx=ctx)
+
+
+@app.command("exchange-auth-code", deprecated=False, rich_help_panel="API commands")
+def exchange_auth_code(
+    ctx: typer.Context,
+    code: str = typer.Option(..., "--code", help=r"""One-time code"""),
+    code_verifier: str = typer.Option(
+        ..., "--code-verifier", help=r"""PKCE code verifier (base64url)"""
+    ),
+) -> None:
+    """Exchange app login code
+
+    [link=https://api.immich.app/endpoints/authentication/exchangeAuthCode]Immich API documentation[/link]
+    """
+    kwargs = {}
+    json_data = {}
+    set_nested(json_data, ["code"], code)
+    set_nested(json_data, ["codeVerifier"], code_verifier)
+    auth_code_exchange_dto = AuthCodeExchangeDto.model_validate(json_data)
+    kwargs["auth_code_exchange_dto"] = auth_code_exchange_dto
+    client: AsyncClient = ctx.obj["client"]
+    result = run_command(client.auth.exchange_auth_code, ctx=ctx, **kwargs)
     print_response(result, ctx=ctx)
 
 
@@ -345,13 +391,6 @@ def sign_up_admin(
 
 Example: testuser@email.com""",
     ),
-    name: str = typer.Option(
-        ...,
-        "--name",
-        help=r"""User name
-
-Example: Admin""",
-    ),
     password: str = typer.Option(
         ...,
         "--password",
@@ -367,7 +406,6 @@ Example: password""",
     kwargs = {}
     json_data = {}
     set_nested(json_data, ["email"], email)
-    set_nested(json_data, ["name"], name)
     set_nested(json_data, ["password"], password)
     sign_up_dto = SignUpDto.model_validate(json_data)
     kwargs["sign_up_dto"] = sign_up_dto
