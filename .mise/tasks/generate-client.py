@@ -5,25 +5,54 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
-#   "openapi-generator-cli[jdk4py]==7.28.0",
+#   "jdk4py==25.0.5.1",
 # ]
 # ///
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
-import re
 import shutil
 import subprocess  # nosec: B404
 import tempfile
 import urllib.request
 from pathlib import Path
 
+from jdk4py import JAVA
+
 
 def project_root() -> Path:
     # This file lives at .mise/tasks/generate-client.py
     return Path(__file__).resolve().parents[2]
+
+
+# openapi-generator release plus our open upstream PRs, built from
+# https://github.com/timonrieger/openapi-generator/tree/immichpy/immichpy
+GENERATOR_RELEASE = "immichpy-v7.28.0-1"
+GENERATOR_SHA256 = "a3362b795d206780e548bc9259d603fc034b5bc9918cf1c73c97a9b304d74b53"
+
+
+def generator_jar() -> Path:
+    jar = (
+        Path.home()
+        / ".cache"
+        / "immichpy"
+        / f"openapi-generator-{GENERATOR_RELEASE}.jar"
+    )
+    if not jar.exists():
+        url = (
+            "https://github.com/timonrieger/openapi-generator/releases/download/"
+            f"{GENERATOR_RELEASE}/openapi-generator-cli.jar"
+        )
+        print(f"Downloading openapi-generator from: {url}")
+        with urllib.request.urlopen(url) as response:  # nosec: B310
+            data = response.read()
+        jar.parent.mkdir(parents=True, exist_ok=True)
+        jar.write_bytes(data)
+    assert hashlib.sha256(jar.read_bytes()).hexdigest() == GENERATOR_SHA256  # nosec: B101
+    return jar
 
 
 def openapi_url(ref: str) -> str:
@@ -77,23 +106,14 @@ WRAPPER_RAW_METHODS = """    @model_validator(mode="before")
     def __init__(self, *args, **kwargs) -> None:"""
 
 
-# `%z` renders +0000, but the server requires Z or +00:00.
-# TODO: drop once https://github.com/OpenAPITools/openapi-generator/pull/25098
-# is released and generate-client uses that openapi-generator-cli version
-DATETIME_QUERY_FORMAT = re.compile(
-    r"\.strftime\(\s*self\.api_client\.configuration\.datetime_format\s*\)"
-)
-
-
 def rewrite_imports_in_tree(root: Path) -> int:
     """
     Rewrite OpenAPI generator absolute imports:
       from generated...  -> from immichpy.client.generated...
       import generated... -> import immichpy.client.generated...
 
-    Also swap `dateutil` for `fromisoformat`, which parses ISO 8601 since 3.11,
-    serialize datetime query params with `isoformat`, make enums accept unknown values,
-    and let anyOf/oneOf wrappers validate and dump raw values.
+    Also make enums accept unknown values, and let anyOf/oneOf wrappers validate
+    and dump raw values.
     """
     replacements: list[tuple[str, str]] = [
         ("from generated.", "from immichpy.client.generated."),
@@ -101,17 +121,17 @@ def rewrite_imports_in_tree(root: Path) -> int:
         ("import generated.", "import immichpy.client.generated."),
         ("import generated", "import immichpy.client.generated"),
         ("klass = getattr(generated", "klass = getattr(immichpy.client.generated"),
-        ("from dateutil.parser import parse\n", ""),
-        ("parse(string).date()", "datetime.datetime.fromisoformat(string).date()"),
-        ("parse(string)", "datetime.datetime.fromisoformat(string)"),
         (
             "return cls(json.loads(json_str))\n",
             "return cls(json.loads(json_str))\n" + ENUM_MISSING_METHOD,
         ),
         ("    def __init__(self, *args, **kwargs) -> None:", WRAPPER_RAW_METHODS),
-        (
-            "from typing_extensions import Literal, Self\n",
-            "from typing_extensions import Literal, Self\nfrom pydantic import model_serializer, model_validator\n",
+        *(
+            (line, line + "from pydantic import model_serializer, model_validator\n")
+            for line in (
+                "from typing import Union, Any, List, Set, TYPE_CHECKING, Optional, Dict, Literal, Self\n",
+                "from typing import Union, List, Set, Optional, Dict, Literal, Self\n",
+            )
         ),
     ]
 
@@ -121,7 +141,6 @@ def rewrite_imports_in_tree(root: Path) -> int:
         new_text = text
         for old, new in replacements:
             new_text = new_text.replace(old, new)
-        new_text = DATETIME_QUERY_FORMAT.sub(".isoformat()", new_text)
         if new_text != text:
             path.write_text(new_text, encoding="utf-8")
             changed += 1
@@ -145,7 +164,9 @@ def main() -> int:
         shutil.rmtree(client_dir)
 
     generator_cmd = [
-        "openapi-generator-cli",
+        str(JAVA),
+        "-jar",
+        str(generator_jar()),
         "generate",
         "-i",
         str(spec_file),

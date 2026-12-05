@@ -18,16 +18,14 @@ import json
 
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
+from typing import Annotated, Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from immichpy.client.generated.models.asset_order import AssetOrder
 from immichpy.client.generated.models.asset_type_enum import AssetTypeEnum
 from immichpy.client.generated.models.asset_visibility import AssetVisibility
 from immichpy.client.generated.models.search_filter import SearchFilter
 from immichpy.client.generated.models.search_order import SearchOrder
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

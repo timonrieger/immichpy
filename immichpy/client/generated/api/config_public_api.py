@@ -11,8 +11,7 @@ Do not edit the class manually.
 
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
-from typing import Any, Dict, List, Optional, Tuple, Union
-from typing_extensions import Annotated
+from typing import Annotated, Any, Dict, List, Optional, Tuple, Union
 
 from immichpy.client.generated.models.public_config_dto import PublicConfigDto
 

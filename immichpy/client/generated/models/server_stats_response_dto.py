@@ -17,11 +17,9 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
-from typing_extensions import Annotated
+from typing import Annotated, Any, ClassVar, Dict, List
 from immichpy.client.generated.models.usage_by_user_dto import UsageByUserDto
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

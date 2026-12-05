@@ -17,8 +17,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
-from typing import Any, ClassVar, Dict, List
-from typing_extensions import Annotated
+from typing import Annotated, Any, ClassVar, Dict, List
 from immichpy.client.generated.models.admin_config_clip_dto import AdminConfigClipDto
 from immichpy.client.generated.models.admin_config_duplicate_detection_dto import (
     AdminConfigDuplicateDetectionDto,
@@ -30,8 +29,7 @@ from immichpy.client.generated.models.admin_config_machine_learning_availability
     AdminConfigMachineLearningAvailabilityChecksDto,
 )
 from immichpy.client.generated.models.admin_config_ocr_dto import AdminConfigOcrDto
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

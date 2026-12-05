@@ -17,8 +17,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
+from typing import Annotated, Any, ClassVar, Dict, List, Optional
 from immichpy.client.generated.models.bool_filter import BoolFilter
 from immichpy.client.generated.models.date_filter import DateFilter
 from immichpy.client.generated.models.date_filter_nullable import DateFilterNullable
@@ -38,8 +37,7 @@ from immichpy.client.generated.models.string_pattern_filter import StringPattern
 from immichpy.client.generated.models.string_similarity_filter import (
     StringSimilarityFilter,
 )
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

@@ -22,8 +22,7 @@ from immichpy.client.generated.models.workflow_share_step_dto import (
     WorkflowShareStepDto,
 )
 from immichpy.client.generated.models.workflow_trigger import WorkflowTrigger
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

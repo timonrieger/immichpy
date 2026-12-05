@@ -21,8 +21,7 @@ from typing import Any, ClassVar, Dict, List
 from immichpy.client.generated.models.queue_response_legacy_dto import (
     QueueResponseLegacyDto,
 )
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

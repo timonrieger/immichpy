@@ -23,8 +23,7 @@ from immichpy.client.generated.models.people_users_upsert_type import (
     PeopleUsersUpsertType,
 )
 from immichpy.client.generated.models.person_user_role import PersonUserRole
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

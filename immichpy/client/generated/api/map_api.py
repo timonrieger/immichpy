@@ -11,13 +11,11 @@ Do not edit the class manually.
 
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
-from typing import Any, Dict, List, Optional, Tuple, Union
-from typing_extensions import Annotated
+from typing import Annotated, Any, Dict, List, Optional, Tuple, Union
 
 from datetime import datetime
 from pydantic import Field, StrictBool, StrictFloat, StrictInt
-from typing import List, Optional, Union
-from typing_extensions import Annotated
+from typing import Annotated, List, Optional, Union
 from immichpy.client.generated.models.map_marker_response_dto import (
     MapMarkerResponseDto,
 )
@@ -364,7 +362,14 @@ class MapApi:
         if file_created_after is not None:
             if isinstance(file_created_after, datetime):
                 _query_params.append(
-                    ("fileCreatedAfter", file_created_after.isoformat())
+                    (
+                        "fileCreatedAfter",
+                        file_created_after.isoformat()
+                        if self.api_client.configuration.datetime_format is None
+                        else file_created_after.strftime(
+                            self.api_client.configuration.datetime_format
+                        ),
+                    )
                 )
             else:
                 _query_params.append(("fileCreatedAfter", file_created_after))
@@ -372,7 +377,14 @@ class MapApi:
         if file_created_before is not None:
             if isinstance(file_created_before, datetime):
                 _query_params.append(
-                    ("fileCreatedBefore", file_created_before.isoformat())
+                    (
+                        "fileCreatedBefore",
+                        file_created_before.isoformat()
+                        if self.api_client.configuration.datetime_format is None
+                        else file_created_before.strftime(
+                            self.api_client.configuration.datetime_format
+                        ),
+                    )
                 )
             else:
                 _query_params.append(("fileCreatedBefore", file_created_before))

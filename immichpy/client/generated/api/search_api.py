@@ -11,13 +11,11 @@ Do not edit the class manually.
 
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
-from typing import Any, Dict, List, Optional, Tuple, Union
-from typing_extensions import Annotated
+from typing import Annotated, Any, Dict, List, Optional, Tuple, Union
 
 from datetime import datetime
 from pydantic import Field, StrictBool, StrictStr
-from typing import List, Optional
-from typing_extensions import Annotated
+from typing import Annotated, List, Optional
 from uuid import UUID
 from immichpy.client.generated.models.asset_response_dto import AssetResponseDto
 from immichpy.client.generated.models.asset_type_enum import AssetTypeEnum
@@ -2229,13 +2227,31 @@ class SearchApi:
 
         if created_after is not None:
             if isinstance(created_after, datetime):
-                _query_params.append(("createdAfter", created_after.isoformat()))
+                _query_params.append(
+                    (
+                        "createdAfter",
+                        created_after.isoformat()
+                        if self.api_client.configuration.datetime_format is None
+                        else created_after.strftime(
+                            self.api_client.configuration.datetime_format
+                        ),
+                    )
+                )
             else:
                 _query_params.append(("createdAfter", created_after))
 
         if created_before is not None:
             if isinstance(created_before, datetime):
-                _query_params.append(("createdBefore", created_before.isoformat()))
+                _query_params.append(
+                    (
+                        "createdBefore",
+                        created_before.isoformat()
+                        if self.api_client.configuration.datetime_format is None
+                        else created_before.strftime(
+                            self.api_client.configuration.datetime_format
+                        ),
+                    )
+                )
             else:
                 _query_params.append(("createdBefore", created_before))
 
@@ -2289,25 +2305,61 @@ class SearchApi:
 
         if taken_after is not None:
             if isinstance(taken_after, datetime):
-                _query_params.append(("takenAfter", taken_after.isoformat()))
+                _query_params.append(
+                    (
+                        "takenAfter",
+                        taken_after.isoformat()
+                        if self.api_client.configuration.datetime_format is None
+                        else taken_after.strftime(
+                            self.api_client.configuration.datetime_format
+                        ),
+                    )
+                )
             else:
                 _query_params.append(("takenAfter", taken_after))
 
         if taken_before is not None:
             if isinstance(taken_before, datetime):
-                _query_params.append(("takenBefore", taken_before.isoformat()))
+                _query_params.append(
+                    (
+                        "takenBefore",
+                        taken_before.isoformat()
+                        if self.api_client.configuration.datetime_format is None
+                        else taken_before.strftime(
+                            self.api_client.configuration.datetime_format
+                        ),
+                    )
+                )
             else:
                 _query_params.append(("takenBefore", taken_before))
 
         if trashed_after is not None:
             if isinstance(trashed_after, datetime):
-                _query_params.append(("trashedAfter", trashed_after.isoformat()))
+                _query_params.append(
+                    (
+                        "trashedAfter",
+                        trashed_after.isoformat()
+                        if self.api_client.configuration.datetime_format is None
+                        else trashed_after.strftime(
+                            self.api_client.configuration.datetime_format
+                        ),
+                    )
+                )
             else:
                 _query_params.append(("trashedAfter", trashed_after))
 
         if trashed_before is not None:
             if isinstance(trashed_before, datetime):
-                _query_params.append(("trashedBefore", trashed_before.isoformat()))
+                _query_params.append(
+                    (
+                        "trashedBefore",
+                        trashed_before.isoformat()
+                        if self.api_client.configuration.datetime_format is None
+                        else trashed_before.strftime(
+                            self.api_client.configuration.datetime_format
+                        ),
+                    )
+                )
             else:
                 _query_params.append(("trashedBefore", trashed_before))
 
@@ -2316,13 +2368,31 @@ class SearchApi:
 
         if updated_after is not None:
             if isinstance(updated_after, datetime):
-                _query_params.append(("updatedAfter", updated_after.isoformat()))
+                _query_params.append(
+                    (
+                        "updatedAfter",
+                        updated_after.isoformat()
+                        if self.api_client.configuration.datetime_format is None
+                        else updated_after.strftime(
+                            self.api_client.configuration.datetime_format
+                        ),
+                    )
+                )
             else:
                 _query_params.append(("updatedAfter", updated_after))
 
         if updated_before is not None:
             if isinstance(updated_before, datetime):
-                _query_params.append(("updatedBefore", updated_before.isoformat()))
+                _query_params.append(
+                    (
+                        "updatedBefore",
+                        updated_before.isoformat()
+                        if self.api_client.configuration.datetime_format is None
+                        else updated_before.strftime(
+                            self.api_client.configuration.datetime_format
+                        ),
+                    )
+                )
             else:
                 _query_params.append(("updatedBefore", updated_before))
 

@@ -23,8 +23,7 @@ from uuid import UUID
 from immichpy.client.generated.models.album_response_dto import AlbumResponseDto
 from immichpy.client.generated.models.asset_response_dto import AssetResponseDto
 from immichpy.client.generated.models.shared_link_type import SharedLinkType
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

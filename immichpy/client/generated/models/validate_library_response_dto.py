@@ -21,8 +21,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from immichpy.client.generated.models.validate_library_import_path_response_dto import (
     ValidateLibraryImportPathResponseDto,
 )
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

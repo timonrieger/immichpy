@@ -21,8 +21,7 @@ from typing import Any, ClassVar, Dict, List
 from immichpy.client.generated.models.passkey_authentication_finish_dto_response import (
     PasskeyAuthenticationFinishDtoResponse,
 )
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

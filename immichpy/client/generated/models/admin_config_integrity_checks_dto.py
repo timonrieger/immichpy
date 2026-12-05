@@ -24,8 +24,7 @@ from immichpy.client.generated.models.admin_config_integrity_checksum_job_dto im
 from immichpy.client.generated.models.admin_config_integrity_job_dto import (
     AdminConfigIntegrityJobDto,
 )
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

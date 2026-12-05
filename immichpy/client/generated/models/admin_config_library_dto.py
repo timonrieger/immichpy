@@ -24,8 +24,7 @@ from immichpy.client.generated.models.admin_config_library_scan_dto import (
 from immichpy.client.generated.models.admin_config_library_watch_dto import (
     AdminConfigLibraryWatchDto,
 )
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

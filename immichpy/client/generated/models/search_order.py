@@ -20,8 +20,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from immichpy.client.generated.models.asset_order import AssetOrder
 from immichpy.client.generated.models.search_order_field import SearchOrderField
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

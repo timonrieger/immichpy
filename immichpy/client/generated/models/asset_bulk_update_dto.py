@@ -17,12 +17,10 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional, Union
-from typing_extensions import Annotated
+from typing import Annotated, Any, ClassVar, Dict, List, Optional, Union
 from uuid import UUID
 from immichpy.client.generated.models.asset_visibility import AssetVisibility
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

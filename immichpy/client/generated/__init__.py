@@ -69,6 +69,13 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "BadRequestException",
+    "NotFoundException",
+    "UnauthorizedException",
+    "ForbiddenException",
+    "ServiceException",
+    "ConflictException",
+    "UnprocessableEntityException",
     "ActivityCreateDto",
     "ActivityResponseDto",
     "ActivityStatisticsResponseDto",
@@ -616,6 +623,27 @@ if _typing.TYPE_CHECKING:
         ApiAttributeError as ApiAttributeError,
     )
     from immichpy.client.generated.exceptions import ApiException as ApiException
+    from immichpy.client.generated.exceptions import (
+        BadRequestException as BadRequestException,
+    )
+    from immichpy.client.generated.exceptions import (
+        NotFoundException as NotFoundException,
+    )
+    from immichpy.client.generated.exceptions import (
+        UnauthorizedException as UnauthorizedException,
+    )
+    from immichpy.client.generated.exceptions import (
+        ForbiddenException as ForbiddenException,
+    )
+    from immichpy.client.generated.exceptions import (
+        ServiceException as ServiceException,
+    )
+    from immichpy.client.generated.exceptions import (
+        ConflictException as ConflictException,
+    )
+    from immichpy.client.generated.exceptions import (
+        UnprocessableEntityException as UnprocessableEntityException,
+    )
 
     # import models into sdk package
     from immichpy.client.generated.models.activity_create_dto import (
@@ -1956,6 +1984,13 @@ else:
         "ApiKeyError": ".exceptions",
         "ApiAttributeError": ".exceptions",
         "ApiException": ".exceptions",
+        "BadRequestException": ".exceptions",
+        "NotFoundException": ".exceptions",
+        "UnauthorizedException": ".exceptions",
+        "ForbiddenException": ".exceptions",
+        "ServiceException": ".exceptions",
+        "ConflictException": ".exceptions",
+        "UnprocessableEntityException": ".exceptions",
         "ActivityCreateDto": ".models.activity_create_dto",
         "ActivityResponseDto": ".models.activity_response_dto",
         "ActivityStatisticsResponseDto": ".models.activity_statistics_response_dto",

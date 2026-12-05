@@ -25,8 +25,7 @@ from immichpy.client.generated.models.admin_config_generated_image_dto import (
     AdminConfigGeneratedImageDto,
 )
 from immichpy.client.generated.models.colorspace import Colorspace
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

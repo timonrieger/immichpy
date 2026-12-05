@@ -17,8 +17,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
-from typing import Any, ClassVar, Dict, List
-from typing_extensions import Annotated
+from typing import Annotated, Any, ClassVar, Dict, List
 from immichpy.client.generated.models.admin_config_f_fmpeg_realtime_dto import (
     AdminConfigFFmpegRealtimeDto,
 )
@@ -29,8 +28,7 @@ from immichpy.client.generated.models.transcode_hw_accel import TranscodeHWAccel
 from immichpy.client.generated.models.transcode_policy import TranscodePolicy
 from immichpy.client.generated.models.video_codec import VideoCodec
 from immichpy.client.generated.models.video_container import VideoContainer
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

@@ -17,13 +17,11 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
+from typing import Annotated, Any, ClassVar, Dict, List, Optional
 from immichpy.client.generated.models.o_auth_token_endpoint_auth_method import (
     OAuthTokenEndpointAuthMethod,
 )
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

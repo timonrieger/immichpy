@@ -24,8 +24,7 @@ from immichpy.client.generated.models.user_config_generated_fullsize_image_dto i
 from immichpy.client.generated.models.user_config_generated_image_dto import (
     UserConfigGeneratedImageDto,
 )
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

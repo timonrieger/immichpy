@@ -24,8 +24,7 @@ from immichpy.client.generated.models.search_album_response_dto import (
 from immichpy.client.generated.models.search_asset_response_dto import (
     SearchAssetResponseDto,
 )
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

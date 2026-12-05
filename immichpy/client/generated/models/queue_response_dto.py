@@ -20,8 +20,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List
 from immichpy.client.generated.models.queue_name import QueueName
 from immichpy.client.generated.models.queue_statistics_dto import QueueStatisticsDto
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

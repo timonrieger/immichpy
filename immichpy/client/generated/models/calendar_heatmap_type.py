@@ -14,7 +14,7 @@ Do not edit the class manually.
 from __future__ import annotations
 import json
 from enum import Enum
-from typing_extensions import Self
+from typing import Self
 
 
 class CalendarHeatmapType(str, Enum):
