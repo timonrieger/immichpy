@@ -35,6 +35,8 @@ GENERATOR_SHA256 = "a3362b795d206780e548bc9259d603fc034b5bc9918cf1c73c97a9b304d7
 
 
 def generator_jar() -> Path:
+    if local_jar := os.environ.get("OPENAPI_GENERATOR_JAR"):
+        return Path(local_jar)
     jar = (
         Path.home()
         / ".cache"
@@ -186,6 +188,8 @@ def main() -> int:
         "--library",
         "asyncio",
     ]
+    if template_dir := os.environ.get("OPENAPI_GENERATOR_TEMPLATE_DIR"):
+        generator_cmd += ["-t", template_dir]
     subprocess.run(generator_cmd, cwd=str(root), check=True)  # nosec: B603
 
     if not client_dir.exists():
