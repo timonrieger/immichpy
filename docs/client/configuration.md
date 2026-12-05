@@ -23,10 +23,10 @@ This section covers additional configuration of the client. For most usecases, t
     >>> custom_session = ClientSession()
 
     >>> client = AsyncClient(
-          base_url="http://localhost:2283/api",
-          http_client=custom_session,
-          api_key="your-immich-api-key",
-      )
+    ...     base_url="http://localhost:2283/api",
+    ...     http_client=custom_session,
+    ...     api_key="your-immich-api-key",
+    ... )
     >>> await client.server.get_about_info()
     >>> await client.close()
     >>> await custom_session.close()

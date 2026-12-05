@@ -128,19 +128,17 @@ If you use an async HTTP client (`aiohttp` or `httpx`) to talk to the Immich API
     API_KEY = "your-immich-api-key"
 
 
-    def _get_client():
-        session = aiohttp.ClientSession(
-            timeout=aiohttp.ClientTimeout(connect=5, sock_read=60),
-        )
-        return AsyncClient(
-            api_key=API_KEY,
-            base_url=BASE_URL,
-            http_client=session,
-        )
-
-
     async def main():
-        async with _get_client() as client:
+        async with (
+            aiohttp.ClientSession(
+                timeout=aiohttp.ClientTimeout(connect=5, sock_read=60),
+            ) as session,
+            AsyncClient(
+                api_key=API_KEY,
+                base_url=BASE_URL,
+                http_client=session,
+            ) as client,
+        ):
             version = await client.server.get_server_version()
             print(f"Server version: {version.major}.{version.minor}.{version.patch}")
 
@@ -188,8 +186,6 @@ Each library raises different exceptions for connection failures, timeouts, and 
         # resp.raise_for_status() or timeout on response
         raise
     ```
-
-    1. Not needed if you don't set a timeout on the request.
 
 === "httpx"
 

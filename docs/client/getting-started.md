@@ -43,7 +43,7 @@ You can use the client with or without a context manager.
         async with AsyncClient(
             api_key="your-immich-api-key", base_url="http://localhost:2283/api"
         ) as client:
-            await client.server.get_about_info()
+            print(await client.server.get_about_info())
 
 
     asyncio.run(main())
@@ -61,7 +61,7 @@ You can use the client with or without a context manager.
             api_key="your-immich-api-key", base_url="http://localhost:2283/api"
         )
         try:
-            await client.server.get_about_info()
+            print(await client.server.get_about_info())
         finally:
             await client.close()
 
@@ -76,8 +76,5 @@ Run it with
 ```console
 $ python main.py
 
-{
-  "build": "20375083601",
-  "version": "v2.4.1",
-}
+ServerAboutResponseDto(build='20375083601', build_image='main', ..., version='v2.4.1', version_url='https://github.com/immich-app/immich/releases/tag/v2.4.1')
 ```

@@ -56,14 +56,16 @@ from immichpy.client.generated.exceptions import ApiException
 
 
 async def get_server_version_with_timeout(base_url: str, api_key: str) -> None:
-    session = aiohttp.ClientSession(
-        timeout=aiohttp.ClientTimeout(connect=5, sock_read=60),
-    )
-    async with AsyncClient(
-        api_key=api_key,
-        base_url=base_url,
-        http_client=session,
-    ) as client:
+    async with (
+        aiohttp.ClientSession(
+            timeout=aiohttp.ClientTimeout(connect=5, sock_read=60),
+        ) as session,
+        AsyncClient(
+            api_key=api_key,
+            base_url=base_url,
+            http_client=session,
+        ) as client,
+    ):
         try:
             version = await client.server.get_server_version()
             print(f"{version.major}.{version.minor}.{version.patch}")
@@ -116,6 +118,6 @@ async def ensure_album_exists(client: AsyncClient, album_name: str) -> str:
             create_album_dto=CreateAlbumDto(albumName=album_name),
         )
         return str(new_album.id)
-    except (ConflictException, UnprocessableEntityException):
+    except (ConflictException, UnprocessableEntityException) as e:
         raise ValueError(f"Album '{album_name}' already exists") from e
 ```
