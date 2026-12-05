@@ -110,7 +110,43 @@ jobs:
           base: https://raw.githubusercontent.com/immich-app/immich/refs/tags/${{ steps.tag_to_use.outputs.stored_tag }}/open-api/immich-openapi-specs.json
           revision: https://raw.githubusercontent.com/immich-app/immich/refs/tags/${{ steps.tag_to_use.outputs.tag }}/open-api/immich-openapi-specs.json
           format: markdown
+          output-to-file: oasdiff-changelog-${{ steps.tag_to_use.outputs.tag }}.md
           review: false
+
+      - name: Upload API changelog
+        id: changelog_artifact
+        if: steps.tag_to_use.outputs.sync_needed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: oasdiff-changelog-${{ steps.tag_to_use.outputs.tag }}.md
+          archive: false
+          if-no-files-found: error
+
+      - name: Write PR body
+        if: steps.tag_to_use.outputs.sync_needed == 'true'
+        run: |
+          cat > "$RUNNER_TEMP/pr-body.md" <<EOF
+          Automatically generated client for [Immich $TAG](https://github.com/immich-app/immich/releases/tag/$TAG).
+
+          Diffed against [Immich $STORED_TAG](https://github.com/immich-app/immich/releases/tag/$STORED_TAG).
+
+          **Has Breaking Changes?** $BREAKING
+
+          **API changelog:** [oasdiff-changelog-$TAG.md]($CHANGELOG_URL)
+
+          Reproduce with:
+          \`\`\`bash
+          oasdiff changelog $SPEC_URL/$STORED_TAG/open-api/immich-openapi-specs.json $SPEC_URL/$TAG/open-api/immich-openapi-specs.json -f markdown
+          \`\`\`
+          EOF
+          # Keep the changelog out of the generated commit
+          rm "oasdiff-changelog-$TAG.md"
+        env:
+          TAG: ${{ steps.tag_to_use.outputs.tag }}
+          STORED_TAG: ${{ steps.tag_to_use.outputs.stored_tag }}
+          BREAKING: ${{ steps.oasdiff_breaking.outcome == 'failure' }}
+          CHANGELOG_URL: ${{ steps.changelog_artifact.outputs.artifact-url }}
+          SPEC_URL: https://raw.githubusercontent.com/immich-app/immich/refs/tags
 
       - name: Determine commit message type
         id: commit_msg
@@ -196,16 +232,4 @@ jobs:
           branch: ${{ steps.pr_branch.outputs.branch }}
           base: ${{ matrix.branch }}
           title: Sync Immich ${{ steps.tag_to_use.outputs.tag }}
-          body: |
-            Automatically generated client for [Immich ${{ steps.tag_to_use.outputs.tag }}](https://github.com/immich-app/immich/releases/tag/${{ steps.tag_to_use.outputs.tag }}).
-
-            Diffed against [Immich ${{ steps.tag_to_use.outputs.stored_tag }}](https://github.com/immich-app/immich/releases/tag/${{ steps.tag_to_use.outputs.stored_tag }}).
-
-            **Has Breaking Changes?** ${{ steps.oasdiff_breaking.outcome == 'failure' }}
-
-            <details>
-            <summary>Changelog</summary>
-
-            ${{ steps.oasdiff_changelog.outputs.changelog }}
-
-            </details>
+          body-path: ${{ runner.temp }}/pr-body.md
