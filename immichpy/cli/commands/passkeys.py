@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
 from typing import TYPE_CHECKING
 from uuid import UUID
 
@@ -14,6 +15,7 @@ from immichpy.cli.runtime import print_response, run_command, set_nested
 from immichpy.client.generated.models import (
     PasskeyAuthenticationFinishDto,
     PasskeyRegistrationFinishDto,
+    PasskeyUpdateDto,
 )
 
 app = typer.Typer(
@@ -150,17 +152,31 @@ def start_registration(
     print_response(result, ctx=ctx)
 
 
+class UpdatePasskeyUnset(StrEnum):
+    NAME = "name"
+
+
 @app.command("update-passkey", deprecated=False, rich_help_panel="API commands")
 def update_passkey(
     ctx: typer.Context,
     id: UUID = typer.Argument(..., help=r""""""),
+    name: str = typer.Option(..., "--name", help=r"""Passkey name"""),
+    unset: list[UpdatePasskeyUnset] = typer.Option(
+        [], "--unset", help="Set a field to null, repeat for several"
+    ),
 ) -> None:
     """Update a passkey
 
     [link=https://api.immich.app/endpoints/passkeys/updatePasskey]Immich API documentation[/link]
     """
     kwargs = {}
+    json_data = {}
     kwargs["id"] = id
+    set_nested(json_data, ["name"], name)
+    for field in unset:
+        set_nested(json_data, {"name": ["name"]}[field.value], None)
+    passkey_update_dto = PasskeyUpdateDto.model_validate(json_data)
+    kwargs["passkey_update_dto"] = passkey_update_dto
     client: AsyncClient = ctx.obj["client"]
     result = run_command(client.passkeys.update_passkey, ctx=ctx, **kwargs)
     print_response(result, ctx=ctx)

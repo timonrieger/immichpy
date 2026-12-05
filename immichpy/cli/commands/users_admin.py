@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID
 
@@ -28,21 +29,53 @@ app = typer.Typer(
 )
 
 
+class CreateUserAdminUnset(StrEnum):
+    AVATAR_COLOR = "avatar-color"
+    NAME = "name"
+    PIN_CODE = "pin-code"
+    QUOTA_SIZE_IN_BYTES = "quota-size-in-bytes"
+    STORAGE_LABEL = "storage-label"
+
+
 @app.command("create-user-admin", deprecated=False, rich_help_panel="API commands")
 def create_user_admin(
     ctx: typer.Context,
+    avatar_color: UserAvatarColor | None = typer.Option(
+        None, "--avatar-color", help=r"""User avatar color"""
+    ),
     email: str = typer.Option(..., "--email", help=r"""User email"""),
     is_admin: Literal["true", "false"] | None = typer.Option(
         None, "--is-admin", help=r"""Grant admin privileges"""
     ),
+    name: str = typer.Option(..., "--name", help=r"""User name"""),
     notify: Literal["true", "false"] | None = typer.Option(
         None, "--notify", help=r"""Send notification email"""
     ),
     password: str = typer.Option(..., "--password", help=r"""User password"""),
+    pin_code: str | None = typer.Option(
+        None,
+        "--pin-code",
+        help=r"""PIN code
+
+Example: 123456""",
+    ),
+    quota_size_in_bytes: int | None = typer.Option(
+        None,
+        "--quota-size-in-bytes",
+        help=r"""Storage quota in bytes""",
+        min=0,
+        max=9007199254740991,
+    ),
     should_change_password: Literal["true", "false"] | None = typer.Option(
         None,
         "--should-change-password",
         help=r"""Require password change on next login""",
+    ),
+    storage_label: str | None = typer.Option(
+        None, "--storage-label", help=r"""Storage label"""
+    ),
+    unset: list[CreateUserAdminUnset] = typer.Option(
+        [], "--unset", help="Set a field to null, repeat for several"
     ),
 ) -> None:
     """Create a user
@@ -51,17 +84,38 @@ def create_user_admin(
     """
     kwargs = {}
     json_data = {}
+    if avatar_color is not None:
+        set_nested(json_data, ["avatarColor"], avatar_color)
     set_nested(json_data, ["email"], email)
     if is_admin is not None:
         set_nested(json_data, ["isAdmin"], is_admin.lower() == "true")
+    set_nested(json_data, ["name"], name)
     if notify is not None:
         set_nested(json_data, ["notify"], notify.lower() == "true")
     set_nested(json_data, ["password"], password)
+    if pin_code is not None:
+        set_nested(json_data, ["pinCode"], pin_code)
+    if quota_size_in_bytes is not None:
+        set_nested(json_data, ["quotaSizeInBytes"], quota_size_in_bytes)
     if should_change_password is not None:
         set_nested(
             json_data,
             ["shouldChangePassword"],
             should_change_password.lower() == "true",
+        )
+    if storage_label is not None:
+        set_nested(json_data, ["storageLabel"], storage_label)
+    for field in unset:
+        set_nested(
+            json_data,
+            {
+                "avatar-color": ["avatarColor"],
+                "name": ["name"],
+                "pin-code": ["pinCode"],
+                "quota-size-in-bytes": ["quotaSizeInBytes"],
+                "storage-label": ["storageLabel"],
+            }[field.value],
+            None,
         )
     user_admin_create_dto = UserAdminCreateDto.model_validate(json_data)
     kwargs["user_admin_create_dto"] = user_admin_create_dto
@@ -262,19 +316,51 @@ def search_users_admin(
     print_response(result, ctx=ctx)
 
 
+class UpdateUserAdminUnset(StrEnum):
+    AVATAR_COLOR = "avatar-color"
+    NAME = "name"
+    PIN_CODE = "pin-code"
+    QUOTA_SIZE_IN_BYTES = "quota-size-in-bytes"
+    STORAGE_LABEL = "storage-label"
+
+
 @app.command("update-user-admin", deprecated=False, rich_help_panel="API commands")
 def update_user_admin(
     ctx: typer.Context,
     id: UUID = typer.Argument(..., help=r""""""),
+    avatar_color: UserAvatarColor | None = typer.Option(
+        None, "--avatar-color", help=r"""User avatar color"""
+    ),
     email: str | None = typer.Option(None, "--email", help=r"""User email"""),
     is_admin: Literal["true", "false"] | None = typer.Option(
         None, "--is-admin", help=r"""Grant admin privileges"""
     ),
+    name: str | None = typer.Option(None, "--name", help=r"""User name"""),
     password: str | None = typer.Option(None, "--password", help=r"""User password"""),
+    pin_code: str | None = typer.Option(
+        None,
+        "--pin-code",
+        help=r"""PIN code
+
+Example: 123456""",
+    ),
+    quota_size_in_bytes: int | None = typer.Option(
+        None,
+        "--quota-size-in-bytes",
+        help=r"""Storage quota in bytes""",
+        min=0,
+        max=9007199254740991,
+    ),
     should_change_password: Literal["true", "false"] | None = typer.Option(
         None,
         "--should-change-password",
         help=r"""Require password change on next login""",
+    ),
+    storage_label: str | None = typer.Option(
+        None, "--storage-label", help=r"""Storage label"""
+    ),
+    unset: list[UpdateUserAdminUnset] = typer.Option(
+        [], "--unset", help="Set a field to null, repeat for several"
     ),
 ) -> None:
     """Update a user
@@ -284,17 +370,39 @@ def update_user_admin(
     kwargs = {}
     json_data = {}
     kwargs["id"] = id
+    if avatar_color is not None:
+        set_nested(json_data, ["avatarColor"], avatar_color)
     if email is not None:
         set_nested(json_data, ["email"], email)
     if is_admin is not None:
         set_nested(json_data, ["isAdmin"], is_admin.lower() == "true")
+    if name is not None:
+        set_nested(json_data, ["name"], name)
     if password is not None:
         set_nested(json_data, ["password"], password)
+    if pin_code is not None:
+        set_nested(json_data, ["pinCode"], pin_code)
+    if quota_size_in_bytes is not None:
+        set_nested(json_data, ["quotaSizeInBytes"], quota_size_in_bytes)
     if should_change_password is not None:
         set_nested(
             json_data,
             ["shouldChangePassword"],
             should_change_password.lower() == "true",
+        )
+    if storage_label is not None:
+        set_nested(json_data, ["storageLabel"], storage_label)
+    for field in unset:
+        set_nested(
+            json_data,
+            {
+                "avatar-color": ["avatarColor"],
+                "name": ["name"],
+                "pin-code": ["pinCode"],
+                "quota-size-in-bytes": ["quotaSizeInBytes"],
+                "storage-label": ["storageLabel"],
+            }[field.value],
+            None,
         )
     user_admin_update_dto = UserAdminUpdateDto.model_validate(json_data)
     kwargs["user_admin_update_dto"] = user_admin_update_dto

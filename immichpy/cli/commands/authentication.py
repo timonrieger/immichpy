@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
 from typing import TYPE_CHECKING, Literal
 
 import typer
@@ -381,6 +382,10 @@ Example: 123456""",
     print_response(result, ctx=ctx)
 
 
+class SignUpAdminUnset(StrEnum):
+    NAME = "name"
+
+
 @app.command("sign-up-admin", deprecated=False, rich_help_panel="API commands")
 def sign_up_admin(
     ctx: typer.Context,
@@ -391,12 +396,22 @@ def sign_up_admin(
 
 Example: testuser@email.com""",
     ),
+    name: str = typer.Option(
+        ...,
+        "--name",
+        help=r"""User name
+
+Example: Admin""",
+    ),
     password: str = typer.Option(
         ...,
         "--password",
         help=r"""User password
 
 Example: password""",
+    ),
+    unset: list[SignUpAdminUnset] = typer.Option(
+        [], "--unset", help="Set a field to null, repeat for several"
     ),
 ) -> None:
     """Register admin
@@ -406,7 +421,10 @@ Example: password""",
     kwargs = {}
     json_data = {}
     set_nested(json_data, ["email"], email)
+    set_nested(json_data, ["name"], name)
     set_nested(json_data, ["password"], password)
+    for field in unset:
+        set_nested(json_data, {"name": ["name"]}[field.value], None)
     sign_up_dto = SignUpDto.model_validate(json_data)
     kwargs["sign_up_dto"] = sign_up_dto
     client: AsyncClient = ctx.obj["client"]

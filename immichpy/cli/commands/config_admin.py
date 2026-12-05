@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
 from typing import TYPE_CHECKING, Literal
 
 import typer
@@ -123,6 +124,11 @@ def preview_storage_template(
         client.config_admin.preview_storage_template, ctx=ctx, **kwargs
     )
     print_response(result, ctx=ctx)
+
+
+class UpdateAdminConfigUnset(StrEnum):
+    OAUTH_DEFAULT_STORAGE_QUOTA = "oauth-default-storage-quota"
+    PASSKEY_DOMAIN = "passkey-domain"
 
 
 @app.command("update-admin-config", deprecated=False, rich_help_panel="API commands")
@@ -637,6 +643,13 @@ def update_admin_config(
     oauth_client_secret: str = typer.Option(
         ..., "--oauth-client-secret", help=r"""Client secret"""
     ),
+    oauth_default_storage_quota: int = typer.Option(
+        ...,
+        "--oauth-default-storage-quota",
+        help=r"""Default storage quota""",
+        min=0,
+        max=9007199254740991,
+    ),
     oauth_enabled: bool = typer.Option(..., "--oauth-enabled", help=r"""Enabled"""),
     oauth_end_session_endpoint: str = typer.Option(
         ..., "--oauth-end-session-endpoint", help=r"""End session endpoint"""
@@ -683,6 +696,9 @@ def update_admin_config(
     ),
     passkey_additional_domains: list[str] = typer.Option(
         ..., "--passkey-additional-domains", help=r"""Additional domains"""
+    ),
+    passkey_domain: str = typer.Option(
+        ..., "--passkey-domain", help=r"""Passkey domain"""
     ),
     passkey_enabled: bool = typer.Option(..., "--passkey-enabled", help=r"""Enabled"""),
     password_login_enabled: bool = typer.Option(
@@ -737,6 +753,9 @@ def update_admin_config(
         help=r"""Delete delay""",
         min=1,
         max=9007199254740991,
+    ),
+    unset: list[UpdateAdminConfigUnset] = typer.Option(
+        [], "--unset", help="Set a field to null, repeat for several"
     ),
 ) -> None:
     """Update the system configuration
@@ -1098,6 +1117,7 @@ def update_admin_config(
     set_nested(json_data, ["oauth", "buttonText"], oauth_button_text)
     set_nested(json_data, ["oauth", "clientId"], oauth_client_id)
     set_nested(json_data, ["oauth", "clientSecret"], oauth_client_secret)
+    set_nested(json_data, ["oauth", "defaultStorageQuota"], oauth_default_storage_quota)
     set_nested(json_data, ["oauth", "enabled"], oauth_enabled)
     set_nested(json_data, ["oauth", "endSessionEndpoint"], oauth_end_session_endpoint)
     set_nested(json_data, ["oauth", "issuerUrl"], oauth_issuer_url)
@@ -1121,6 +1141,7 @@ def update_admin_config(
         oauth_token_endpoint_auth_method,
     )
     set_nested(json_data, ["passkey", "additionalDomains"], passkey_additional_domains)
+    set_nested(json_data, ["passkey", "domain"], passkey_domain)
     set_nested(json_data, ["passkey", "enabled"], passkey_enabled)
     set_nested(json_data, ["passwordLogin", "enabled"], password_login_enabled)
     set_nested(json_data, ["reverseGeocoding", "enabled"], reverse_geocoding_enabled)
@@ -1153,6 +1174,15 @@ def update_admin_config(
     set_nested(json_data, ["trash", "days"], trash_days)
     set_nested(json_data, ["trash", "enabled"], trash_enabled)
     set_nested(json_data, ["user", "deleteDelay"], user_delete_delay)
+    for field in unset:
+        set_nested(
+            json_data,
+            {
+                "oauth-default-storage-quota": ["oauth", "defaultStorageQuota"],
+                "passkey-domain": ["passkey", "domain"],
+            }[field.value],
+            None,
+        )
     admin_config_dto = AdminConfigDto.model_validate(json_data)
     kwargs["admin_config_dto"] = admin_config_dto
     client: AsyncClient = ctx.obj["client"]

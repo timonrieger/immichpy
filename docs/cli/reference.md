@@ -460,6 +460,8 @@ immichpy albums create-album [OPTIONS]
 As a JSON string with keys: role (string), userId (string)
 
 * `--asset-ids <uuid>`: Initial asset IDs
+* `--description <str>`: Album description
+* `--unset <description>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy albums delete-album`
@@ -625,9 +627,11 @@ immichpy albums update-album-info [OPTIONS] {id}
 
 * `--album-name <str>`: Album name
 * `--album-thumbnail-asset-id <uuid>`: Album thumbnail asset ID
+* `--description <str>`: Album description
 * `--is-activity-enabled <true|false>`: Enable activity feed
 * `--is-pinned <true|false>`: Is album pinned
 * `--order <asc|desc>`: Asset sort order
+* `--unset <description>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy albums update-album-user`
@@ -1147,10 +1151,14 @@ immichpy assets update-asset [OPTIONS] {id}
 **Options**:
 
 * `--date-time-original <str>`: Original date and time
+* `--description <str>`: Asset description
 * `--is-favorite <true|false>`: Mark as favorite
 * `--latitude <float range>`: Latitude coordinate  [-90&lt;=x&lt;=90]
+* `--live-photo-video-id <uuid>`: Live photo video ID
 * `--longitude <float range>`: Longitude coordinate  [-180&lt;=x&lt;=180]
+* `--rating <int range>`: Rating in range [1-5] (starred), -1 (rejected), or null (unrated)  [-1&lt;=x&lt;=5]
 * `--visibility <archive|timeline|hidden|locked>`: Asset visibility
+* `--unset <description|live-photo-video-id|rating>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy assets update-asset-metadata`
@@ -1193,12 +1201,16 @@ immichpy assets update-assets [OPTIONS]
 
 * `--date-time-original <str>`: Original date and time
 * `--date-time-relative <int range>`: Relative time offset in minutes  [-9007199254740991&lt;=x&lt;=9007199254740991]
+* `--description <str>`: Asset description
+* `--duplicate-id <str>`: Duplicate ID
 * `--ids <uuid>`: Asset IDs to update  [required]
 * `--is-favorite <true|false>`: Mark as favorite
 * `--latitude <float range>`: Latitude coordinate  [-90&lt;=x&lt;=90]
 * `--longitude <float range>`: Longitude coordinate  [-180&lt;=x&lt;=180]
+* `--rating <int range>`: Rating in range [1-5] (starred), -1 (rejected), or null (unrated)  [-1&lt;=x&lt;=5]
 * `--time-zone <str>`: Time zone (IANA timezone)
 * `--visibility <archive|timeline|hidden|locked>`: Asset visibility
+* `--unset <description|duplicate-id|rating>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy assets update-bulk-asset-metadata`
@@ -1825,10 +1837,15 @@ immichpy auth sign-up-admin [OPTIONS]
 
 Example: <testuser@email.com>  [required]
 
+* `--name <str>`: User name
+
+Example: Admin  [required]
+
 * `--password <str>`: User password
 
 Example: password  [required]
 
+* `--unset <name>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy auth start-o-auth`
@@ -2371,6 +2388,7 @@ immichpy config-admin update-admin-config [OPTIONS]
 * `--oauth-button-text <str>`: Button text  [required]
 * `--oauth-client-id <str>`: Client ID  [required]
 * `--oauth-client-secret <str>`: Client secret  [required]
+* `--oauth-default-storage-quota <int range>`: Default storage quota  [0&lt;=x&lt;=9007199254740991; required]
 * `--oauth-enabled`: Enabled  [required]
 * `--oauth-end-session-endpoint <str>`: End session endpoint  [required]
 * `--oauth-issuer-url <str>`: Issuer URL  [required]
@@ -2386,6 +2404,7 @@ immichpy config-admin update-admin-config [OPTIONS]
 * `--oauth-timeout <int range>`: Timeout  [1&lt;=x&lt;=9007199254740991; required]
 * `--oauth-token-endpoint-auth-method <client_secret_post|client_secret_basic>`: OAuth token endpoint auth method  [required]
 * `--passkey-additional-domains <str>`: Additional domains  [required]
+* `--passkey-domain <str>`: Passkey domain  [required]
 * `--passkey-enabled`: Enabled  [required]
 * `--password-login-enabled`: Enabled  [required]
 * `--reverse-geocoding-enabled`: Enabled  [required]
@@ -2402,6 +2421,7 @@ immichpy config-admin update-admin-config [OPTIONS]
 * `--trash-days <int range>`: Days  [0&lt;=x&lt;=9007199254740991; required]
 * `--trash-enabled`: Enabled  [required]
 * `--user-delete-delay <int range>`: Delete delay  [1&lt;=x&lt;=9007199254740991; required]
+* `--unset <oauth-default-storage-quota|passkey-domain>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ## `immichpy config-public`
@@ -3787,6 +3807,11 @@ immichpy notifications update-notification [OPTIONS] {id}
 
 **Options**:
 
+* `--read-at <ISO 8601>`: Date when notification was read
+
+Example: 2024-01-01T00:00:00.000Z
+
+* `--unset <read-at>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy notifications update-notifications`
@@ -3804,6 +3829,11 @@ immichpy notifications update-notifications [OPTIONS]
 **Options**:
 
 * `--ids <uuid>`: Notification IDs to update  [required]
+* `--read-at <ISO 8601>`: Date when notifications were read
+
+Example: 2024-01-01T00:00:00.000Z
+
+* `--unset <read-at>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ## `immichpy notifications-admin`
@@ -3848,10 +3878,16 @@ immichpy notifications-admin create-notification [OPTIONS]
 
 As a JSON string
 
+* `--description <str>`: Notification description
 * `--level <success|error|warning|info>`: Notification level
+* `--read-at <ISO 8601>`: Date when notification was read
+
+Example: 2024-01-01T00:00:00.000Z
+
 * `--title <str>`: Notification title  [required]
 * `--type <JobFailed|BackupFailed|SystemMessage|AlbumInvite|AlbumUpdate|ClusterGroupRequest|Custom>`: Notification type
 * `--user-id <uuid>`: User ID to send notification to  [required]
+* `--unset <description|read-at>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy notifications-admin get-notification-template-admin`
@@ -4210,6 +4246,8 @@ immichpy passkeys update-passkey [OPTIONS] {id}
 
 **Options**:
 
+* `--name <str>`: Passkey name  [required]
+* `--unset <name>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ## `immichpy people`
@@ -4260,8 +4298,12 @@ immichpy people create-person [OPTIONS]
 
 **Options**:
 
+* `--birth-date <str>`: Person date of birth
+* `--color <str>`: Person color (hex)
 * `--is-favorite <true|false>`: Mark as favorite
 * `--is-hidden <true|false>`: Person visibility (hidden)
+* `--name <str>`: Person name
+* `--unset <birth-date|color|name>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy people delete-people`
@@ -4505,7 +4547,7 @@ immichpy people update-people [OPTIONS]
 
 * `--people <str>`: People to update
 
-As a JSON string with keys: birthDate ([&#x27;string&#x27;, &#x27;null&#x27;]), color ([&#x27;string&#x27;, &#x27;null&#x27;]), featureFaceAssetId (string), id (string), isFavorite (boolean), isHidden (boolean), name ([&#x27;string&#x27;, &#x27;null&#x27;]), userId (string)  [required]
+As a JSON string with keys: birthDate (string), color (string), featureFaceAssetId (string), id (string), isFavorite (boolean), isHidden (boolean), name (string), userId (string)  [required]
 
 * `--help`: Show this message and exit.
 
@@ -4527,10 +4569,14 @@ immichpy people update-person [OPTIONS] {id}
 
 **Options**:
 
+* `--birth-date <str>`: Person date of birth
+* `--color <str>`: Person color (hex)
 * `--feature-face-asset-id <uuid>`: Asset ID used for feature face thumbnail
 * `--is-favorite <true|false>`: Mark as favorite
 * `--is-hidden <true|false>`: Person visibility (hidden)
+* `--name <str>`: Person name
 * `--user-id <uuid>`: Restrict the update to the person record of this User ID
+* `--unset <birth-date|color|name>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy people upsert-people-users`
@@ -4881,6 +4927,8 @@ immichpy search search-asset-statistics [OPTIONS]
 **Options**:
 
 * `--album-ids <uuid>`: Filter by album IDs
+* `--city <str>`: Filter by city name
+* `--country <str>`: Filter by country name
 * `--created-after <ISO 8601>`: Filter by creation date (after)
 
 Example: 2024-01-01T00:00:00.000Z
@@ -4897,9 +4945,13 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-checksum-in <str>`
 * `--filter-checksum-ne <str>`
 * `--filter-checksum-not-in <str>`
+* `--filter-city-eq <str>`
 * `--filter-city-in <str>`
+* `--filter-city-ne <str>`
 * `--filter-city-not-in <str>`
+* `--filter-country-eq <str>`
 * `--filter-country-in <str>`
+* `--filter-country-ne <str>`
 * `--filter-country-not-in <str>`
 * `--filter-created-at-eq <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-gt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
@@ -4908,8 +4960,10 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-description-ends-with <str>`
+* `--filter-description-eq <str>`
 * `--filter-description-in <str>`
 * `--filter-description-like <str>`
+* `--filter-description-ne <str>`
 * `--filter-description-not-in <str>`
 * `--filter-description-not-like <str>`
 * `--filter-description-starts-with <str>`
@@ -4934,36 +4988,52 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-is-favorite-eq <true|false>`
 * `--filter-is-motion-eq <true|false>`
 * `--filter-is-offline-eq <true|false>`
+* `--filter-lens-model-eq <str>`
 * `--filter-lens-model-in <str>`
+* `--filter-lens-model-ne <str>`
 * `--filter-lens-model-not-in <str>`
+* `--filter-library-id-eq <uuid>`
+* `--filter-library-id-ne <uuid>`
+* `--filter-make-eq <str>`
 * `--filter-make-in <str>`
+* `--filter-make-ne <str>`
 * `--filter-make-not-in <str>`
+* `--filter-model-eq <str>`
 * `--filter-model-in <str>`
+* `--filter-model-ne <str>`
 * `--filter-model-not-in <str>`
 * `--filter-ocr-matches <str>`
 * `--filter-or <str>`: As a JSON string with keys: albumIds (object), checksum (object), city (object), country (object), createdAt (object), description (object), encodedVideoPath (object), fileSizeInBytes (object), hasAlbums (object), hasPeople (object), hasTags (object), id (object), isEncoded (object), isFavorite (object), isMotion (object), isOffline (object), lensModel (object), libraryId (object), make (object), model (object), ocr (object), originalFileName (object), originalPath (object), personIds (object), rating (object), state (object), tagIds (object), takenAt (object), trashedAt (object), type (object), updatedAt (object), visibility (object)
 * `--filter-original-file-name-ends-with <str>`
+* `--filter-original-file-name-eq <str>`
 * `--filter-original-file-name-in <str>`
 * `--filter-original-file-name-like <str>`
+* `--filter-original-file-name-ne <str>`
 * `--filter-original-file-name-not-in <str>`
 * `--filter-original-file-name-not-like <str>`
 * `--filter-original-file-name-starts-with <str>`
 * `--filter-original-path-ends-with <str>`
+* `--filter-original-path-eq <str>`
 * `--filter-original-path-in <str>`
 * `--filter-original-path-like <str>`
+* `--filter-original-path-ne <str>`
 * `--filter-original-path-not-in <str>`
 * `--filter-original-path-not-like <str>`
 * `--filter-original-path-starts-with <str>`
 * `--filter-person-ids-all <uuid>`
 * `--filter-person-ids-any <uuid>`
 * `--filter-person-ids-none <uuid>`
+* `--filter-rating-eq <float>`
 * `--filter-rating-gt <float>`
 * `--filter-rating-gte <float>`
 * `--filter-rating-in <float>`
 * `--filter-rating-lt <float>`
 * `--filter-rating-lte <float>`
+* `--filter-rating-ne <float>`
 * `--filter-rating-not-in <float>`
+* `--filter-state-eq <str>`
 * `--filter-state-in <str>`
+* `--filter-state-ne <str>`
 * `--filter-state-not-in <str>`
 * `--filter-tag-ids-all <uuid>`
 * `--filter-tag-ids-any <uuid>`
@@ -4974,10 +5044,12 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-lt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
+* `--filter-trashed-at-eq <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-gt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-gte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-lt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
+* `--filter-trashed-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-type-eq <IMAGE|VIDEO|AUDIO|OTHER>`: Asset type
 * `--filter-type-in <IMAGE|VIDEO|AUDIO|OTHER>`
 * `--filter-type-ne <IMAGE|VIDEO|AUDIO|OTHER>`: Asset type
@@ -4997,8 +5069,15 @@ Example: 2024-01-01T00:00:00.000Z
 * `--is-motion <true|false>`: Filter by motion photo status
 * `--is-not-in-album <true|false>`: Filter assets not in any album
 * `--is-offline <true|false>`: Filter by offline status
+* `--lens-model <str>`: Filter by lens model
+* `--library-id <uuid>`: Library ID to filter by
+* `--make <str>`: Filter by camera make
+* `--model <str>`: Filter by camera model
 * `--ocr <str>`: Filter by OCR text content
 * `--person-ids <uuid>`: Filter by person IDs
+* `--rating <int range>`: Filter by rating [1-5], or null for unrated  [1&lt;=x&lt;=5]
+* `--state <str>`: Filter by state/province name
+* `--tag-ids <uuid>`: Filter by tag IDs
 * `--taken-after <ISO 8601>`: Filter by taken date (after)
 
 Example: 2024-01-01T00:00:00.000Z
@@ -5025,6 +5104,7 @@ Example: 2024-01-01T00:00:00.000Z
 Example: 2024-01-01T00:00:00.000Z
 
 * `--visibility <archive|timeline|hidden|locked>`: Asset visibility
+* `--unset <city|country|filter-city-eq|filter-city-ne|filter-country-eq|filter-country-ne|filter-description-eq|filter-description-ne|filter-lens-model-eq|filter-lens-model-ne|filter-library-id-eq|filter-library-id-ne|filter-make-eq|filter-make-ne|filter-model-eq|filter-model-ne|filter-original-file-name-eq|filter-original-file-name-ne|filter-original-path-eq|filter-original-path-ne|filter-rating-eq|filter-rating-ne|filter-state-eq|filter-state-ne|filter-trashed-at-eq|filter-trashed-at-ne|lens-model|library-id|make|model|rating|state|tag-ids>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy search search-assets`
@@ -5043,6 +5123,8 @@ immichpy search search-assets [OPTIONS]
 
 * `--album-ids <uuid>`: Filter by album IDs
 * `--checksum <str>`: Filter by file checksum
+* `--city <str>`: Filter by city name
+* `--country <str>`: Filter by country name
 * `--created-after <ISO 8601>`: Filter by creation date (after)
 
 Example: 2024-01-01T00:00:00.000Z
@@ -5061,9 +5143,13 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-checksum-in <str>`
 * `--filter-checksum-ne <str>`
 * `--filter-checksum-not-in <str>`
+* `--filter-city-eq <str>`
 * `--filter-city-in <str>`
+* `--filter-city-ne <str>`
 * `--filter-city-not-in <str>`
+* `--filter-country-eq <str>`
 * `--filter-country-in <str>`
+* `--filter-country-ne <str>`
 * `--filter-country-not-in <str>`
 * `--filter-created-at-eq <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-gt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
@@ -5072,8 +5158,10 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-description-ends-with <str>`
+* `--filter-description-eq <str>`
 * `--filter-description-in <str>`
 * `--filter-description-like <str>`
+* `--filter-description-ne <str>`
 * `--filter-description-not-in <str>`
 * `--filter-description-not-like <str>`
 * `--filter-description-starts-with <str>`
@@ -5098,36 +5186,52 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-is-favorite-eq <true|false>`
 * `--filter-is-motion-eq <true|false>`
 * `--filter-is-offline-eq <true|false>`
+* `--filter-lens-model-eq <str>`
 * `--filter-lens-model-in <str>`
+* `--filter-lens-model-ne <str>`
 * `--filter-lens-model-not-in <str>`
+* `--filter-library-id-eq <uuid>`
+* `--filter-library-id-ne <uuid>`
+* `--filter-make-eq <str>`
 * `--filter-make-in <str>`
+* `--filter-make-ne <str>`
 * `--filter-make-not-in <str>`
+* `--filter-model-eq <str>`
 * `--filter-model-in <str>`
+* `--filter-model-ne <str>`
 * `--filter-model-not-in <str>`
 * `--filter-ocr-matches <str>`
 * `--filter-or <str>`: As a JSON string with keys: albumIds (object), checksum (object), city (object), country (object), createdAt (object), description (object), encodedVideoPath (object), fileSizeInBytes (object), hasAlbums (object), hasPeople (object), hasTags (object), id (object), isEncoded (object), isFavorite (object), isMotion (object), isOffline (object), lensModel (object), libraryId (object), make (object), model (object), ocr (object), originalFileName (object), originalPath (object), personIds (object), rating (object), state (object), tagIds (object), takenAt (object), trashedAt (object), type (object), updatedAt (object), visibility (object)
 * `--filter-original-file-name-ends-with <str>`
+* `--filter-original-file-name-eq <str>`
 * `--filter-original-file-name-in <str>`
 * `--filter-original-file-name-like <str>`
+* `--filter-original-file-name-ne <str>`
 * `--filter-original-file-name-not-in <str>`
 * `--filter-original-file-name-not-like <str>`
 * `--filter-original-file-name-starts-with <str>`
 * `--filter-original-path-ends-with <str>`
+* `--filter-original-path-eq <str>`
 * `--filter-original-path-in <str>`
 * `--filter-original-path-like <str>`
+* `--filter-original-path-ne <str>`
 * `--filter-original-path-not-in <str>`
 * `--filter-original-path-not-like <str>`
 * `--filter-original-path-starts-with <str>`
 * `--filter-person-ids-all <uuid>`
 * `--filter-person-ids-any <uuid>`
 * `--filter-person-ids-none <uuid>`
+* `--filter-rating-eq <float>`
 * `--filter-rating-gt <float>`
 * `--filter-rating-gte <float>`
 * `--filter-rating-in <float>`
 * `--filter-rating-lt <float>`
 * `--filter-rating-lte <float>`
+* `--filter-rating-ne <float>`
 * `--filter-rating-not-in <float>`
+* `--filter-state-eq <str>`
 * `--filter-state-in <str>`
+* `--filter-state-ne <str>`
 * `--filter-state-not-in <str>`
 * `--filter-tag-ids-all <uuid>`
 * `--filter-tag-ids-any <uuid>`
@@ -5138,10 +5242,12 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-lt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
+* `--filter-trashed-at-eq <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-gt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-gte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-lt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
+* `--filter-trashed-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-type-eq <IMAGE|VIDEO|AUDIO|OTHER>`: Asset type
 * `--filter-type-in <IMAGE|VIDEO|AUDIO|OTHER>`
 * `--filter-type-ne <IMAGE|VIDEO|AUDIO|OTHER>`: Asset type
@@ -5163,6 +5269,10 @@ Example: 2024-01-01T00:00:00.000Z
 * `--is-not-in-album <true|false>`: Filter assets not in any album
 * `--is-offline <true|false>`: Filter by offline status
 * `--key <str>`
+* `--lens-model <str>`: Filter by lens model
+* `--library-id <uuid>`: Library ID to filter by
+* `--make <str>`: Filter by camera make
+* `--model <str>`: Filter by camera model
 * `--ocr <str>`: Filter by OCR text content
 * `--order <asc|desc>`: Asset sort order
 * `--order-by-direction <asc|desc>`: Asset sort order
@@ -5172,8 +5282,11 @@ Example: 2024-01-01T00:00:00.000Z
 * `--page <int range>`: Page number  [1&lt;=x&lt;=9007199254740991]
 * `--person-ids <uuid>`: Filter by person IDs
 * `--preview-path <str>`: Filter by preview file path
+* `--rating <int range>`: Filter by rating [1-5], or null for unrated  [1&lt;=x&lt;=5]
 * `--size <int range>`: Number of results to return  [1&lt;=x&lt;=1000]
 * `--slug <str>`
+* `--state <str>`: Filter by state/province name
+* `--tag-ids <uuid>`: Filter by tag IDs
 * `--taken-after <ISO 8601>`: Filter by taken date (after)
 
 Example: 2024-01-01T00:00:00.000Z
@@ -5205,6 +5318,7 @@ Example: 2024-01-01T00:00:00.000Z
 * `--with-exif <true|false>`: Include EXIF data in response
 * `--with-people <true|false>`: Include people data in response
 * `--with-stacked <true|false>`: Include stacked assets
+* `--unset <city|country|filter-city-eq|filter-city-ne|filter-country-eq|filter-country-ne|filter-description-eq|filter-description-ne|filter-lens-model-eq|filter-lens-model-ne|filter-library-id-eq|filter-library-id-ne|filter-make-eq|filter-make-ne|filter-model-eq|filter-model-ne|filter-original-file-name-eq|filter-original-file-name-ne|filter-original-path-eq|filter-original-path-ne|filter-rating-eq|filter-rating-ne|filter-state-eq|filter-state-ne|filter-trashed-at-eq|filter-trashed-at-ne|lens-model|library-id|make|model|rating|state|tag-ids>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy search search-large-assets`
@@ -5238,16 +5352,16 @@ Example: 2024-01-01T00:00:00.000Z
 * `--is-not-in-album <true|false>`: Filter assets not in any album
 * `--is-offline <true|false>`: Filter by offline status
 * `--lens-model <str>`: Filter by lens model
-* `--library-id <str>`: Library ID to filter by
+* `--library-id <uuid>`: Library ID to filter by
 * `--make <str>`: Filter by camera make
 * `--min-file-size <int range>`: Minimum file size in bytes  [0&lt;=x&lt;=9007199254740991]
 * `--model <str>`: Filter by camera model
 * `--ocr <str>`: Filter by OCR text content
 * `--person-ids <uuid>`: Filter by person IDs
-* `--rating <str>`: Filter by rating [1-5], or null for unrated
+* `--rating <int range>`: Filter by rating [1-5], or null for unrated  [1&lt;=x&lt;=5]
 * `--size <int range>`: Number of results to return  [1&lt;=x&lt;=1000]
 * `--state <str>`: Filter by state/province name
-* `--tag-ids <str>`: Filter by tag IDs
+* `--tag-ids <uuid>`: Filter by tag IDs
 * `--taken-after <ISO 8601>`: Filter by taken date (after)
 
 Example: 2024-01-01T00:00:00.000Z
@@ -5328,6 +5442,8 @@ immichpy search search-random [OPTIONS]
 **Options**:
 
 * `--album-ids <uuid>`: Filter by album IDs
+* `--city <str>`: Filter by city name
+* `--country <str>`: Filter by country name
 * `--created-after <ISO 8601>`: Filter by creation date (after)
 
 Example: 2024-01-01T00:00:00.000Z
@@ -5343,9 +5459,13 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-checksum-in <str>`
 * `--filter-checksum-ne <str>`
 * `--filter-checksum-not-in <str>`
+* `--filter-city-eq <str>`
 * `--filter-city-in <str>`
+* `--filter-city-ne <str>`
 * `--filter-city-not-in <str>`
+* `--filter-country-eq <str>`
 * `--filter-country-in <str>`
+* `--filter-country-ne <str>`
 * `--filter-country-not-in <str>`
 * `--filter-created-at-eq <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-gt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
@@ -5354,8 +5474,10 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-description-ends-with <str>`
+* `--filter-description-eq <str>`
 * `--filter-description-in <str>`
 * `--filter-description-like <str>`
+* `--filter-description-ne <str>`
 * `--filter-description-not-in <str>`
 * `--filter-description-not-like <str>`
 * `--filter-description-starts-with <str>`
@@ -5380,36 +5502,52 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-is-favorite-eq <true|false>`
 * `--filter-is-motion-eq <true|false>`
 * `--filter-is-offline-eq <true|false>`
+* `--filter-lens-model-eq <str>`
 * `--filter-lens-model-in <str>`
+* `--filter-lens-model-ne <str>`
 * `--filter-lens-model-not-in <str>`
+* `--filter-library-id-eq <uuid>`
+* `--filter-library-id-ne <uuid>`
+* `--filter-make-eq <str>`
 * `--filter-make-in <str>`
+* `--filter-make-ne <str>`
 * `--filter-make-not-in <str>`
+* `--filter-model-eq <str>`
 * `--filter-model-in <str>`
+* `--filter-model-ne <str>`
 * `--filter-model-not-in <str>`
 * `--filter-ocr-matches <str>`
 * `--filter-or <str>`: As a JSON string with keys: albumIds (object), checksum (object), city (object), country (object), createdAt (object), description (object), encodedVideoPath (object), fileSizeInBytes (object), hasAlbums (object), hasPeople (object), hasTags (object), id (object), isEncoded (object), isFavorite (object), isMotion (object), isOffline (object), lensModel (object), libraryId (object), make (object), model (object), ocr (object), originalFileName (object), originalPath (object), personIds (object), rating (object), state (object), tagIds (object), takenAt (object), trashedAt (object), type (object), updatedAt (object), visibility (object)
 * `--filter-original-file-name-ends-with <str>`
+* `--filter-original-file-name-eq <str>`
 * `--filter-original-file-name-in <str>`
 * `--filter-original-file-name-like <str>`
+* `--filter-original-file-name-ne <str>`
 * `--filter-original-file-name-not-in <str>`
 * `--filter-original-file-name-not-like <str>`
 * `--filter-original-file-name-starts-with <str>`
 * `--filter-original-path-ends-with <str>`
+* `--filter-original-path-eq <str>`
 * `--filter-original-path-in <str>`
 * `--filter-original-path-like <str>`
+* `--filter-original-path-ne <str>`
 * `--filter-original-path-not-in <str>`
 * `--filter-original-path-not-like <str>`
 * `--filter-original-path-starts-with <str>`
 * `--filter-person-ids-all <uuid>`
 * `--filter-person-ids-any <uuid>`
 * `--filter-person-ids-none <uuid>`
+* `--filter-rating-eq <float>`
 * `--filter-rating-gt <float>`
 * `--filter-rating-gte <float>`
 * `--filter-rating-in <float>`
 * `--filter-rating-lt <float>`
 * `--filter-rating-lte <float>`
+* `--filter-rating-ne <float>`
 * `--filter-rating-not-in <float>`
+* `--filter-state-eq <str>`
 * `--filter-state-in <str>`
+* `--filter-state-ne <str>`
 * `--filter-state-not-in <str>`
 * `--filter-tag-ids-all <uuid>`
 * `--filter-tag-ids-any <uuid>`
@@ -5420,10 +5558,12 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-lt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
+* `--filter-trashed-at-eq <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-gt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-gte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-lt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
+* `--filter-trashed-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-type-eq <IMAGE|VIDEO|AUDIO|OTHER>`: Asset type
 * `--filter-type-in <IMAGE|VIDEO|AUDIO|OTHER>`
 * `--filter-type-ne <IMAGE|VIDEO|AUDIO|OTHER>`: Asset type
@@ -5443,9 +5583,16 @@ Example: 2024-01-01T00:00:00.000Z
 * `--is-motion <true|false>`: Filter by motion photo status
 * `--is-not-in-album <true|false>`: Filter assets not in any album
 * `--is-offline <true|false>`: Filter by offline status
+* `--lens-model <str>`: Filter by lens model
+* `--library-id <uuid>`: Library ID to filter by
+* `--make <str>`: Filter by camera make
+* `--model <str>`: Filter by camera model
 * `--ocr <str>`: Filter by OCR text content
 * `--person-ids <uuid>`: Filter by person IDs
+* `--rating <int range>`: Filter by rating [1-5], or null for unrated  [1&lt;=x&lt;=5]
 * `--size <int range>`: Number of results to return  [1&lt;=x&lt;=1000]
+* `--state <str>`: Filter by state/province name
+* `--tag-ids <uuid>`: Filter by tag IDs
 * `--taken-after <ISO 8601>`: Filter by taken date (after)
 
 Example: 2024-01-01T00:00:00.000Z
@@ -5476,6 +5623,7 @@ Example: 2024-01-01T00:00:00.000Z
 * `--with-exif <true|false>`: Include EXIF data in response
 * `--with-people <true|false>`: Include people data in response
 * `--with-stacked <true|false>`: Include stacked assets
+* `--unset <city|country|filter-city-eq|filter-city-ne|filter-country-eq|filter-country-ne|filter-description-eq|filter-description-ne|filter-lens-model-eq|filter-lens-model-ne|filter-library-id-eq|filter-library-id-ne|filter-make-eq|filter-make-ne|filter-model-eq|filter-model-ne|filter-original-file-name-eq|filter-original-file-name-ne|filter-original-path-eq|filter-original-path-ne|filter-rating-eq|filter-rating-ne|filter-state-eq|filter-state-ne|filter-trashed-at-eq|filter-trashed-at-ne|lens-model|library-id|make|model|rating|state|tag-ids>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy search search-smart`
@@ -5493,6 +5641,8 @@ immichpy search search-smart [OPTIONS]
 **Options**:
 
 * `--album-ids <uuid>`: Filter by album IDs
+* `--city <str>`: Filter by city name
+* `--country <str>`: Filter by country name
 * `--created-after <ISO 8601>`: Filter by creation date (after)
 
 Example: 2024-01-01T00:00:00.000Z
@@ -5509,9 +5659,13 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-checksum-in <str>`
 * `--filter-checksum-ne <str>`
 * `--filter-checksum-not-in <str>`
+* `--filter-city-eq <str>`
 * `--filter-city-in <str>`
+* `--filter-city-ne <str>`
 * `--filter-city-not-in <str>`
+* `--filter-country-eq <str>`
 * `--filter-country-in <str>`
+* `--filter-country-ne <str>`
 * `--filter-country-not-in <str>`
 * `--filter-created-at-eq <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-gt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
@@ -5520,8 +5674,10 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-description-ends-with <str>`
+* `--filter-description-eq <str>`
 * `--filter-description-in <str>`
 * `--filter-description-like <str>`
+* `--filter-description-ne <str>`
 * `--filter-description-not-in <str>`
 * `--filter-description-not-like <str>`
 * `--filter-description-starts-with <str>`
@@ -5546,36 +5702,52 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-is-favorite-eq <true|false>`
 * `--filter-is-motion-eq <true|false>`
 * `--filter-is-offline-eq <true|false>`
+* `--filter-lens-model-eq <str>`
 * `--filter-lens-model-in <str>`
+* `--filter-lens-model-ne <str>`
 * `--filter-lens-model-not-in <str>`
+* `--filter-library-id-eq <uuid>`
+* `--filter-library-id-ne <uuid>`
+* `--filter-make-eq <str>`
 * `--filter-make-in <str>`
+* `--filter-make-ne <str>`
 * `--filter-make-not-in <str>`
+* `--filter-model-eq <str>`
 * `--filter-model-in <str>`
+* `--filter-model-ne <str>`
 * `--filter-model-not-in <str>`
 * `--filter-ocr-matches <str>`
 * `--filter-or <str>`: As a JSON string with keys: albumIds (object), checksum (object), city (object), country (object), createdAt (object), description (object), encodedVideoPath (object), fileSizeInBytes (object), hasAlbums (object), hasPeople (object), hasTags (object), id (object), isEncoded (object), isFavorite (object), isMotion (object), isOffline (object), lensModel (object), libraryId (object), make (object), model (object), ocr (object), originalFileName (object), originalPath (object), personIds (object), rating (object), state (object), tagIds (object), takenAt (object), trashedAt (object), type (object), updatedAt (object), visibility (object)
 * `--filter-original-file-name-ends-with <str>`
+* `--filter-original-file-name-eq <str>`
 * `--filter-original-file-name-in <str>`
 * `--filter-original-file-name-like <str>`
+* `--filter-original-file-name-ne <str>`
 * `--filter-original-file-name-not-in <str>`
 * `--filter-original-file-name-not-like <str>`
 * `--filter-original-file-name-starts-with <str>`
 * `--filter-original-path-ends-with <str>`
+* `--filter-original-path-eq <str>`
 * `--filter-original-path-in <str>`
 * `--filter-original-path-like <str>`
+* `--filter-original-path-ne <str>`
 * `--filter-original-path-not-in <str>`
 * `--filter-original-path-not-like <str>`
 * `--filter-original-path-starts-with <str>`
 * `--filter-person-ids-all <uuid>`
 * `--filter-person-ids-any <uuid>`
 * `--filter-person-ids-none <uuid>`
+* `--filter-rating-eq <float>`
 * `--filter-rating-gt <float>`
 * `--filter-rating-gte <float>`
 * `--filter-rating-in <float>`
 * `--filter-rating-lt <float>`
 * `--filter-rating-lte <float>`
+* `--filter-rating-ne <float>`
 * `--filter-rating-not-in <float>`
+* `--filter-state-eq <str>`
 * `--filter-state-in <str>`
+* `--filter-state-ne <str>`
 * `--filter-state-not-in <str>`
 * `--filter-tag-ids-all <uuid>`
 * `--filter-tag-ids-any <uuid>`
@@ -5586,10 +5758,12 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-lt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
+* `--filter-trashed-at-eq <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-gt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-gte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-lt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
+* `--filter-trashed-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-type-eq <IMAGE|VIDEO|AUDIO|OTHER>`: Asset type
 * `--filter-type-in <IMAGE|VIDEO|AUDIO|OTHER>`
 * `--filter-type-ne <IMAGE|VIDEO|AUDIO|OTHER>`: Asset type
@@ -5610,12 +5784,19 @@ Example: 2024-01-01T00:00:00.000Z
 * `--is-not-in-album <true|false>`: Filter assets not in any album
 * `--is-offline <true|false>`: Filter by offline status
 * `--language <str>`: Search language code
+* `--lens-model <str>`: Filter by lens model
+* `--library-id <uuid>`: Library ID to filter by
+* `--make <str>`: Filter by camera make
+* `--model <str>`: Filter by camera model
 * `--ocr <str>`: Filter by OCR text content
 * `--page <int range>`: Page number  [1&lt;=x&lt;=9007199254740991]
 * `--person-ids <uuid>`: Filter by person IDs
 * `--query <str>`: Natural language search query
 * `--query-asset-id <uuid>`: Asset ID to use as search reference
+* `--rating <int range>`: Filter by rating [1-5], or null for unrated  [1&lt;=x&lt;=5]
 * `--size <int range>`: Number of results to return  [1&lt;=x&lt;=1000]
+* `--state <str>`: Filter by state/province name
+* `--tag-ids <uuid>`: Filter by tag IDs
 * `--taken-after <ISO 8601>`: Filter by taken date (after)
 
 Example: 2024-01-01T00:00:00.000Z
@@ -5644,6 +5825,7 @@ Example: 2024-01-01T00:00:00.000Z
 * `--visibility <archive|timeline|hidden|locked>`: Asset visibility
 * `--with-deleted <true|false>`: Include deleted assets
 * `--with-exif <true|false>`: Include EXIF data in response
+* `--unset <city|country|filter-city-eq|filter-city-ne|filter-country-eq|filter-country-ne|filter-description-eq|filter-description-ne|filter-lens-model-eq|filter-lens-model-ne|filter-library-id-eq|filter-library-id-ne|filter-make-eq|filter-make-ne|filter-model-eq|filter-model-ne|filter-original-file-name-eq|filter-original-file-name-ne|filter-original-path-eq|filter-original-path-ne|filter-rating-eq|filter-rating-ne|filter-state-eq|filter-state-ne|filter-trashed-at-eq|filter-trashed-at-ne|lens-model|library-id|make|model|rating|state|tag-ids>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ## `immichpy server`
@@ -5944,7 +6126,10 @@ immichpy sessions create-session [OPTIONS]
 
 **Options**:
 
+* `--device-os <str>`: Device OS
+* `--device-type <str>`: Device type
 * `--duration <int range>`: Session duration in seconds  [1&lt;=x&lt;=9007199254740991]
+* `--unset <device-os|device-type>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy sessions delete-all-sessions`
@@ -6107,8 +6292,16 @@ immichpy shared-links create-shared-link [OPTIONS]
 * `--allow-download <true|false>`: Allow downloads
 * `--allow-upload <true|false>`: Allow uploads
 * `--asset-ids <uuid>`: Asset IDs (for individual assets)
+* `--description <str>`: Link description
+* `--expires-at <ISO 8601>`: Expiration date
+
+Example: 2024-01-01T00:00:00.000Z
+
+* `--password <str>`: Link password
 * `--show-metadata <true|false>`: Show metadata
+* `--slug <str>`: Custom URL slug
 * `--type <ALBUM|INDIVIDUAL>`: Shared link type  [required]
+* `--unset <description|expires-at|password|slug>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy shared-links get-all-shared-links`
@@ -6250,7 +6443,15 @@ immichpy shared-links update-shared-link [OPTIONS] {id}
 
 * `--allow-download <true|false>`: Allow downloads
 * `--allow-upload <true|false>`: Allow uploads
+* `--description <str>`: Link description
+* `--expires-at <ISO 8601>`: Expiration date
+
+Example: 2024-01-01T00:00:00.000Z
+
+* `--password <str>`: Link password
 * `--show-metadata <true|false>`: Show metadata
+* `--slug <str>`: Custom URL slug
+* `--unset <description|expires-at|password|slug>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ## `immichpy stacks`
@@ -6713,6 +6914,7 @@ immichpy system-config update-config [OPTIONS]
 * `--oauth-button-text <str>`: Button text  [required]
 * `--oauth-client-id <str>`: Client ID  [required]
 * `--oauth-client-secret <str>`: Client secret  [required]
+* `--oauth-default-storage-quota <int range>`: Default storage quota  [0&lt;=x&lt;=9007199254740991; required]
 * `--oauth-enabled`: Enabled  [required]
 * `--oauth-end-session-endpoint <str>`: End session endpoint  [required]
 * `--oauth-issuer-url <str>`: Issuer URL  [required]
@@ -6728,6 +6930,7 @@ immichpy system-config update-config [OPTIONS]
 * `--oauth-timeout <int range>`: Timeout  [1&lt;=x&lt;=9007199254740991; required]
 * `--oauth-token-endpoint-auth-method <client_secret_post|client_secret_basic>`: OAuth token endpoint auth method  [required]
 * `--passkey-additional-domains <str>`: Additional domains  [required]
+* `--passkey-domain <str>`: Passkey domain  [required]
 * `--passkey-enabled`: Enabled  [required]
 * `--password-login-enabled`: Enabled  [required]
 * `--reverse-geocoding-enabled`: Enabled  [required]
@@ -6744,6 +6947,7 @@ immichpy system-config update-config [OPTIONS]
 * `--trash-days <int range>`: Days  [0&lt;=x&lt;=9007199254740991; required]
 * `--trash-enabled`: Enabled  [required]
 * `--user-delete-delay <int range>`: Delete delay  [1&lt;=x&lt;=9007199254740991; required]
+* `--unset <oauth-default-storage-quota|passkey-domain>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ## `immichpy system-metadata`
@@ -6914,7 +7118,10 @@ immichpy tags create-tag [OPTIONS]
 
 **Options**:
 
+* `--color <str>`: Tag color (hex)
 * `--name <str>`: Tag name  [required]
+* `--parent-id <uuid>`: Parent tag ID
+* `--unset <color|parent-id>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy tags delete-tag`
@@ -7050,7 +7257,9 @@ immichpy tags update-tag [OPTIONS] {id}
 
 **Options**:
 
+* `--color <str>`: Tag color (hex)
 * `--name <str>`: Tag name
+* `--unset <color>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy tags upsert-tags`
@@ -7578,7 +7787,10 @@ immichpy users update-my-user [OPTIONS]
 
 **Options**:
 
+* `--avatar-color <primary|pink|red|yellow|blue|green|purple|orange|gray|amber>`: User avatar color
 * `--email <str>`: User email
+* `--name <str>`: User name
+* `--unset <avatar-color|name>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy users get-profile-image-to-file`
@@ -7649,11 +7861,20 @@ immichpy users-admin create-user-admin [OPTIONS]
 
 **Options**:
 
+* `--avatar-color <primary|pink|red|yellow|blue|green|purple|orange|gray|amber>`: User avatar color
 * `--email <str>`: User email  [required]
 * `--is-admin <true|false>`: Grant admin privileges
+* `--name <str>`: User name  [required]
 * `--notify <true|false>`: Send notification email
 * `--password <str>`: User password  [required]
+* `--pin-code <str>`: PIN code
+
+Example: 123456
+
+* `--quota-size-in-bytes <int range>`: Storage quota in bytes  [0&lt;=x&lt;=9007199254740991]
 * `--should-change-password <true|false>`: Require password change on next login
+* `--storage-label <str>`: Storage label
+* `--unset <avatar-color|name|pin-code|quota-size-in-bytes|storage-label>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy users-admin delete-user-admin`
@@ -7845,10 +8066,19 @@ immichpy users-admin update-user-admin [OPTIONS] {id}
 
 **Options**:
 
+* `--avatar-color <primary|pink|red|yellow|blue|green|purple|orange|gray|amber>`: User avatar color
 * `--email <str>`: User email
 * `--is-admin <true|false>`: Grant admin privileges
+* `--name <str>`: User name
 * `--password <str>`: User password
+* `--pin-code <str>`: PIN code
+
+Example: 123456
+
+* `--quota-size-in-bytes <int range>`: Storage quota in bytes  [0&lt;=x&lt;=9007199254740991]
 * `--should-change-password <true|false>`: Require password change on next login
+* `--storage-label <str>`: Storage label
+* `--unset <avatar-color|name|pin-code|quota-size-in-bytes|storage-label>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy users-admin update-user-preferences-admin`
@@ -7997,10 +8227,13 @@ immichpy workflows create-workflow [OPTIONS]
 
 **Options**:
 
+* `--description <str>`: Workflow description
 * `--enabled <true|false>`: Workflow enabled
 * `--logging <true|false>`: Workflow logs run results
+* `--name <str>`: Workflow name
 * `--steps <str>`: As a JSON string with keys: config (object), enabled (boolean), method (string)
 * `--trigger <AssetCreate|AssetMetadataExtraction|AssetOcrExtraction|AssetTagged>`: Plugin trigger type  [required]
+* `--unset <description|name>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy workflows delete-workflow`
@@ -8145,10 +8378,13 @@ immichpy workflows update-workflow [OPTIONS] {id}
 
 **Options**:
 
+* `--description <str>`: Workflow description
 * `--enabled <true|false>`: Workflow enabled
 * `--logging <true|false>`: Workflow logs run results
+* `--name <str>`: Workflow name
 * `--steps <str>`: As a JSON string with keys: config (object), enabled (boolean), method (string)
 * `--trigger <AssetCreate|AssetMetadataExtraction|AssetOcrExtraction|AssetTagged>`: Plugin trigger type
+* `--unset <description|name>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ## `immichpy backups`
