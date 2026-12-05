@@ -80,8 +80,9 @@ async def get_server_version_with_timeout(base_url: str, api_key: str) -> None:
 Catch [UnauthorizedException](reference/exceptions.md#immichpy.client.generated.exceptions.UnauthorizedException) (401) and [ForbiddenException](reference/exceptions.md#immichpy.client.generated.exceptions.ForbiddenException) (403) when validating an API key or user access, and surface a clear message to the user:
 
 ```python
-from immichpy import ApiException, AsyncClient
-from immichpy.client.generated.exceptions import (
+from immichpy import (
+    ApiException,
+    AsyncClient,
     ForbiddenException,
     UnauthorizedException,
 )
@@ -101,9 +102,10 @@ async def validate_api_key(base_url: str, api_key: str) -> str:
 When creating a resource that might already exist (e.g. album by name), catch [ConflictException](reference/exceptions.md#immichpy.client.generated.exceptions.ConflictException) (409) and [UnprocessableEntityException](reference/exceptions.md#immichpy.client.generated.exceptions.UnprocessableEntityException) (422) to raise a clear error message.
 
 ```python
-from immichpy import AsyncClient, CreateAlbumDto
-from immichpy.client.generated.exceptions import (
+from immichpy import (
+    AsyncClient,
     ConflictException,
+    CreateAlbumDto,
     UnprocessableEntityException,
 )
 
