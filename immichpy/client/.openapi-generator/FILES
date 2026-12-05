@@ -52,6 +52,7 @@ generated/models/activity_create_dto.py
 generated/models/activity_response_dto.py
 generated/models/activity_statistics_response_dto.py
 generated/models/add_users_dto.py
+generated/models/admin_config_apprise_dto.py
 generated/models/admin_config_backups_dto.py
 generated/models/admin_config_clip_dto.py
 generated/models/admin_config_database_backup_dto.py
@@ -61,6 +62,8 @@ generated/models/admin_config_f_fmpeg_dto.py
 generated/models/admin_config_f_fmpeg_realtime_dto.py
 generated/models/admin_config_faces_dto.py
 generated/models/admin_config_facial_recognition_dto.py
+generated/models/admin_config_field_dto.py
+generated/models/admin_config_field_source_dto.py
 generated/models/admin_config_generated_fullsize_image_dto.py
 generated/models/admin_config_generated_image_dto.py
 generated/models/admin_config_image_dto.py
@@ -109,6 +112,9 @@ generated/models/api_key_create_dto.py
 generated/models/api_key_create_response_dto.py
 generated/models/api_key_response_dto.py
 generated/models/api_key_update_dto.py
+generated/models/apprise_notifications_response.py
+generated/models/apprise_notifications_update.py
+generated/models/apprise_tags_response_dto.py
 generated/models/asset_bulk_delete_dto.py
 generated/models/asset_bulk_update_dto.py
 generated/models/asset_bulk_upload_check_dto.py
@@ -156,6 +162,9 @@ generated/models/asset_type_enum.py
 generated/models/asset_upload_action.py
 generated/models/asset_visibility.py
 generated/models/audio_codec.py
+generated/models/auth_code_create_dto.py
+generated/models/auth_code_exchange_dto.py
+generated/models/auth_code_response_dto.py
 generated/models/auth_status_response_dto.py
 generated/models/avatar_update.py
 generated/models/bool_filter.py
@@ -171,6 +180,7 @@ generated/models/change_password_dto.py
 generated/models/cluster_group_request_create_dto.py
 generated/models/cluster_group_request_response_dto.py
 generated/models/colorspace.py
+generated/models/config_source.py
 generated/models/contributor_count_response_dto.py
 generated/models/cq_mode.py
 generated/models/create_album_dto.py
@@ -193,6 +203,7 @@ generated/models/duplicate_resolve_group_dto.py
 generated/models/duplicate_response_dto.py
 generated/models/email_notifications_response.py
 generated/models/email_notifications_update.py
+generated/models/email_template.py
 generated/models/enum_filter_asset_type.py
 generated/models/enum_filter_asset_visibility.py
 generated/models/exif_response_dto.py
@@ -203,6 +214,7 @@ generated/models/hls_video_resolution.py
 generated/models/id_filter.py
 generated/models/id_filter_nullable.py
 generated/models/ids_filter.py
+generated/models/image_effort.py
 generated/models/image_format.py
 generated/models/integrity_report.py
 generated/models/integrity_report_response_dto.py
@@ -373,6 +385,10 @@ generated/models/stack_response_dto.py
 generated/models/stack_update_dto.py
 generated/models/statistics_search_dto.py
 generated/models/storage_folder.py
+generated/models/storage_template_options_response_dto.py
+generated/models/storage_template_preset_dto.py
+generated/models/storage_template_preview_dto.py
+generated/models/storage_template_preview_response_dto.py
 generated/models/string_filter.py
 generated/models/string_filter_nullable.py
 generated/models/string_pattern_filter.py
@@ -387,6 +403,7 @@ generated/models/sync_album_user_delete_v1.py
 generated/models/sync_album_user_v1.py
 generated/models/sync_album_v1.py
 generated/models/sync_album_v2.py
+generated/models/sync_album_v3.py
 generated/models/sync_asset_delete_v1.py
 generated/models/sync_asset_edit_delete_v1.py
 generated/models/sync_asset_edit_v1.py
@@ -410,6 +427,7 @@ generated/models/sync_memory_v1.py
 generated/models/sync_memory_v2.py
 generated/models/sync_partner_delete_v1.py
 generated/models/sync_partner_v1.py
+generated/models/sync_pending_reset_v1.py
 generated/models/sync_person_delete_v1.py
 generated/models/sync_person_v1.py
 generated/models/sync_request_type.py
@@ -427,6 +445,8 @@ generated/models/tag_create_dto.py
 generated/models/tag_response_dto.py
 generated/models/tag_update_dto.py
 generated/models/tag_upsert_dto.py
+generated/models/tags_for_assets_dto.py
+generated/models/tags_for_assets_response_dto.py
 generated/models/tags_response.py
 generated/models/tags_update.py
 generated/models/template_dto.py
@@ -448,6 +468,7 @@ generated/models/user_admin_delete_dto.py
 generated/models/user_admin_response_dto.py
 generated/models/user_admin_update_dto.py
 generated/models/user_avatar_color.py
+generated/models/user_config_apprise_dto.py
 generated/models/user_config_clip_dto.py
 generated/models/user_config_dto.py
 generated/models/user_config_duplicate_detection_dto.py

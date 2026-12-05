@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from enum import Enum
 from typing import TYPE_CHECKING, Literal
 
 import typer
@@ -17,10 +16,12 @@ from immichpy.client.generated.models import (
     Colorspace,
     CQMode,
     HlsVideoResolution,
+    ImageEffort,
     ImageFormat,
     LogLevel,
     OAuthTokenEndpointAuthMethod,
     ReleaseChannel,
+    StorageTemplatePreviewDto,
     ToneMapping,
     TranscodeHWAccel,
     TranscodePolicy,
@@ -65,17 +66,68 @@ def get_admin_config_defaults(
     print_response(result, ctx=ctx)
 
 
-class UpdateAdminConfigUnset(str, Enum):
-    OAUTH_DEFAULT_STORAGE_QUOTA = "oauth-default-storage-quota"
-    PASSKEY_DOMAIN = "passkey-domain"
+@app.command(
+    "get-admin-config-fields", deprecated=False, rich_help_panel="API commands"
+)
+def get_admin_config_fields(
+    ctx: typer.Context,
+) -> None:
+    """Get the admin configuration fields
+
+    [link=https://api.immich.app/endpoints/config-admin/getAdminConfigFields]Immich API documentation[/link]
+    """
+    kwargs = {}
+    client: AsyncClient = ctx.obj["client"]
+    result = run_command(client.config_admin.get_admin_config_fields, ctx=ctx, **kwargs)
+    print_response(result, ctx=ctx)
+
+
+@app.command(
+    "get-admin-storage-template-options",
+    deprecated=False,
+    rich_help_panel="API commands",
+)
+def get_admin_storage_template_options(
+    ctx: typer.Context,
+) -> None:
+    """Get storage template options
+
+    [link=https://api.immich.app/endpoints/config-admin/getAdminStorageTemplateOptions]Immich API documentation[/link]
+    """
+    kwargs = {}
+    client: AsyncClient = ctx.obj["client"]
+    result = run_command(
+        client.config_admin.get_admin_storage_template_options, ctx=ctx, **kwargs
+    )
+    print_response(result, ctx=ctx)
+
+
+@app.command(
+    "preview-storage-template", deprecated=False, rich_help_panel="API commands"
+)
+def preview_storage_template(
+    ctx: typer.Context,
+    template: str = typer.Option(..., "--template", help=r"""Storage template"""),
+) -> None:
+    """Preview a storage template
+
+    [link=https://api.immich.app/endpoints/config-admin/previewStorageTemplate]Immich API documentation[/link]
+    """
+    kwargs = {}
+    json_data = {}
+    set_nested(json_data, ["template"], template)
+    storage_template_preview_dto = StorageTemplatePreviewDto.model_validate(json_data)
+    kwargs["storage_template_preview_dto"] = storage_template_preview_dto
+    client: AsyncClient = ctx.obj["client"]
+    result = run_command(
+        client.config_admin.preview_storage_template, ctx=ctx, **kwargs
+    )
+    print_response(result, ctx=ctx)
 
 
 @app.command("update-admin-config", deprecated=False, rich_help_panel="API commands")
 def update_admin_config(
     ctx: typer.Context,
-    backup_beta: Literal["true", "false"] | None = typer.Option(
-        None, "--backup-beta", help=r"""Whether the backups feature is enabled"""
-    ),
     backup_database_cron_expression: str = typer.Option(
         ..., "--backup-database-cron-expression", help=r"""Cron expression"""
     ),
@@ -167,6 +219,9 @@ def update_admin_config(
     image_extract_embedded: bool = typer.Option(
         ..., "--image-extract-embedded", help=r"""Extract embedded"""
     ),
+    image_fullsize_effort: ImageEffort = typer.Option(
+        ..., "--image-fullsize-effort", help=r"""Image effort"""
+    ),
     image_fullsize_enabled: bool = typer.Option(
         ..., "--image-fullsize-enabled", help=r"""Enabled"""
     ),
@@ -179,6 +234,9 @@ def update_admin_config(
     image_fullsize_quality: int = typer.Option(
         ..., "--image-fullsize-quality", help=r"""Quality""", min=1, max=100
     ),
+    image_preview_effort: ImageEffort = typer.Option(
+        ..., "--image-preview-effort", help=r"""Image effort"""
+    ),
     image_preview_format: ImageFormat = typer.Option(
         ..., "--image-preview-format", help=r"""Image format"""
     ),
@@ -190,6 +248,9 @@ def update_admin_config(
     ),
     image_preview_size: int = typer.Option(
         ..., "--image-preview-size", help=r"""Size""", min=1, max=9007199254740991
+    ),
+    image_thumbnail_effort: ImageEffort = typer.Option(
+        ..., "--image-thumbnail-effort", help=r"""Image effort"""
     ),
     image_thumbnail_format: ImageFormat = typer.Option(
         ..., "--image-thumbnail-format", help=r"""Image format"""
@@ -492,6 +553,32 @@ def update_admin_config(
     nightly_tasks_sync_quota_usage: bool = typer.Option(
         ..., "--nightly-tasks-sync-quota-usage", help=r"""Sync quota usage"""
     ),
+    notifications_apprise_config_id: str = typer.Option(
+        ...,
+        "--notifications-apprise-config-id",
+        help=r"""Apprise configuration ID the username and password belong to""",
+    ),
+    notifications_apprise_enabled: bool = typer.Option(
+        ...,
+        "--notifications-apprise-enabled",
+        help=r"""Whether Apprise notifications are enabled""",
+    ),
+    notifications_apprise_password: str = typer.Option(
+        ..., "--notifications-apprise-password", help=r"""Apprise API password"""
+    ),
+    notifications_apprise_timeout: int = typer.Option(
+        ...,
+        "--notifications-apprise-timeout",
+        help=r"""Request timeout in seconds""",
+        min=1,
+        max=300,
+    ),
+    notifications_apprise_url: str = typer.Option(
+        ..., "--notifications-apprise-url", help=r"""Apprise API server URL"""
+    ),
+    notifications_apprise_username: str = typer.Option(
+        ..., "--notifications-apprise-username", help=r"""Apprise API username"""
+    ),
     notifications_smtp_enabled: bool = typer.Option(
         ...,
         "--notifications-smtp-enabled",
@@ -550,13 +637,6 @@ def update_admin_config(
     oauth_client_secret: str = typer.Option(
         ..., "--oauth-client-secret", help=r"""Client secret"""
     ),
-    oauth_default_storage_quota: int = typer.Option(
-        ...,
-        "--oauth-default-storage-quota",
-        help=r"""Default storage quota""",
-        min=0,
-        max=9007199254740991,
-    ),
     oauth_enabled: bool = typer.Option(..., "--oauth-enabled", help=r"""Enabled"""),
     oauth_end_session_endpoint: str = typer.Option(
         ..., "--oauth-end-session-endpoint", help=r"""End session endpoint"""
@@ -603,9 +683,6 @@ def update_admin_config(
     ),
     passkey_additional_domains: list[str] = typer.Option(
         ..., "--passkey-additional-domains", help=r"""Additional domains"""
-    ),
-    passkey_domain: str = typer.Option(
-        ..., "--passkey-domain", help=r"""Passkey domain"""
     ),
     passkey_enabled: bool = typer.Option(..., "--passkey-enabled", help=r"""Enabled"""),
     password_login_enabled: bool = typer.Option(
@@ -661,9 +738,6 @@ def update_admin_config(
         min=1,
         max=9007199254740991,
     ),
-    unset: list[UpdateAdminConfigUnset] = typer.Option(
-        [], "--unset", help="Set a field to null, repeat for several"
-    ),
 ) -> None:
     """Update the system configuration
 
@@ -671,8 +745,6 @@ def update_admin_config(
     """
     kwargs = {}
     json_data = {}
-    if backup_beta is not None:
-        set_nested(json_data, ["backup", "beta"], backup_beta.lower() == "true")
     set_nested(
         json_data,
         ["backup", "database", "cronExpression"],
@@ -718,6 +790,7 @@ def update_admin_config(
     set_nested(json_data, ["ffmpeg", "twoPass"], ffmpeg_two_pass)
     set_nested(json_data, ["image", "colorspace"], image_colorspace)
     set_nested(json_data, ["image", "extractEmbedded"], image_extract_embedded)
+    set_nested(json_data, ["image", "fullsize", "effort"], image_fullsize_effort)
     set_nested(json_data, ["image", "fullsize", "enabled"], image_fullsize_enabled)
     set_nested(json_data, ["image", "fullsize", "format"], image_fullsize_format)
     if image_fullsize_progressive is not None:
@@ -727,6 +800,7 @@ def update_admin_config(
             image_fullsize_progressive.lower() == "true",
         )
     set_nested(json_data, ["image", "fullsize", "quality"], image_fullsize_quality)
+    set_nested(json_data, ["image", "preview", "effort"], image_preview_effort)
     set_nested(json_data, ["image", "preview", "format"], image_preview_format)
     if image_preview_progressive is not None:
         set_nested(
@@ -736,6 +810,7 @@ def update_admin_config(
         )
     set_nested(json_data, ["image", "preview", "quality"], image_preview_quality)
     set_nested(json_data, ["image", "preview", "size"], image_preview_size)
+    set_nested(json_data, ["image", "thumbnail", "effort"], image_thumbnail_effort)
     set_nested(json_data, ["image", "thumbnail", "format"], image_thumbnail_format)
     if image_thumbnail_progressive is not None:
         set_nested(
@@ -947,6 +1022,34 @@ def update_admin_config(
         json_data, ["nightlyTasks", "syncQuotaUsage"], nightly_tasks_sync_quota_usage
     )
     set_nested(
+        json_data,
+        ["notifications", "apprise", "configId"],
+        notifications_apprise_config_id,
+    )
+    set_nested(
+        json_data,
+        ["notifications", "apprise", "enabled"],
+        notifications_apprise_enabled,
+    )
+    set_nested(
+        json_data,
+        ["notifications", "apprise", "password"],
+        notifications_apprise_password,
+    )
+    set_nested(
+        json_data,
+        ["notifications", "apprise", "timeout"],
+        notifications_apprise_timeout,
+    )
+    set_nested(
+        json_data, ["notifications", "apprise", "url"], notifications_apprise_url
+    )
+    set_nested(
+        json_data,
+        ["notifications", "apprise", "username"],
+        notifications_apprise_username,
+    )
+    set_nested(
         json_data, ["notifications", "smtp", "enabled"], notifications_smtp_enabled
     )
     set_nested(json_data, ["notifications", "smtp", "from"], notifications_smtp_from_)
@@ -995,7 +1098,6 @@ def update_admin_config(
     set_nested(json_data, ["oauth", "buttonText"], oauth_button_text)
     set_nested(json_data, ["oauth", "clientId"], oauth_client_id)
     set_nested(json_data, ["oauth", "clientSecret"], oauth_client_secret)
-    set_nested(json_data, ["oauth", "defaultStorageQuota"], oauth_default_storage_quota)
     set_nested(json_data, ["oauth", "enabled"], oauth_enabled)
     set_nested(json_data, ["oauth", "endSessionEndpoint"], oauth_end_session_endpoint)
     set_nested(json_data, ["oauth", "issuerUrl"], oauth_issuer_url)
@@ -1019,7 +1121,6 @@ def update_admin_config(
         oauth_token_endpoint_auth_method,
     )
     set_nested(json_data, ["passkey", "additionalDomains"], passkey_additional_domains)
-    set_nested(json_data, ["passkey", "domain"], passkey_domain)
     set_nested(json_data, ["passkey", "enabled"], passkey_enabled)
     set_nested(json_data, ["passwordLogin", "enabled"], password_login_enabled)
     set_nested(json_data, ["reverseGeocoding", "enabled"], reverse_geocoding_enabled)
@@ -1052,15 +1153,6 @@ def update_admin_config(
     set_nested(json_data, ["trash", "days"], trash_days)
     set_nested(json_data, ["trash", "enabled"], trash_enabled)
     set_nested(json_data, ["user", "deleteDelay"], user_delete_delay)
-    for field in unset:
-        set_nested(
-            json_data,
-            {
-                "oauth-default-storage-quota": ["oauth", "defaultStorageQuota"],
-                "passkey-domain": ["passkey", "domain"],
-            }[field.value],
-            None,
-        )
     admin_config_dto = AdminConfigDto.model_validate(json_data)
     kwargs["admin_config_dto"] = admin_config_dto
     client: AsyncClient = ctx.obj["client"]

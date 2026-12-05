@@ -21,10 +21,6 @@ app = typer.Typer(
 @app.command("create-session", deprecated=False, rich_help_panel="API commands")
 def create_session(
     ctx: typer.Context,
-    device_os: str | None = typer.Option(None, "--device-os", help=r"""Device OS"""),
-    device_type: str | None = typer.Option(
-        None, "--device-type", help=r"""Device type"""
-    ),
     duration: int | None = typer.Option(
         None,
         "--duration",
@@ -39,10 +35,6 @@ def create_session(
     """
     kwargs = {}
     json_data = {}
-    if device_os is not None:
-        set_nested(json_data, ["deviceOS"], device_os)
-    if device_type is not None:
-        set_nested(json_data, ["deviceType"], device_type)
     if duration is not None:
         set_nested(json_data, ["duration"], duration)
     session_create_dto = SessionCreateDto.model_validate(json_data)

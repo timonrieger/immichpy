@@ -460,8 +460,6 @@ immichpy albums create-album [OPTIONS]
 As a JSON string with keys: role (string), userId (string)
 
 * `--asset-ids <uuid>`: Initial asset IDs
-* `--description <str>`: Album description
-* `--unset <description>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy albums delete-album`
@@ -627,10 +625,9 @@ immichpy albums update-album-info [OPTIONS] {id}
 
 * `--album-name <str>`: Album name
 * `--album-thumbnail-asset-id <uuid>`: Album thumbnail asset ID
-* `--description <str>`: Album description
 * `--is-activity-enabled <true|false>`: Enable activity feed
+* `--is-pinned <true|false>`: Is album pinned
 * `--order <asc|desc>`: Asset sort order
-* `--unset <description>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy albums update-album-user`
@@ -1150,14 +1147,10 @@ immichpy assets update-asset [OPTIONS] {id}
 **Options**:
 
 * `--date-time-original <str>`: Original date and time
-* `--description <str>`: Asset description
 * `--is-favorite <true|false>`: Mark as favorite
 * `--latitude <float range>`: Latitude coordinate  [-90&lt;=x&lt;=90]
-* `--live-photo-video-id <uuid>`: Live photo video ID
 * `--longitude <float range>`: Longitude coordinate  [-180&lt;=x&lt;=180]
-* `--rating <int range>`: Rating in range [1-5] (starred), -1 (rejected), or null (unrated)  [-1&lt;=x&lt;=5]
 * `--visibility <archive|timeline|hidden|locked>`: Asset visibility
-* `--unset <live-photo-video-id|rating>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy assets update-asset-metadata`
@@ -1200,16 +1193,12 @@ immichpy assets update-assets [OPTIONS]
 
 * `--date-time-original <str>`: Original date and time
 * `--date-time-relative <int range>`: Relative time offset in minutes  [-9007199254740991&lt;=x&lt;=9007199254740991]
-* `--description <str>`: Asset description
-* `--duplicate-id <str>`: Duplicate ID
 * `--ids <uuid>`: Asset IDs to update  [required]
 * `--is-favorite <true|false>`: Mark as favorite
 * `--latitude <float range>`: Latitude coordinate  [-90&lt;=x&lt;=90]
 * `--longitude <float range>`: Longitude coordinate  [-180&lt;=x&lt;=180]
-* `--rating <int range>`: Rating in range [1-5] (starred), -1 (rejected), or null (unrated)  [-1&lt;=x&lt;=5]
 * `--time-zone <str>`: Time zone (IANA timezone)
 * `--visibility <archive|timeline|hidden|locked>`: Asset visibility
-* `--unset <duplicate-id|rating>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy assets update-bulk-asset-metadata`
@@ -1290,7 +1279,7 @@ immichpy assets view-asset [OPTIONS] {id}
 
 * `--edited <true|false>`: Return edited asset if available
 * `--key <str>`
-* `--size <original|fullsize|preview|thumbnail>`
+* `--size <fullsize|preview|thumbnail>`
 * `--slug <str>`
 * `--help`: Show this message and exit.
 
@@ -1528,6 +1517,8 @@ immichpy auth [OPTIONS] COMMAND [ARGS]...
 
 * `change-password`: Change password
 * `change-pin-code`: Change pin code
+* `create-auth-code`: Create app login code
+* `exchange-auth-code`: Exchange app login code
 * `finish-o-auth`: Finish OAuth
 * `get-auth-status`: Retrieve auth status
 * `link-o-auth-account`: Link OAuth account
@@ -1592,6 +1583,41 @@ Example: password
 
 Example: 123456
 
+* `--help`: Show this message and exit.
+
+### `immichpy auth create-auth-code`
+
+Create app login code
+
+<a href="https://api.immich.app/endpoints/authentication/createAuthCode">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy auth create-auth-code [OPTIONS]
+```
+
+**Options**:
+
+* `--code-challenge <str>`: PKCE code challenge (S256, base64url)  [required]
+* `--help`: Show this message and exit.
+
+### `immichpy auth exchange-auth-code`
+
+Exchange app login code
+
+<a href="https://api.immich.app/endpoints/authentication/exchangeAuthCode">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy auth exchange-auth-code [OPTIONS]
+```
+
+**Options**:
+
+* `--code <str>`: One-time code  [required]
+* `--code-verifier <str>`: PKCE code verifier (base64url)  [required]
 * `--help`: Show this message and exit.
 
 ### `immichpy auth finish-o-auth`
@@ -1798,10 +1824,6 @@ immichpy auth sign-up-admin [OPTIONS]
 * `--email <str>`: User email
 
 Example: <testuser@email.com>  [required]
-
-* `--name <str>`: User name
-
-Example: Admin  [required]
 
 * `--password <str>`: User password
 
@@ -2124,6 +2146,9 @@ immichpy config-admin [OPTIONS] COMMAND [ARGS]...
 
 * `get-admin-config`: Get the admin configuration
 * `get-admin-config-defaults`: Get the system configuration defaults
+* `get-admin-config-fields`: Get the admin configuration fields
+* `get-admin-storage-template-options`: Get storage template options
+* `preview-storage-template`: Preview a storage template
 * `update-admin-config`: Update the system configuration
 
 ### `immichpy config-admin get-admin-config`
@@ -2158,6 +2183,55 @@ immichpy config-admin get-admin-config-defaults [OPTIONS]
 
 * `--help`: Show this message and exit.
 
+### `immichpy config-admin get-admin-config-fields`
+
+Get the admin configuration fields
+
+<a href="https://api.immich.app/endpoints/config-admin/getAdminConfigFields">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy config-admin get-admin-config-fields [OPTIONS]
+```
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+### `immichpy config-admin get-admin-storage-template-options`
+
+Get storage template options
+
+<a href="https://api.immich.app/endpoints/config-admin/getAdminStorageTemplateOptions">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy config-admin get-admin-storage-template-options [OPTIONS]
+```
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+### `immichpy config-admin preview-storage-template`
+
+Preview a storage template
+
+<a href="https://api.immich.app/endpoints/config-admin/previewStorageTemplate">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy config-admin preview-storage-template [OPTIONS]
+```
+
+**Options**:
+
+* `--template <str>`: Storage template  [required]
+* `--help`: Show this message and exit.
+
 ### `immichpy config-admin update-admin-config`
 
 Update the system configuration
@@ -2172,7 +2246,6 @@ immichpy config-admin update-admin-config [OPTIONS]
 
 **Options**:
 
-* `--backup-beta <true|false>`: Whether the backups feature is enabled
 * `--backup-database-cron-expression <str>`: Cron expression  [required]
 * `--backup-database-enabled`: Enabled  [required]
 * `--backup-database-keep-last-amount <int range>`: Keep last amount  [1&lt;=x&lt;=9007199254740991; required]
@@ -2202,14 +2275,17 @@ immichpy config-admin update-admin-config [OPTIONS]
 * `--ffmpeg-two-pass`: Two pass  [required]
 * `--image-colorspace <srgb|p3>`: Colorspace  [required]
 * `--image-extract-embedded`: Extract embedded  [required]
+* `--image-fullsize-effort <low|medium|high|max>`: Image effort  [required]
 * `--image-fullsize-enabled`: Enabled  [required]
 * `--image-fullsize-format <jpeg|jxl|webp>`: Image format  [required]
 * `--image-fullsize-progressive <true|false>`: Progressive
 * `--image-fullsize-quality <int range>`: Quality  [1&lt;=x&lt;=100; required]
+* `--image-preview-effort <low|medium|high|max>`: Image effort  [required]
 * `--image-preview-format <jpeg|jxl|webp>`: Image format  [required]
 * `--image-preview-progressive <true|false>`: Progressive
 * `--image-preview-quality <int range>`: Quality  [1&lt;=x&lt;=100; required]
 * `--image-preview-size <int range>`: Size  [1&lt;=x&lt;=9007199254740991; required]
+* `--image-thumbnail-effort <low|medium|high|max>`: Image effort  [required]
 * `--image-thumbnail-format <jpeg|jxl|webp>`: Image format  [required]
 * `--image-thumbnail-progressive <true|false>`: Progressive
 * `--image-thumbnail-quality <int range>`: Quality  [1&lt;=x&lt;=100; required]
@@ -2273,6 +2349,12 @@ immichpy config-admin update-admin-config [OPTIONS]
 * `--nightly-tasks-missing-thumbnails`: Missing thumbnails  [required]
 * `--nightly-tasks-start-time <str>`: Start time (HH:MM)  [required]
 * `--nightly-tasks-sync-quota-usage`: Sync quota usage  [required]
+* `--notifications-apprise-config-id <str>`: Apprise configuration ID the username and password belong to  [required]
+* `--notifications-apprise-enabled`: Whether Apprise notifications are enabled  [required]
+* `--notifications-apprise-password <str>`: Apprise API password  [required]
+* `--notifications-apprise-timeout <int range>`: Request timeout in seconds  [1&lt;=x&lt;=300; required]
+* `--notifications-apprise-url <str>`: Apprise API server URL  [required]
+* `--notifications-apprise-username <str>`: Apprise API username  [required]
 * `--notifications-smtp-enabled`: Whether SMTP email notifications are enabled  [required]
 * `--notifications-smtp-from <str>`: Email address to send from  [required]
 * `--notifications-smtp-reply-to <str>`: Email address for replies  [required]
@@ -2289,7 +2371,6 @@ immichpy config-admin update-admin-config [OPTIONS]
 * `--oauth-button-text <str>`: Button text  [required]
 * `--oauth-client-id <str>`: Client ID  [required]
 * `--oauth-client-secret <str>`: Client secret  [required]
-* `--oauth-default-storage-quota <int range>`: Default storage quota  [0&lt;=x&lt;=9007199254740991; required]
 * `--oauth-enabled`: Enabled  [required]
 * `--oauth-end-session-endpoint <str>`: End session endpoint  [required]
 * `--oauth-issuer-url <str>`: Issuer URL  [required]
@@ -2305,7 +2386,6 @@ immichpy config-admin update-admin-config [OPTIONS]
 * `--oauth-timeout <int range>`: Timeout  [1&lt;=x&lt;=9007199254740991; required]
 * `--oauth-token-endpoint-auth-method <client_secret_post|client_secret_basic>`: OAuth token endpoint auth method  [required]
 * `--passkey-additional-domains <str>`: Additional domains  [required]
-* `--passkey-domain <str>`: Passkey domain  [required]
 * `--passkey-enabled`: Enabled  [required]
 * `--password-login-enabled`: Enabled  [required]
 * `--reverse-geocoding-enabled`: Enabled  [required]
@@ -2322,7 +2402,6 @@ immichpy config-admin update-admin-config [OPTIONS]
 * `--trash-days <int range>`: Days  [0&lt;=x&lt;=9007199254740991; required]
 * `--trash-enabled`: Enabled  [required]
 * `--user-delete-delay <int range>`: Delete delay  [1&lt;=x&lt;=9007199254740991; required]
-* `--unset <oauth-default-storage-quota|passkey-domain>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ## `immichpy config-public`
@@ -3159,7 +3238,7 @@ immichpy maintenance-admin get-integrity-report [OPTIONS]
 **Options**:
 
 * `--cursor <str>`: Cursor for pagination
-* `--limit <int range>`: Number of items per page  [0&lt;=x&lt;=9007199254740991]
+* `--limit <int range>`: Number of items per page  [x&lt;=9007199254740991]
 * `--type <untracked_file|missing_file|checksum_mismatch>`: [required]
 * `--help`: Show this message and exit.
 
@@ -3591,6 +3670,7 @@ immichpy notifications [OPTIONS] COMMAND [ARGS]...
 
 * `delete-notification`: Delete a notification
 * `delete-notifications`: Delete notifications
+* `get-apprise-tags`: Retrieve Apprise tags
 * `get-notification`: Get a notification
 * `get-notifications`: Retrieve notifications
 * `update-notification`: Update a notification
@@ -3631,6 +3711,22 @@ immichpy notifications delete-notifications [OPTIONS]
 **Options**:
 
 * `--ids <uuid>`: Notification IDs to delete  [required]
+* `--help`: Show this message and exit.
+
+### `immichpy notifications get-apprise-tags`
+
+Retrieve Apprise tags
+
+<a href="https://api.immich.app/endpoints/notifications/getAppriseTags">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy notifications get-apprise-tags [OPTIONS]
+```
+
+**Options**:
+
 * `--help`: Show this message and exit.
 
 ### `immichpy notifications get-notification`
@@ -3691,11 +3787,6 @@ immichpy notifications update-notification [OPTIONS] {id}
 
 **Options**:
 
-* `--read-at <ISO 8601>`: Date when notification was read
-
-Example: 2024-01-01T00:00:00.000Z
-
-* `--unset <read-at>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy notifications update-notifications`
@@ -3713,11 +3804,6 @@ immichpy notifications update-notifications [OPTIONS]
 **Options**:
 
 * `--ids <uuid>`: Notification IDs to update  [required]
-* `--read-at <ISO 8601>`: Date when notifications were read
-
-Example: 2024-01-01T00:00:00.000Z
-
-* `--unset <read-at>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ## `immichpy notifications-admin`
@@ -3739,7 +3825,9 @@ immichpy notifications-admin [OPTIONS] COMMAND [ARGS]...
 **Commands**:
 
 * `create-notification`: Create a notification
-* `get-notification-template-admin`: Render email template
+* `get-notification-template-admin`: Render email template (DEPRECATED)
+* `preview-notification-template-admin`: Preview email template
+* `send-test-apprise-admin`: Test Apprise connection
 * `send-test-email-admin`: Send test email
 
 ### `immichpy notifications-admin create-notification`
@@ -3760,16 +3848,10 @@ immichpy notifications-admin create-notification [OPTIONS]
 
 As a JSON string
 
-* `--description <str>`: Notification description
 * `--level <success|error|warning|info>`: Notification level
-* `--read-at <ISO 8601>`: Date when notification was read
-
-Example: 2024-01-01T00:00:00.000Z
-
 * `--title <str>`: Notification title  [required]
 * `--type <JobFailed|BackupFailed|SystemMessage|AlbumInvite|AlbumUpdate|ClusterGroupRequest|Custom>`: Notification type
 * `--user-id <uuid>`: User ID to send notification to  [required]
-* `--unset <description|read-at>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy notifications-admin get-notification-template-admin`
@@ -3791,6 +3873,49 @@ immichpy notifications-admin get-notification-template-admin [OPTIONS] {name}
 **Options**:
 
 * `--template <str>`: Template name  [required]
+* `--help`: Show this message and exit.
+
+### `immichpy notifications-admin preview-notification-template-admin`
+
+Preview email template
+
+<a href="https://api.immich.app/endpoints/notifications-admin/previewNotificationTemplateAdmin">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy notifications-admin preview-notification-template-admin [OPTIONS] {name}:<test|welcome|reset-password|album-invite|album-update>
+```
+
+**Arguments**:
+
+* `name:<test|welcome|reset-password|album-invite|album-update>`: [required]
+
+**Options**:
+
+* `--template <str>`: Template name  [required]
+* `--help`: Show this message and exit.
+
+### `immichpy notifications-admin send-test-apprise-admin`
+
+Test Apprise connection
+
+<a href="https://api.immich.app/endpoints/notifications-admin/sendTestAppriseAdmin">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy notifications-admin send-test-apprise-admin [OPTIONS]
+```
+
+**Options**:
+
+* `--config-id <str>`: Apprise configuration ID the username and password belong to  [required]
+* `--enabled`: Whether Apprise notifications are enabled  [required]
+* `--password <str>`: Apprise API password  [required]
+* `--timeout <int range>`: Request timeout in seconds  [1&lt;=x&lt;=300; required]
+* `--url <str>`: Apprise API server URL  [required]
+* `--username <str>`: Apprise API username  [required]
 * `--help`: Show this message and exit.
 
 ### `immichpy notifications-admin send-test-email-admin`
@@ -3837,7 +3962,6 @@ immichpy partners [OPTIONS] COMMAND [ARGS]...
 **Commands**:
 
 * `create-partner`: Create a partner
-* `create-partner-deprecated`: Create a partner (DEPRECATED)
 * `get-partners`: Retrieve partners
 * `remove-partner`: Remove a partner
 * `update-partner`: Update a partner
@@ -3857,26 +3981,6 @@ immichpy partners create-partner [OPTIONS]
 **Options**:
 
 * `--shared-with-id <uuid>`: User ID to share with  [required]
-* `--help`: Show this message and exit.
-
-### `immichpy partners create-partner-deprecated`
-
-Create a partner
-
-<a href="https://api.immich.app/endpoints/partners/createPartnerDeprecated">Immich API documentation</a>
-
-**Usage**:
-
-```console
-immichpy partners create-partner-deprecated [OPTIONS] {id}
-```
-
-**Arguments**:
-
-* `id`: [required]
-
-**Options**:
-
 * `--help`: Show this message and exit.
 
 ### `immichpy partners get-partners`
@@ -4106,8 +4210,6 @@ immichpy passkeys update-passkey [OPTIONS] {id}
 
 **Options**:
 
-* `--name <str>`: Passkey name  [required]
-* `--unset <name>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ## `immichpy people`
@@ -4158,12 +4260,8 @@ immichpy people create-person [OPTIONS]
 
 **Options**:
 
-* `--birth-date <str>`: Person date of birth
-* `--color <str>`: Person color (hex)
 * `--is-favorite <true|false>`: Mark as favorite
 * `--is-hidden <true|false>`: Person visibility (hidden)
-* `--name <str>`: Person name
-* `--unset <birth-date|color>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy people delete-people`
@@ -4407,7 +4505,7 @@ immichpy people update-people [OPTIONS]
 
 * `--people <str>`: People to update
 
-As a JSON string with keys: birthDate (string), color (string), featureFaceAssetId (string), id (string), isFavorite (boolean), isHidden (boolean), name (string), userId (string)  [required]
+As a JSON string with keys: birthDate ([&#x27;string&#x27;, &#x27;null&#x27;]), color ([&#x27;string&#x27;, &#x27;null&#x27;]), featureFaceAssetId (string), id (string), isFavorite (boolean), isHidden (boolean), name ([&#x27;string&#x27;, &#x27;null&#x27;]), userId (string)  [required]
 
 * `--help`: Show this message and exit.
 
@@ -4429,14 +4527,10 @@ immichpy people update-person [OPTIONS] {id}
 
 **Options**:
 
-* `--birth-date <str>`: Person date of birth
-* `--color <str>`: Person color (hex)
 * `--feature-face-asset-id <uuid>`: Asset ID used for feature face thumbnail
 * `--is-favorite <true|false>`: Mark as favorite
 * `--is-hidden <true|false>`: Person visibility (hidden)
-* `--name <str>`: Person name
 * `--user-id <uuid>`: Restrict the update to the person record of this User ID
-* `--unset <birth-date|color>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy people upsert-people-users`
@@ -4648,7 +4742,7 @@ immichpy queues get-queue-jobs [OPTIONS] {name}:<thumbnailGeneration|metadataExt
 
 **Options**:
 
-* `--status <active|failed|completed|delayed|waiting|paused>`: Filter jobs by status
+* `--status <active|failed|completed|delayed|waiting>`: Filter jobs by status
 * `--help`: Show this message and exit.
 
 ### `immichpy queues get-queues`
@@ -4787,8 +4881,6 @@ immichpy search search-asset-statistics [OPTIONS]
 **Options**:
 
 * `--album-ids <uuid>`: Filter by album IDs
-* `--city <str>`: Filter by city name
-* `--country <str>`: Filter by country name
 * `--created-after <ISO 8601>`: Filter by creation date (after)
 
 Example: 2024-01-01T00:00:00.000Z
@@ -4805,13 +4897,9 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-checksum-in <str>`
 * `--filter-checksum-ne <str>`
 * `--filter-checksum-not-in <str>`
-* `--filter-city-eq <str>`
 * `--filter-city-in <str>`
-* `--filter-city-ne <str>`
 * `--filter-city-not-in <str>`
-* `--filter-country-eq <str>`
 * `--filter-country-in <str>`
-* `--filter-country-ne <str>`
 * `--filter-country-not-in <str>`
 * `--filter-created-at-eq <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-gt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
@@ -4820,10 +4908,8 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-description-ends-with <str>`
-* `--filter-description-eq <str>`
 * `--filter-description-in <str>`
 * `--filter-description-like <str>`
-* `--filter-description-ne <str>`
 * `--filter-description-not-in <str>`
 * `--filter-description-not-like <str>`
 * `--filter-description-starts-with <str>`
@@ -4848,52 +4934,36 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-is-favorite-eq <true|false>`
 * `--filter-is-motion-eq <true|false>`
 * `--filter-is-offline-eq <true|false>`
-* `--filter-lens-model-eq <str>`
 * `--filter-lens-model-in <str>`
-* `--filter-lens-model-ne <str>`
 * `--filter-lens-model-not-in <str>`
-* `--filter-library-id-eq <uuid>`
-* `--filter-library-id-ne <uuid>`
-* `--filter-make-eq <str>`
 * `--filter-make-in <str>`
-* `--filter-make-ne <str>`
 * `--filter-make-not-in <str>`
-* `--filter-model-eq <str>`
 * `--filter-model-in <str>`
-* `--filter-model-ne <str>`
 * `--filter-model-not-in <str>`
 * `--filter-ocr-matches <str>`
 * `--filter-or <str>`: As a JSON string with keys: albumIds (object), checksum (object), city (object), country (object), createdAt (object), description (object), encodedVideoPath (object), fileSizeInBytes (object), hasAlbums (object), hasPeople (object), hasTags (object), id (object), isEncoded (object), isFavorite (object), isMotion (object), isOffline (object), lensModel (object), libraryId (object), make (object), model (object), ocr (object), originalFileName (object), originalPath (object), personIds (object), rating (object), state (object), tagIds (object), takenAt (object), trashedAt (object), type (object), updatedAt (object), visibility (object)
 * `--filter-original-file-name-ends-with <str>`
-* `--filter-original-file-name-eq <str>`
 * `--filter-original-file-name-in <str>`
 * `--filter-original-file-name-like <str>`
-* `--filter-original-file-name-ne <str>`
 * `--filter-original-file-name-not-in <str>`
 * `--filter-original-file-name-not-like <str>`
 * `--filter-original-file-name-starts-with <str>`
 * `--filter-original-path-ends-with <str>`
-* `--filter-original-path-eq <str>`
 * `--filter-original-path-in <str>`
 * `--filter-original-path-like <str>`
-* `--filter-original-path-ne <str>`
 * `--filter-original-path-not-in <str>`
 * `--filter-original-path-not-like <str>`
 * `--filter-original-path-starts-with <str>`
 * `--filter-person-ids-all <uuid>`
 * `--filter-person-ids-any <uuid>`
 * `--filter-person-ids-none <uuid>`
-* `--filter-rating-eq <float>`
 * `--filter-rating-gt <float>`
 * `--filter-rating-gte <float>`
 * `--filter-rating-in <float>`
 * `--filter-rating-lt <float>`
 * `--filter-rating-lte <float>`
-* `--filter-rating-ne <float>`
 * `--filter-rating-not-in <float>`
-* `--filter-state-eq <str>`
 * `--filter-state-in <str>`
-* `--filter-state-ne <str>`
 * `--filter-state-not-in <str>`
 * `--filter-tag-ids-all <uuid>`
 * `--filter-tag-ids-any <uuid>`
@@ -4904,12 +4974,10 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-lt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
-* `--filter-trashed-at-eq <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-gt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-gte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-lt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
-* `--filter-trashed-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-type-eq <IMAGE|VIDEO|AUDIO|OTHER>`: Asset type
 * `--filter-type-in <IMAGE|VIDEO|AUDIO|OTHER>`
 * `--filter-type-ne <IMAGE|VIDEO|AUDIO|OTHER>`: Asset type
@@ -4929,15 +4997,8 @@ Example: 2024-01-01T00:00:00.000Z
 * `--is-motion <true|false>`: Filter by motion photo status
 * `--is-not-in-album <true|false>`: Filter assets not in any album
 * `--is-offline <true|false>`: Filter by offline status
-* `--lens-model <str>`: Filter by lens model
-* `--library-id <uuid>`: Library ID to filter by
-* `--make <str>`: Filter by camera make
-* `--model <str>`: Filter by camera model
 * `--ocr <str>`: Filter by OCR text content
 * `--person-ids <uuid>`: Filter by person IDs
-* `--rating <int range>`: Filter by rating [1-5], or null for unrated  [1&lt;=x&lt;=5]
-* `--state <str>`: Filter by state/province name
-* `--tag-ids <uuid>`: Filter by tag IDs
 * `--taken-after <ISO 8601>`: Filter by taken date (after)
 
 Example: 2024-01-01T00:00:00.000Z
@@ -4964,7 +5025,6 @@ Example: 2024-01-01T00:00:00.000Z
 Example: 2024-01-01T00:00:00.000Z
 
 * `--visibility <archive|timeline|hidden|locked>`: Asset visibility
-* `--unset <city|country|filter-city-eq|filter-city-ne|filter-country-eq|filter-country-ne|filter-description-eq|filter-description-ne|filter-lens-model-eq|filter-lens-model-ne|filter-library-id-eq|filter-library-id-ne|filter-make-eq|filter-make-ne|filter-model-eq|filter-model-ne|filter-original-file-name-eq|filter-original-file-name-ne|filter-original-path-eq|filter-original-path-ne|filter-rating-eq|filter-rating-ne|filter-state-eq|filter-state-ne|filter-trashed-at-eq|filter-trashed-at-ne|lens-model|library-id|make|model|rating|state|tag-ids>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy search search-assets`
@@ -4983,8 +5043,6 @@ immichpy search search-assets [OPTIONS]
 
 * `--album-ids <uuid>`: Filter by album IDs
 * `--checksum <str>`: Filter by file checksum
-* `--city <str>`: Filter by city name
-* `--country <str>`: Filter by country name
 * `--created-after <ISO 8601>`: Filter by creation date (after)
 
 Example: 2024-01-01T00:00:00.000Z
@@ -5003,13 +5061,9 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-checksum-in <str>`
 * `--filter-checksum-ne <str>`
 * `--filter-checksum-not-in <str>`
-* `--filter-city-eq <str>`
 * `--filter-city-in <str>`
-* `--filter-city-ne <str>`
 * `--filter-city-not-in <str>`
-* `--filter-country-eq <str>`
 * `--filter-country-in <str>`
-* `--filter-country-ne <str>`
 * `--filter-country-not-in <str>`
 * `--filter-created-at-eq <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-gt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
@@ -5018,10 +5072,8 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-description-ends-with <str>`
-* `--filter-description-eq <str>`
 * `--filter-description-in <str>`
 * `--filter-description-like <str>`
-* `--filter-description-ne <str>`
 * `--filter-description-not-in <str>`
 * `--filter-description-not-like <str>`
 * `--filter-description-starts-with <str>`
@@ -5046,52 +5098,36 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-is-favorite-eq <true|false>`
 * `--filter-is-motion-eq <true|false>`
 * `--filter-is-offline-eq <true|false>`
-* `--filter-lens-model-eq <str>`
 * `--filter-lens-model-in <str>`
-* `--filter-lens-model-ne <str>`
 * `--filter-lens-model-not-in <str>`
-* `--filter-library-id-eq <uuid>`
-* `--filter-library-id-ne <uuid>`
-* `--filter-make-eq <str>`
 * `--filter-make-in <str>`
-* `--filter-make-ne <str>`
 * `--filter-make-not-in <str>`
-* `--filter-model-eq <str>`
 * `--filter-model-in <str>`
-* `--filter-model-ne <str>`
 * `--filter-model-not-in <str>`
 * `--filter-ocr-matches <str>`
 * `--filter-or <str>`: As a JSON string with keys: albumIds (object), checksum (object), city (object), country (object), createdAt (object), description (object), encodedVideoPath (object), fileSizeInBytes (object), hasAlbums (object), hasPeople (object), hasTags (object), id (object), isEncoded (object), isFavorite (object), isMotion (object), isOffline (object), lensModel (object), libraryId (object), make (object), model (object), ocr (object), originalFileName (object), originalPath (object), personIds (object), rating (object), state (object), tagIds (object), takenAt (object), trashedAt (object), type (object), updatedAt (object), visibility (object)
 * `--filter-original-file-name-ends-with <str>`
-* `--filter-original-file-name-eq <str>`
 * `--filter-original-file-name-in <str>`
 * `--filter-original-file-name-like <str>`
-* `--filter-original-file-name-ne <str>`
 * `--filter-original-file-name-not-in <str>`
 * `--filter-original-file-name-not-like <str>`
 * `--filter-original-file-name-starts-with <str>`
 * `--filter-original-path-ends-with <str>`
-* `--filter-original-path-eq <str>`
 * `--filter-original-path-in <str>`
 * `--filter-original-path-like <str>`
-* `--filter-original-path-ne <str>`
 * `--filter-original-path-not-in <str>`
 * `--filter-original-path-not-like <str>`
 * `--filter-original-path-starts-with <str>`
 * `--filter-person-ids-all <uuid>`
 * `--filter-person-ids-any <uuid>`
 * `--filter-person-ids-none <uuid>`
-* `--filter-rating-eq <float>`
 * `--filter-rating-gt <float>`
 * `--filter-rating-gte <float>`
 * `--filter-rating-in <float>`
 * `--filter-rating-lt <float>`
 * `--filter-rating-lte <float>`
-* `--filter-rating-ne <float>`
 * `--filter-rating-not-in <float>`
-* `--filter-state-eq <str>`
 * `--filter-state-in <str>`
-* `--filter-state-ne <str>`
 * `--filter-state-not-in <str>`
 * `--filter-tag-ids-all <uuid>`
 * `--filter-tag-ids-any <uuid>`
@@ -5102,12 +5138,10 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-lt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
-* `--filter-trashed-at-eq <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-gt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-gte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-lt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
-* `--filter-trashed-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-type-eq <IMAGE|VIDEO|AUDIO|OTHER>`: Asset type
 * `--filter-type-in <IMAGE|VIDEO|AUDIO|OTHER>`
 * `--filter-type-ne <IMAGE|VIDEO|AUDIO|OTHER>`: Asset type
@@ -5129,10 +5163,6 @@ Example: 2024-01-01T00:00:00.000Z
 * `--is-not-in-album <true|false>`: Filter assets not in any album
 * `--is-offline <true|false>`: Filter by offline status
 * `--key <str>`
-* `--lens-model <str>`: Filter by lens model
-* `--library-id <uuid>`: Library ID to filter by
-* `--make <str>`: Filter by camera make
-* `--model <str>`: Filter by camera model
 * `--ocr <str>`: Filter by OCR text content
 * `--order <asc|desc>`: Asset sort order
 * `--order-by-direction <asc|desc>`: Asset sort order
@@ -5142,11 +5172,8 @@ Example: 2024-01-01T00:00:00.000Z
 * `--page <int range>`: Page number  [1&lt;=x&lt;=9007199254740991]
 * `--person-ids <uuid>`: Filter by person IDs
 * `--preview-path <str>`: Filter by preview file path
-* `--rating <int range>`: Filter by rating [1-5], or null for unrated  [1&lt;=x&lt;=5]
 * `--size <int range>`: Number of results to return  [1&lt;=x&lt;=1000]
 * `--slug <str>`
-* `--state <str>`: Filter by state/province name
-* `--tag-ids <uuid>`: Filter by tag IDs
 * `--taken-after <ISO 8601>`: Filter by taken date (after)
 
 Example: 2024-01-01T00:00:00.000Z
@@ -5178,7 +5205,6 @@ Example: 2024-01-01T00:00:00.000Z
 * `--with-exif <true|false>`: Include EXIF data in response
 * `--with-people <true|false>`: Include people data in response
 * `--with-stacked <true|false>`: Include stacked assets
-* `--unset <city|country|filter-city-eq|filter-city-ne|filter-country-eq|filter-country-ne|filter-description-eq|filter-description-ne|filter-lens-model-eq|filter-lens-model-ne|filter-library-id-eq|filter-library-id-ne|filter-make-eq|filter-make-ne|filter-model-eq|filter-model-ne|filter-original-file-name-eq|filter-original-file-name-ne|filter-original-path-eq|filter-original-path-ne|filter-rating-eq|filter-rating-ne|filter-state-eq|filter-state-ne|filter-trashed-at-eq|filter-trashed-at-ne|lens-model|library-id|make|model|rating|state|tag-ids>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy search search-large-assets`
@@ -5212,16 +5238,16 @@ Example: 2024-01-01T00:00:00.000Z
 * `--is-not-in-album <true|false>`: Filter assets not in any album
 * `--is-offline <true|false>`: Filter by offline status
 * `--lens-model <str>`: Filter by lens model
-* `--library-id <uuid>`: Library ID to filter by
+* `--library-id <str>`: Library ID to filter by
 * `--make <str>`: Filter by camera make
 * `--min-file-size <int range>`: Minimum file size in bytes  [0&lt;=x&lt;=9007199254740991]
 * `--model <str>`: Filter by camera model
 * `--ocr <str>`: Filter by OCR text content
 * `--person-ids <uuid>`: Filter by person IDs
-* `--rating <int range>`: Filter by rating [1-5], or null for unrated  [1&lt;=x&lt;=5]
+* `--rating <str>`: Filter by rating [1-5], or null for unrated
 * `--size <int range>`: Number of results to return  [1&lt;=x&lt;=1000]
 * `--state <str>`: Filter by state/province name
-* `--tag-ids <uuid>`: Filter by tag IDs
+* `--tag-ids <str>`: Filter by tag IDs
 * `--taken-after <ISO 8601>`: Filter by taken date (after)
 
 Example: 2024-01-01T00:00:00.000Z
@@ -5302,8 +5328,6 @@ immichpy search search-random [OPTIONS]
 **Options**:
 
 * `--album-ids <uuid>`: Filter by album IDs
-* `--city <str>`: Filter by city name
-* `--country <str>`: Filter by country name
 * `--created-after <ISO 8601>`: Filter by creation date (after)
 
 Example: 2024-01-01T00:00:00.000Z
@@ -5319,13 +5343,9 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-checksum-in <str>`
 * `--filter-checksum-ne <str>`
 * `--filter-checksum-not-in <str>`
-* `--filter-city-eq <str>`
 * `--filter-city-in <str>`
-* `--filter-city-ne <str>`
 * `--filter-city-not-in <str>`
-* `--filter-country-eq <str>`
 * `--filter-country-in <str>`
-* `--filter-country-ne <str>`
 * `--filter-country-not-in <str>`
 * `--filter-created-at-eq <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-gt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
@@ -5334,10 +5354,8 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-description-ends-with <str>`
-* `--filter-description-eq <str>`
 * `--filter-description-in <str>`
 * `--filter-description-like <str>`
-* `--filter-description-ne <str>`
 * `--filter-description-not-in <str>`
 * `--filter-description-not-like <str>`
 * `--filter-description-starts-with <str>`
@@ -5362,52 +5380,36 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-is-favorite-eq <true|false>`
 * `--filter-is-motion-eq <true|false>`
 * `--filter-is-offline-eq <true|false>`
-* `--filter-lens-model-eq <str>`
 * `--filter-lens-model-in <str>`
-* `--filter-lens-model-ne <str>`
 * `--filter-lens-model-not-in <str>`
-* `--filter-library-id-eq <uuid>`
-* `--filter-library-id-ne <uuid>`
-* `--filter-make-eq <str>`
 * `--filter-make-in <str>`
-* `--filter-make-ne <str>`
 * `--filter-make-not-in <str>`
-* `--filter-model-eq <str>`
 * `--filter-model-in <str>`
-* `--filter-model-ne <str>`
 * `--filter-model-not-in <str>`
 * `--filter-ocr-matches <str>`
 * `--filter-or <str>`: As a JSON string with keys: albumIds (object), checksum (object), city (object), country (object), createdAt (object), description (object), encodedVideoPath (object), fileSizeInBytes (object), hasAlbums (object), hasPeople (object), hasTags (object), id (object), isEncoded (object), isFavorite (object), isMotion (object), isOffline (object), lensModel (object), libraryId (object), make (object), model (object), ocr (object), originalFileName (object), originalPath (object), personIds (object), rating (object), state (object), tagIds (object), takenAt (object), trashedAt (object), type (object), updatedAt (object), visibility (object)
 * `--filter-original-file-name-ends-with <str>`
-* `--filter-original-file-name-eq <str>`
 * `--filter-original-file-name-in <str>`
 * `--filter-original-file-name-like <str>`
-* `--filter-original-file-name-ne <str>`
 * `--filter-original-file-name-not-in <str>`
 * `--filter-original-file-name-not-like <str>`
 * `--filter-original-file-name-starts-with <str>`
 * `--filter-original-path-ends-with <str>`
-* `--filter-original-path-eq <str>`
 * `--filter-original-path-in <str>`
 * `--filter-original-path-like <str>`
-* `--filter-original-path-ne <str>`
 * `--filter-original-path-not-in <str>`
 * `--filter-original-path-not-like <str>`
 * `--filter-original-path-starts-with <str>`
 * `--filter-person-ids-all <uuid>`
 * `--filter-person-ids-any <uuid>`
 * `--filter-person-ids-none <uuid>`
-* `--filter-rating-eq <float>`
 * `--filter-rating-gt <float>`
 * `--filter-rating-gte <float>`
 * `--filter-rating-in <float>`
 * `--filter-rating-lt <float>`
 * `--filter-rating-lte <float>`
-* `--filter-rating-ne <float>`
 * `--filter-rating-not-in <float>`
-* `--filter-state-eq <str>`
 * `--filter-state-in <str>`
-* `--filter-state-ne <str>`
 * `--filter-state-not-in <str>`
 * `--filter-tag-ids-all <uuid>`
 * `--filter-tag-ids-any <uuid>`
@@ -5418,12 +5420,10 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-lt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
-* `--filter-trashed-at-eq <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-gt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-gte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-lt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
-* `--filter-trashed-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-type-eq <IMAGE|VIDEO|AUDIO|OTHER>`: Asset type
 * `--filter-type-in <IMAGE|VIDEO|AUDIO|OTHER>`
 * `--filter-type-ne <IMAGE|VIDEO|AUDIO|OTHER>`: Asset type
@@ -5443,16 +5443,9 @@ Example: 2024-01-01T00:00:00.000Z
 * `--is-motion <true|false>`: Filter by motion photo status
 * `--is-not-in-album <true|false>`: Filter assets not in any album
 * `--is-offline <true|false>`: Filter by offline status
-* `--lens-model <str>`: Filter by lens model
-* `--library-id <uuid>`: Library ID to filter by
-* `--make <str>`: Filter by camera make
-* `--model <str>`: Filter by camera model
 * `--ocr <str>`: Filter by OCR text content
 * `--person-ids <uuid>`: Filter by person IDs
-* `--rating <int range>`: Filter by rating [1-5], or null for unrated  [1&lt;=x&lt;=5]
 * `--size <int range>`: Number of results to return  [1&lt;=x&lt;=1000]
-* `--state <str>`: Filter by state/province name
-* `--tag-ids <uuid>`: Filter by tag IDs
 * `--taken-after <ISO 8601>`: Filter by taken date (after)
 
 Example: 2024-01-01T00:00:00.000Z
@@ -5483,7 +5476,6 @@ Example: 2024-01-01T00:00:00.000Z
 * `--with-exif <true|false>`: Include EXIF data in response
 * `--with-people <true|false>`: Include people data in response
 * `--with-stacked <true|false>`: Include stacked assets
-* `--unset <city|country|filter-city-eq|filter-city-ne|filter-country-eq|filter-country-ne|filter-description-eq|filter-description-ne|filter-lens-model-eq|filter-lens-model-ne|filter-library-id-eq|filter-library-id-ne|filter-make-eq|filter-make-ne|filter-model-eq|filter-model-ne|filter-original-file-name-eq|filter-original-file-name-ne|filter-original-path-eq|filter-original-path-ne|filter-rating-eq|filter-rating-ne|filter-state-eq|filter-state-ne|filter-trashed-at-eq|filter-trashed-at-ne|lens-model|library-id|make|model|rating|state|tag-ids>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy search search-smart`
@@ -5501,8 +5493,6 @@ immichpy search search-smart [OPTIONS]
 **Options**:
 
 * `--album-ids <uuid>`: Filter by album IDs
-* `--city <str>`: Filter by city name
-* `--country <str>`: Filter by country name
 * `--created-after <ISO 8601>`: Filter by creation date (after)
 
 Example: 2024-01-01T00:00:00.000Z
@@ -5511,6 +5501,7 @@ Example: 2024-01-01T00:00:00.000Z
 
 Example: 2024-01-01T00:00:00.000Z
 
+* `--cursor <str>`: Cursor for the next page of results
 * `--filter-album-ids-all <uuid>`
 * `--filter-album-ids-any <uuid>`
 * `--filter-album-ids-none <uuid>`
@@ -5518,13 +5509,9 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-checksum-in <str>`
 * `--filter-checksum-ne <str>`
 * `--filter-checksum-not-in <str>`
-* `--filter-city-eq <str>`
 * `--filter-city-in <str>`
-* `--filter-city-ne <str>`
 * `--filter-city-not-in <str>`
-* `--filter-country-eq <str>`
 * `--filter-country-in <str>`
-* `--filter-country-ne <str>`
 * `--filter-country-not-in <str>`
 * `--filter-created-at-eq <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-gt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
@@ -5533,10 +5520,8 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-created-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-description-ends-with <str>`
-* `--filter-description-eq <str>`
 * `--filter-description-in <str>`
 * `--filter-description-like <str>`
-* `--filter-description-ne <str>`
 * `--filter-description-not-in <str>`
 * `--filter-description-not-like <str>`
 * `--filter-description-starts-with <str>`
@@ -5561,52 +5546,36 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-is-favorite-eq <true|false>`
 * `--filter-is-motion-eq <true|false>`
 * `--filter-is-offline-eq <true|false>`
-* `--filter-lens-model-eq <str>`
 * `--filter-lens-model-in <str>`
-* `--filter-lens-model-ne <str>`
 * `--filter-lens-model-not-in <str>`
-* `--filter-library-id-eq <uuid>`
-* `--filter-library-id-ne <uuid>`
-* `--filter-make-eq <str>`
 * `--filter-make-in <str>`
-* `--filter-make-ne <str>`
 * `--filter-make-not-in <str>`
-* `--filter-model-eq <str>`
 * `--filter-model-in <str>`
-* `--filter-model-ne <str>`
 * `--filter-model-not-in <str>`
 * `--filter-ocr-matches <str>`
 * `--filter-or <str>`: As a JSON string with keys: albumIds (object), checksum (object), city (object), country (object), createdAt (object), description (object), encodedVideoPath (object), fileSizeInBytes (object), hasAlbums (object), hasPeople (object), hasTags (object), id (object), isEncoded (object), isFavorite (object), isMotion (object), isOffline (object), lensModel (object), libraryId (object), make (object), model (object), ocr (object), originalFileName (object), originalPath (object), personIds (object), rating (object), state (object), tagIds (object), takenAt (object), trashedAt (object), type (object), updatedAt (object), visibility (object)
 * `--filter-original-file-name-ends-with <str>`
-* `--filter-original-file-name-eq <str>`
 * `--filter-original-file-name-in <str>`
 * `--filter-original-file-name-like <str>`
-* `--filter-original-file-name-ne <str>`
 * `--filter-original-file-name-not-in <str>`
 * `--filter-original-file-name-not-like <str>`
 * `--filter-original-file-name-starts-with <str>`
 * `--filter-original-path-ends-with <str>`
-* `--filter-original-path-eq <str>`
 * `--filter-original-path-in <str>`
 * `--filter-original-path-like <str>`
-* `--filter-original-path-ne <str>`
 * `--filter-original-path-not-in <str>`
 * `--filter-original-path-not-like <str>`
 * `--filter-original-path-starts-with <str>`
 * `--filter-person-ids-all <uuid>`
 * `--filter-person-ids-any <uuid>`
 * `--filter-person-ids-none <uuid>`
-* `--filter-rating-eq <float>`
 * `--filter-rating-gt <float>`
 * `--filter-rating-gte <float>`
 * `--filter-rating-in <float>`
 * `--filter-rating-lt <float>`
 * `--filter-rating-lte <float>`
-* `--filter-rating-ne <float>`
 * `--filter-rating-not-in <float>`
-* `--filter-state-eq <str>`
 * `--filter-state-in <str>`
-* `--filter-state-ne <str>`
 * `--filter-state-not-in <str>`
 * `--filter-tag-ids-all <uuid>`
 * `--filter-tag-ids-any <uuid>`
@@ -5617,12 +5586,10 @@ Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-lt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-taken-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
-* `--filter-trashed-at-eq <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-gt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-gte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-lt <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-trashed-at-lte <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
-* `--filter-trashed-at-ne <ISO 8601>`: Example: 2024-01-01T00:00:00.000Z
 * `--filter-type-eq <IMAGE|VIDEO|AUDIO|OTHER>`: Asset type
 * `--filter-type-in <IMAGE|VIDEO|AUDIO|OTHER>`
 * `--filter-type-ne <IMAGE|VIDEO|AUDIO|OTHER>`: Asset type
@@ -5643,19 +5610,12 @@ Example: 2024-01-01T00:00:00.000Z
 * `--is-not-in-album <true|false>`: Filter assets not in any album
 * `--is-offline <true|false>`: Filter by offline status
 * `--language <str>`: Search language code
-* `--lens-model <str>`: Filter by lens model
-* `--library-id <uuid>`: Library ID to filter by
-* `--make <str>`: Filter by camera make
-* `--model <str>`: Filter by camera model
 * `--ocr <str>`: Filter by OCR text content
 * `--page <int range>`: Page number  [1&lt;=x&lt;=9007199254740991]
 * `--person-ids <uuid>`: Filter by person IDs
 * `--query <str>`: Natural language search query
 * `--query-asset-id <uuid>`: Asset ID to use as search reference
-* `--rating <int range>`: Filter by rating [1-5], or null for unrated  [1&lt;=x&lt;=5]
 * `--size <int range>`: Number of results to return  [1&lt;=x&lt;=1000]
-* `--state <str>`: Filter by state/province name
-* `--tag-ids <uuid>`: Filter by tag IDs
 * `--taken-after <ISO 8601>`: Filter by taken date (after)
 
 Example: 2024-01-01T00:00:00.000Z
@@ -5684,7 +5644,6 @@ Example: 2024-01-01T00:00:00.000Z
 * `--visibility <archive|timeline|hidden|locked>`: Asset visibility
 * `--with-deleted <true|false>`: Include deleted assets
 * `--with-exif <true|false>`: Include EXIF data in response
-* `--unset <city|country|filter-city-eq|filter-city-ne|filter-country-eq|filter-country-ne|filter-description-eq|filter-description-ne|filter-lens-model-eq|filter-lens-model-ne|filter-library-id-eq|filter-library-id-ne|filter-make-eq|filter-make-ne|filter-model-eq|filter-model-ne|filter-original-file-name-eq|filter-original-file-name-ne|filter-original-path-eq|filter-original-path-ne|filter-rating-eq|filter-rating-ne|filter-state-eq|filter-state-ne|filter-trashed-at-eq|filter-trashed-at-ne|lens-model|library-id|make|model|rating|state|tag-ids>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ## `immichpy server`
@@ -5985,8 +5944,6 @@ immichpy sessions create-session [OPTIONS]
 
 **Options**:
 
-* `--device-os <str>`: Device OS
-* `--device-type <str>`: Device type
 * `--duration <int range>`: Session duration in seconds  [1&lt;=x&lt;=9007199254740991]
 * `--help`: Show this message and exit.
 
@@ -6150,16 +6107,8 @@ immichpy shared-links create-shared-link [OPTIONS]
 * `--allow-download <true|false>`: Allow downloads
 * `--allow-upload <true|false>`: Allow uploads
 * `--asset-ids <uuid>`: Asset IDs (for individual assets)
-* `--description <str>`: Link description
-* `--expires-at <ISO 8601>`: Expiration date
-
-Example: 2024-01-01T00:00:00.000Z
-
-* `--password <str>`: Link password
 * `--show-metadata <true|false>`: Show metadata
-* `--slug <str>`: Custom URL slug
 * `--type <ALBUM|INDIVIDUAL>`: Shared link type  [required]
-* `--unset <description|expires-at|password|slug>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy shared-links get-all-shared-links`
@@ -6301,15 +6250,7 @@ immichpy shared-links update-shared-link [OPTIONS] {id}
 
 * `--allow-download <true|false>`: Allow downloads
 * `--allow-upload <true|false>`: Allow uploads
-* `--description <str>`: Link description
-* `--expires-at <ISO 8601>`: Expiration date
-
-Example: 2024-01-01T00:00:00.000Z
-
-* `--password <str>`: Link password
 * `--show-metadata <true|false>`: Show metadata
-* `--slug <str>`: Custom URL slug
-* `--unset <description|expires-at|password|slug>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ## `immichpy stacks`
@@ -6508,7 +6449,7 @@ immichpy sync delete-sync-ack [OPTIONS]
 
 **Options**:
 
-* `--types <AuthUserV1|AuthUserV2|UserV1|UserDeleteV1|AssetV1|AssetV2|AssetDeleteV1|AssetExifV1|AssetEditV1|AssetEditDeleteV1|AssetMetadataV1|AssetMetadataDeleteV1|AssetOcrV1|AssetOcrDeleteV1|PartnerV1|PartnerDeleteV1|PartnerAssetV1|PartnerAssetV2|PartnerAssetBackfillV1|PartnerAssetBackfillV2|PartnerAssetDeleteV1|PartnerAssetExifV1|PartnerAssetExifBackfillV1|PartnerStackBackfillV1|PartnerStackDeleteV1|PartnerStackV1|AlbumV1|AlbumV2|AlbumDeleteV1|AlbumUserV1|AlbumUserBackfillV1|AlbumUserDeleteV1|AlbumAssetCreateV1|AlbumAssetCreateV2|AlbumAssetUpdateV1|AlbumAssetUpdateV2|AlbumAssetBackfillV1|AlbumAssetBackfillV2|AlbumAssetExifCreateV1|AlbumAssetExifUpdateV1|AlbumAssetExifBackfillV1|AlbumToAssetV1|AlbumToAssetDeleteV1|AlbumToAssetBackfillV1|MemoryV1|MemoryV2|MemoryDeleteV1|MemoryToAssetV1|MemoryToAssetV2|MemoryToAssetDeleteV1|StackV1|StackDeleteV1|PersonV1|PersonDeleteV1|AssetFaceV1|AssetFaceV2|AssetFaceV3|AssetFaceDeleteV1|UserMetadataV1|UserMetadataDeleteV1|SyncAckV1|SyncResetV1|SyncCompleteV1>`: Sync entity types to delete acks for
+* `--types <AuthUserV1|AuthUserV2|UserV1|UserDeleteV1|AssetV1|AssetV2|AssetDeleteV1|AssetExifV1|AssetEditV1|AssetEditDeleteV1|AssetMetadataV1|AssetMetadataDeleteV1|AssetOcrV1|AssetOcrDeleteV1|PartnerV1|PartnerDeleteV1|PartnerAssetV1|PartnerAssetV2|PartnerAssetBackfillV1|PartnerAssetBackfillV2|PartnerAssetDeleteV1|PartnerAssetExifV1|PartnerAssetExifBackfillV1|PartnerStackBackfillV1|PartnerStackDeleteV1|PartnerStackV1|AlbumV1|AlbumV2|AlbumV3|AlbumDeleteV1|AlbumUserV1|AlbumUserBackfillV1|AlbumUserDeleteV1|AlbumAssetCreateV1|AlbumAssetCreateV2|AlbumAssetUpdateV1|AlbumAssetUpdateV2|AlbumAssetBackfillV1|AlbumAssetBackfillV2|AlbumAssetExifCreateV1|AlbumAssetExifUpdateV1|AlbumAssetExifBackfillV1|AlbumToAssetV1|AlbumToAssetDeleteV1|AlbumToAssetBackfillV1|MemoryV1|MemoryV2|MemoryDeleteV1|MemoryToAssetV1|MemoryToAssetV2|MemoryToAssetDeleteV1|StackV1|StackDeleteV1|PersonV1|PersonDeleteV1|AssetFaceV1|AssetFaceV2|AssetFaceV3|AssetFaceDeleteV1|UserMetadataV1|UserMetadataDeleteV1|SyncAckV1|SyncResetV1|SyncCompleteV1|SyncPendingResetV1>`: Sync entity types to delete acks for
 * `--help`: Show this message and exit.
 
 ### `immichpy sync get-sync-ack`
@@ -6542,7 +6483,7 @@ immichpy sync get-sync-stream [OPTIONS]
 **Options**:
 
 * `--reset <true|false>`: Reset sync state
-* `--types <AlbumsV1|AlbumsV2|AlbumUsersV1|AlbumToAssetsV1|AlbumAssetsV1|AlbumAssetsV2|AlbumAssetExifsV1|AssetsV1|AssetsV2|AssetExifsV1|AssetEditsV1|AssetMetadataV1|AssetOcrV1|AuthUsersV1|AuthUsersV2|MemoriesV1|MemoriesV2|MemoryToAssetsV1|MemoryToAssetsV2|PartnersV1|PartnerAssetsV1|PartnerAssetsV2|PartnerAssetExifsV1|PartnerStacksV1|StacksV1|UsersV1|PeopleV1|AssetFacesV1|AssetFacesV2|AssetFacesV3|UserMetadataV1>`: Sync request types  [required]
+* `--types <AlbumsV2|AlbumsV3|AlbumUsersV1|AlbumToAssetsV1|AlbumAssetsV2|AlbumAssetExifsV1|AssetsV2|AssetExifsV1|AssetEditsV1|AssetMetadataV1|AssetOcrV1|AuthUsersV1|AuthUsersV2|MemoriesV1|MemoriesV2|MemoryToAssetsV1|MemoryToAssetsV2|PartnersV1|PartnerAssetsV2|PartnerAssetExifsV1|PartnerStacksV1|StacksV1|UsersV1|PeopleV1|AssetFacesV2|AssetFacesV3|UserMetadataV1|PendingResetV1>`: Sync request types  [required]
 * `--help`: Show this message and exit.
 
 ### `immichpy sync send-sync-ack`
@@ -6582,7 +6523,7 @@ immichpy system-config [OPTIONS] COMMAND [ARGS]...
 
 * `get-config`: Get system configuration (DEPRECATED)
 * `get-config-defaults`: Get system configuration defaults (DEPRECATED)
-* `get-storage-template-options`: Get storage template options
+* `get-storage-template-options`: Get storage template options (DEPRECATED)
 * `update-config`: Update system configuration (DEPRECATED)
 
 ### `immichpy system-config get-config`
@@ -6647,7 +6588,6 @@ immichpy system-config update-config [OPTIONS]
 
 **Options**:
 
-* `--backup-beta <true|false>`: Whether the backups feature is enabled
 * `--backup-database-cron-expression <str>`: Cron expression  [required]
 * `--backup-database-enabled`: Enabled  [required]
 * `--backup-database-keep-last-amount <int range>`: Keep last amount  [1&lt;=x&lt;=9007199254740991; required]
@@ -6677,14 +6617,17 @@ immichpy system-config update-config [OPTIONS]
 * `--ffmpeg-two-pass`: Two pass  [required]
 * `--image-colorspace <srgb|p3>`: Colorspace  [required]
 * `--image-extract-embedded`: Extract embedded  [required]
+* `--image-fullsize-effort <low|medium|high|max>`: Image effort  [required]
 * `--image-fullsize-enabled`: Enabled  [required]
 * `--image-fullsize-format <jpeg|jxl|webp>`: Image format  [required]
 * `--image-fullsize-progressive <true|false>`: Progressive
 * `--image-fullsize-quality <int range>`: Quality  [1&lt;=x&lt;=100; required]
+* `--image-preview-effort <low|medium|high|max>`: Image effort  [required]
 * `--image-preview-format <jpeg|jxl|webp>`: Image format  [required]
 * `--image-preview-progressive <true|false>`: Progressive
 * `--image-preview-quality <int range>`: Quality  [1&lt;=x&lt;=100; required]
 * `--image-preview-size <int range>`: Size  [1&lt;=x&lt;=9007199254740991; required]
+* `--image-thumbnail-effort <low|medium|high|max>`: Image effort  [required]
 * `--image-thumbnail-format <jpeg|jxl|webp>`: Image format  [required]
 * `--image-thumbnail-progressive <true|false>`: Progressive
 * `--image-thumbnail-quality <int range>`: Quality  [1&lt;=x&lt;=100; required]
@@ -6748,6 +6691,12 @@ immichpy system-config update-config [OPTIONS]
 * `--nightly-tasks-missing-thumbnails`: Missing thumbnails  [required]
 * `--nightly-tasks-start-time <str>`: Start time (HH:MM)  [required]
 * `--nightly-tasks-sync-quota-usage`: Sync quota usage  [required]
+* `--notifications-apprise-config-id <str>`: Apprise configuration ID the username and password belong to  [required]
+* `--notifications-apprise-enabled`: Whether Apprise notifications are enabled  [required]
+* `--notifications-apprise-password <str>`: Apprise API password  [required]
+* `--notifications-apprise-timeout <int range>`: Request timeout in seconds  [1&lt;=x&lt;=300; required]
+* `--notifications-apprise-url <str>`: Apprise API server URL  [required]
+* `--notifications-apprise-username <str>`: Apprise API username  [required]
 * `--notifications-smtp-enabled`: Whether SMTP email notifications are enabled  [required]
 * `--notifications-smtp-from <str>`: Email address to send from  [required]
 * `--notifications-smtp-reply-to <str>`: Email address for replies  [required]
@@ -6764,7 +6713,6 @@ immichpy system-config update-config [OPTIONS]
 * `--oauth-button-text <str>`: Button text  [required]
 * `--oauth-client-id <str>`: Client ID  [required]
 * `--oauth-client-secret <str>`: Client secret  [required]
-* `--oauth-default-storage-quota <int range>`: Default storage quota  [0&lt;=x&lt;=9007199254740991; required]
 * `--oauth-enabled`: Enabled  [required]
 * `--oauth-end-session-endpoint <str>`: End session endpoint  [required]
 * `--oauth-issuer-url <str>`: Issuer URL  [required]
@@ -6780,7 +6728,6 @@ immichpy system-config update-config [OPTIONS]
 * `--oauth-timeout <int range>`: Timeout  [1&lt;=x&lt;=9007199254740991; required]
 * `--oauth-token-endpoint-auth-method <client_secret_post|client_secret_basic>`: OAuth token endpoint auth method  [required]
 * `--passkey-additional-domains <str>`: Additional domains  [required]
-* `--passkey-domain <str>`: Passkey domain  [required]
 * `--passkey-enabled`: Enabled  [required]
 * `--password-login-enabled`: Enabled  [required]
 * `--reverse-geocoding-enabled`: Enabled  [required]
@@ -6797,7 +6744,6 @@ immichpy system-config update-config [OPTIONS]
 * `--trash-days <int range>`: Days  [0&lt;=x&lt;=9007199254740991; required]
 * `--trash-enabled`: Enabled  [required]
 * `--user-delete-delay <int range>`: Delete delay  [1&lt;=x&lt;=9007199254740991; required]
-* `--unset <oauth-default-storage-quota|passkey-domain>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ## `immichpy system-metadata`
@@ -6907,10 +6853,12 @@ immichpy tags [OPTIONS] COMMAND [ARGS]...
 **Commands**:
 
 * `bulk-tag-assets`: Tag assets
+* `bulk-untag-assets`: Untag assets
 * `create-tag`: Create a tag
 * `delete-tag`: Delete a tag
 * `get-all-tags`: Retrieve tags
 * `get-tag-by-id`: Retrieve a tag
+* `query-tags-for-assets`: Retrieve tags for assets
 * `tag-assets`: Tag assets
 * `untag-assets`: Untag assets
 * `update-tag`: Update a tag
@@ -6934,6 +6882,24 @@ immichpy tags bulk-tag-assets [OPTIONS]
 * `--tag-ids <uuid>`: Tag IDs  [required]
 * `--help`: Show this message and exit.
 
+### `immichpy tags bulk-untag-assets`
+
+Untag assets
+
+<a href="https://api.immich.app/endpoints/tags/bulkUntagAssets">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy tags bulk-untag-assets [OPTIONS]
+```
+
+**Options**:
+
+* `--asset-ids <uuid>`: Asset IDs  [required]
+* `--tag-ids <uuid>`: Tag IDs  [required]
+* `--help`: Show this message and exit.
+
 ### `immichpy tags create-tag`
 
 Create a tag
@@ -6948,10 +6914,7 @@ immichpy tags create-tag [OPTIONS]
 
 **Options**:
 
-* `--color <str>`: Tag color (hex)
 * `--name <str>`: Tag name  [required]
-* `--parent-id <uuid>`: Parent tag ID
-* `--unset <color|parent-id>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy tags delete-tag`
@@ -7008,6 +6971,23 @@ immichpy tags get-tag-by-id [OPTIONS] {id}
 
 **Options**:
 
+* `--help`: Show this message and exit.
+
+### `immichpy tags query-tags-for-assets`
+
+Retrieve tags for assets
+
+<a href="https://api.immich.app/endpoints/tags/queryTagsForAssets">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy tags query-tags-for-assets [OPTIONS]
+```
+
+**Options**:
+
+* `--asset-ids <uuid>`: Asset IDs to retrieve tags for  [required]
 * `--help`: Show this message and exit.
 
 ### `immichpy tags tag-assets`
@@ -7070,9 +7050,7 @@ immichpy tags update-tag [OPTIONS] {id}
 
 **Options**:
 
-* `--color <str>`: Tag color (hex)
 * `--name <str>`: Tag name
-* `--unset <color>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy tags upsert-tags`
@@ -7132,6 +7110,7 @@ immichpy timeline get-time-bucket [OPTIONS]
 
 Example: 11.075683,49.416711,11.117589,49.454875
 
+* `--has-coordinates <true|false>`: Filter by GPS coordinates (true for assets with coordinates only, false for assets without)
 * `--is-favorite <true|false>`: Filter by favorite status (true for favorites only, false for non-favorites only)
 * `--is-trashed <true|false>`: Filter by trash status (true for trashed assets only, false for non-trashed only)
 * `--key <str>`
@@ -7170,6 +7149,7 @@ immichpy timeline get-time-buckets [OPTIONS]
 
 Example: 11.075683,49.416711,11.117589,49.454875
 
+* `--has-coordinates <true|false>`: Filter by GPS coordinates (true for assets with coordinates only, false for assets without)
 * `--is-favorite <true|false>`: Filter by favorite status (true for favorites only, false for non-favorites only)
 * `--is-trashed <true|false>`: Filter by trash status (true for trashed assets only, false for non-trashed only)
 * `--key <str>`
@@ -7552,6 +7532,12 @@ immichpy users update-my-preferences [OPTIONS]
 **Options**:
 
 * `--albums-default-asset-order <asc|desc>`: Asset sort order
+* `--apprise-notifications-album-invite <true|false>`: Whether to receive Apprise notifications for album invites
+* `--apprise-notifications-album-update <true|false>`: Whether to receive Apprise notifications for album updates
+* `--apprise-notifications-enabled <true|false>`: Whether Apprise notifications are enabled
+* `--apprise-notifications-tag <str>`: Tag to notify in that configuration
+* `--apprise-notifications-urls <str>`: Apprise URLs to notify
+* `--apprise-notifications-use-server-config <true|false>`: Whether to notify through the Apprise configuration set by the administrator instead of the URLs
 * `--avatar-color <primary|pink|red|yellow|blue|green|purple|orange|gray|amber>`: User avatar color
 * `--cast-g-cast-enabled <true|false>`: Whether Google Cast is enabled
 * `--download-archive-size <int range>`: Maximum archive size in bytes  [1&lt;=x&lt;=9007199254740991]
@@ -7592,11 +7578,7 @@ immichpy users update-my-user [OPTIONS]
 
 **Options**:
 
-* `--avatar-color <str>`: User avatar color
 * `--email <str>`: User email
-* `--name <str>`: User name
-* `--password <str>`: User password (deprecated, use change password endpoint)
-* `--unset <avatar-color>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy users get-profile-image-to-file`
@@ -7667,20 +7649,11 @@ immichpy users-admin create-user-admin [OPTIONS]
 
 **Options**:
 
-* `--avatar-color <str>`: User avatar color
 * `--email <str>`: User email  [required]
 * `--is-admin <true|false>`: Grant admin privileges
-* `--name <str>`: User name  [required]
 * `--notify <true|false>`: Send notification email
 * `--password <str>`: User password  [required]
-* `--pin-code <str>`: PIN code
-
-Example: 123456
-
-* `--quota-size-in-bytes <int range>`: Storage quota in bytes  [0&lt;=x&lt;=9007199254740991]
 * `--should-change-password <true|false>`: Require password change on next login
-* `--storage-label <str>`: Storage label
-* `--unset <avatar-color|pin-code|quota-size-in-bytes|storage-label>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy users-admin delete-user-admin`
@@ -7872,19 +7845,10 @@ immichpy users-admin update-user-admin [OPTIONS] {id}
 
 **Options**:
 
-* `--avatar-color <str>`: User avatar color
 * `--email <str>`: User email
 * `--is-admin <true|false>`: Grant admin privileges
-* `--name <str>`: User name
 * `--password <str>`: User password
-* `--pin-code <str>`: PIN code
-
-Example: 123456
-
-* `--quota-size-in-bytes <int range>`: Storage quota in bytes  [0&lt;=x&lt;=9007199254740991]
 * `--should-change-password <true|false>`: Require password change on next login
-* `--storage-label <str>`: Storage label
-* `--unset <avatar-color|pin-code|quota-size-in-bytes|storage-label>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy users-admin update-user-preferences-admin`
@@ -7906,6 +7870,12 @@ immichpy users-admin update-user-preferences-admin [OPTIONS] {id}
 **Options**:
 
 * `--albums-default-asset-order <asc|desc>`: Asset sort order
+* `--apprise-notifications-album-invite <true|false>`: Whether to receive Apprise notifications for album invites
+* `--apprise-notifications-album-update <true|false>`: Whether to receive Apprise notifications for album updates
+* `--apprise-notifications-enabled <true|false>`: Whether Apprise notifications are enabled
+* `--apprise-notifications-tag <str>`: Tag to notify in that configuration
+* `--apprise-notifications-urls <str>`: Apprise URLs to notify
+* `--apprise-notifications-use-server-config <true|false>`: Whether to notify through the Apprise configuration set by the administrator instead of the URLs
 * `--avatar-color <primary|pink|red|yellow|blue|green|purple|orange|gray|amber>`: User avatar color
 * `--cast-g-cast-enabled <true|false>`: Whether Google Cast is enabled
 * `--download-archive-size <int range>`: Maximum archive size in bytes  [1&lt;=x&lt;=9007199254740991]
@@ -8027,13 +7997,10 @@ immichpy workflows create-workflow [OPTIONS]
 
 **Options**:
 
-* `--description <str>`: Workflow description
 * `--enabled <true|false>`: Workflow enabled
 * `--logging <true|false>`: Workflow logs run results
-* `--name <str>`: Workflow name
 * `--steps <str>`: As a JSON string with keys: config (object), enabled (boolean), method (string)
 * `--trigger <AssetCreate|AssetMetadataExtraction|AssetOcrExtraction|AssetTagged>`: Plugin trigger type  [required]
-* `--unset <description|name>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy workflows delete-workflow`
@@ -8118,7 +8085,7 @@ immichpy workflows get-workflow-logs [OPTIONS] {id}
 
 Example: 2024-01-01T00:00:00.000Z
 
-* `--limit <int range>`: Maximum number of logs  [0&lt;=x&lt;=9007199254740991]
+* `--limit <int range>`: Maximum number of logs  [x&lt;=9007199254740991]
 * `--result <completed|halted|error>`: Filter by run result
 * `--help`: Show this message and exit.
 
@@ -8178,13 +8145,10 @@ immichpy workflows update-workflow [OPTIONS] {id}
 
 **Options**:
 
-* `--description <str>`: Workflow description
 * `--enabled <true|false>`: Workflow enabled
 * `--logging <true|false>`: Workflow logs run results
-* `--name <str>`: Workflow name
 * `--steps <str>`: As a JSON string with keys: config (object), enabled (boolean), method (string)
 * `--trigger <AssetCreate|AssetMetadataExtraction|AssetOcrExtraction|AssetTagged>`: Plugin trigger type
-* `--unset <description|name>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ## `immichpy backups`
