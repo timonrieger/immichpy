@@ -59,9 +59,7 @@ This section covers additional configuration of the client. For most usecases, t
 Build your own [Configuration](../client/reference/configuration.md), create an [ApiClient](../client/reference/api_client.md), then instantiate only the API classes you need. You must call `api_client.close()` when done. To use a custom aiohttp session (connector, proxy, timeouts), set `api_client.rest_client.pool_manager` before making requests.
 
 ```python
-from immichpy.client.generated.configuration import Configuration
-from immichpy.client.generated.api_client import ApiClient
-from immichpy.client.generated.api.server_api import ServerApi
+from immichpy import ApiClient, Configuration, ServerApi
 from immichpy.client.wrapper.users_api_wrapped import UsersApiWrapped
 
 config = Configuration(

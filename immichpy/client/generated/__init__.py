@@ -518,14 +518,10 @@ __all__ = [
     "WorkflowUpdateDto",
 ]
 
-# import apis into sdk package
+import typing as _typing
 
-# import ApiClient
-
-# import models into sdk package
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
+if _typing.TYPE_CHECKING:
+    # import apis into sdk package
     from immichpy.client.generated.api.api_keys_api import APIKeysApi as APIKeysApi
     from immichpy.client.generated.api.activities_api import (
         ActivitiesApi as ActivitiesApi,
@@ -605,6 +601,8 @@ if TYPE_CHECKING:
     )
     from immichpy.client.generated.api.views_api import ViewsApi as ViewsApi
     from immichpy.client.generated.api.workflows_api import WorkflowsApi as WorkflowsApi
+
+    # import ApiClient
     from immichpy.client.generated.api_response import ApiResponse as ApiResponse
     from immichpy.client.generated.api_client import ApiClient as ApiClient
     from immichpy.client.generated.configuration import Configuration as Configuration
@@ -618,6 +616,8 @@ if TYPE_CHECKING:
         ApiAttributeError as ApiAttributeError,
     )
     from immichpy.client.generated.exceptions import ApiException as ApiException
+
+    # import models into sdk package
     from immichpy.client.generated.models.activity_create_dto import (
         ActivityCreateDto as ActivityCreateDto,
     )
@@ -1900,1713 +1900,517 @@ if TYPE_CHECKING:
         WorkflowUpdateDto as WorkflowUpdateDto,
     )
 
-_LAZY_IMPORTS: dict[str, tuple[str, str]] = {
-    "APIKeysApi": ("immichpy.client.generated.api.api_keys_api", "APIKeysApi"),
-    "ActivitiesApi": ("immichpy.client.generated.api.activities_api", "ActivitiesApi"),
-    "ActivityCreateDto": (
-        "immichpy.client.generated.models.activity_create_dto",
-        "ActivityCreateDto",
-    ),
-    "ActivityResponseDto": (
-        "immichpy.client.generated.models.activity_response_dto",
-        "ActivityResponseDto",
-    ),
-    "ActivityStatisticsResponseDto": (
-        "immichpy.client.generated.models.activity_statistics_response_dto",
-        "ActivityStatisticsResponseDto",
-    ),
-    "AddUsersDto": ("immichpy.client.generated.models.add_users_dto", "AddUsersDto"),
-    "AdminConfigBackupsDto": (
-        "immichpy.client.generated.models.admin_config_backups_dto",
-        "AdminConfigBackupsDto",
-    ),
-    "AdminConfigClipDto": (
-        "immichpy.client.generated.models.admin_config_clip_dto",
-        "AdminConfigClipDto",
-    ),
-    "AdminConfigDatabaseBackupDto": (
-        "immichpy.client.generated.models.admin_config_database_backup_dto",
-        "AdminConfigDatabaseBackupDto",
-    ),
-    "AdminConfigDto": (
-        "immichpy.client.generated.models.admin_config_dto",
-        "AdminConfigDto",
-    ),
-    "AdminConfigDuplicateDetectionDto": (
-        "immichpy.client.generated.models.admin_config_duplicate_detection_dto",
-        "AdminConfigDuplicateDetectionDto",
-    ),
-    "AdminConfigFFmpegDto": (
-        "immichpy.client.generated.models.admin_config_f_fmpeg_dto",
-        "AdminConfigFFmpegDto",
-    ),
-    "AdminConfigFFmpegRealtimeDto": (
-        "immichpy.client.generated.models.admin_config_f_fmpeg_realtime_dto",
-        "AdminConfigFFmpegRealtimeDto",
-    ),
-    "AdminConfigFacesDto": (
-        "immichpy.client.generated.models.admin_config_faces_dto",
-        "AdminConfigFacesDto",
-    ),
-    "AdminConfigFacialRecognitionDto": (
-        "immichpy.client.generated.models.admin_config_facial_recognition_dto",
-        "AdminConfigFacialRecognitionDto",
-    ),
-    "AdminConfigGeneratedFullsizeImageDto": (
-        "immichpy.client.generated.models.admin_config_generated_fullsize_image_dto",
-        "AdminConfigGeneratedFullsizeImageDto",
-    ),
-    "AdminConfigGeneratedImageDto": (
-        "immichpy.client.generated.models.admin_config_generated_image_dto",
-        "AdminConfigGeneratedImageDto",
-    ),
-    "AdminConfigImageDto": (
-        "immichpy.client.generated.models.admin_config_image_dto",
-        "AdminConfigImageDto",
-    ),
-    "AdminConfigIntegrityChecksDto": (
-        "immichpy.client.generated.models.admin_config_integrity_checks_dto",
-        "AdminConfigIntegrityChecksDto",
-    ),
-    "AdminConfigIntegrityChecksumJobDto": (
-        "immichpy.client.generated.models.admin_config_integrity_checksum_job_dto",
-        "AdminConfigIntegrityChecksumJobDto",
-    ),
-    "AdminConfigIntegrityJobDto": (
-        "immichpy.client.generated.models.admin_config_integrity_job_dto",
-        "AdminConfigIntegrityJobDto",
-    ),
-    "AdminConfigJobDto": (
-        "immichpy.client.generated.models.admin_config_job_dto",
-        "AdminConfigJobDto",
-    ),
-    "AdminConfigJobSettingsDto": (
-        "immichpy.client.generated.models.admin_config_job_settings_dto",
-        "AdminConfigJobSettingsDto",
-    ),
-    "AdminConfigLibraryDto": (
-        "immichpy.client.generated.models.admin_config_library_dto",
-        "AdminConfigLibraryDto",
-    ),
-    "AdminConfigLibraryScanDto": (
-        "immichpy.client.generated.models.admin_config_library_scan_dto",
-        "AdminConfigLibraryScanDto",
-    ),
-    "AdminConfigLibraryWatchDto": (
-        "immichpy.client.generated.models.admin_config_library_watch_dto",
-        "AdminConfigLibraryWatchDto",
-    ),
-    "AdminConfigLoggingDto": (
-        "immichpy.client.generated.models.admin_config_logging_dto",
-        "AdminConfigLoggingDto",
-    ),
-    "AdminConfigMachineLearningAvailabilityChecksDto": (
-        "immichpy.client.generated.models.admin_config_machine_learning_availability_checks_dto",
-        "AdminConfigMachineLearningAvailabilityChecksDto",
-    ),
-    "AdminConfigMachineLearningDto": (
-        "immichpy.client.generated.models.admin_config_machine_learning_dto",
-        "AdminConfigMachineLearningDto",
-    ),
-    "AdminConfigMapDto": (
-        "immichpy.client.generated.models.admin_config_map_dto",
-        "AdminConfigMapDto",
-    ),
-    "AdminConfigMetadataDto": (
-        "immichpy.client.generated.models.admin_config_metadata_dto",
-        "AdminConfigMetadataDto",
-    ),
-    "AdminConfigNewVersionCheckDto": (
-        "immichpy.client.generated.models.admin_config_new_version_check_dto",
-        "AdminConfigNewVersionCheckDto",
-    ),
-    "AdminConfigNightlyTasksDto": (
-        "immichpy.client.generated.models.admin_config_nightly_tasks_dto",
-        "AdminConfigNightlyTasksDto",
-    ),
-    "AdminConfigNotificationsDto": (
-        "immichpy.client.generated.models.admin_config_notifications_dto",
-        "AdminConfigNotificationsDto",
-    ),
-    "AdminConfigOAuthDto": (
-        "immichpy.client.generated.models.admin_config_o_auth_dto",
-        "AdminConfigOAuthDto",
-    ),
-    "AdminConfigOcrDto": (
-        "immichpy.client.generated.models.admin_config_ocr_dto",
-        "AdminConfigOcrDto",
-    ),
-    "AdminConfigPasskeyDto": (
-        "immichpy.client.generated.models.admin_config_passkey_dto",
-        "AdminConfigPasskeyDto",
-    ),
-    "AdminConfigPasswordLoginDto": (
-        "immichpy.client.generated.models.admin_config_password_login_dto",
-        "AdminConfigPasswordLoginDto",
-    ),
-    "AdminConfigReverseGeocodingDto": (
-        "immichpy.client.generated.models.admin_config_reverse_geocoding_dto",
-        "AdminConfigReverseGeocodingDto",
-    ),
-    "AdminConfigServerDto": (
-        "immichpy.client.generated.models.admin_config_server_dto",
-        "AdminConfigServerDto",
-    ),
-    "AdminConfigSmtpDto": (
-        "immichpy.client.generated.models.admin_config_smtp_dto",
-        "AdminConfigSmtpDto",
-    ),
-    "AdminConfigSmtpTransportDto": (
-        "immichpy.client.generated.models.admin_config_smtp_transport_dto",
-        "AdminConfigSmtpTransportDto",
-    ),
-    "AdminConfigStorageTemplateDto": (
-        "immichpy.client.generated.models.admin_config_storage_template_dto",
-        "AdminConfigStorageTemplateDto",
-    ),
-    "AdminConfigTemplateEmailsDto": (
-        "immichpy.client.generated.models.admin_config_template_emails_dto",
-        "AdminConfigTemplateEmailsDto",
-    ),
-    "AdminConfigTemplatesDto": (
-        "immichpy.client.generated.models.admin_config_templates_dto",
-        "AdminConfigTemplatesDto",
-    ),
-    "AdminConfigThemeDto": (
-        "immichpy.client.generated.models.admin_config_theme_dto",
-        "AdminConfigThemeDto",
-    ),
-    "AdminConfigTrashDto": (
-        "immichpy.client.generated.models.admin_config_trash_dto",
-        "AdminConfigTrashDto",
-    ),
-    "AdminConfigUserDto": (
-        "immichpy.client.generated.models.admin_config_user_dto",
-        "AdminConfigUserDto",
-    ),
-    "AdminOnboardingUpdateDto": (
-        "immichpy.client.generated.models.admin_onboarding_update_dto",
-        "AdminOnboardingUpdateDto",
-    ),
-    "AlbumResponseDto": (
-        "immichpy.client.generated.models.album_response_dto",
-        "AlbumResponseDto",
-    ),
-    "AlbumStatisticsResponseDto": (
-        "immichpy.client.generated.models.album_statistics_response_dto",
-        "AlbumStatisticsResponseDto",
-    ),
-    "AlbumUserAddDto": (
-        "immichpy.client.generated.models.album_user_add_dto",
-        "AlbumUserAddDto",
-    ),
-    "AlbumUserCreateDto": (
-        "immichpy.client.generated.models.album_user_create_dto",
-        "AlbumUserCreateDto",
-    ),
-    "AlbumUserResponseDto": (
-        "immichpy.client.generated.models.album_user_response_dto",
-        "AlbumUserResponseDto",
-    ),
-    "AlbumUserRole": (
-        "immichpy.client.generated.models.album_user_role",
-        "AlbumUserRole",
-    ),
-    "AlbumsAddAssetsDto": (
-        "immichpy.client.generated.models.albums_add_assets_dto",
-        "AlbumsAddAssetsDto",
-    ),
-    "AlbumsAddAssetsResponseDto": (
-        "immichpy.client.generated.models.albums_add_assets_response_dto",
-        "AlbumsAddAssetsResponseDto",
-    ),
-    "AlbumsApi": ("immichpy.client.generated.api.albums_api", "AlbumsApi"),
-    "AlbumsResponse": (
-        "immichpy.client.generated.models.albums_response",
-        "AlbumsResponse",
-    ),
-    "AlbumsUpdate": ("immichpy.client.generated.models.albums_update", "AlbumsUpdate"),
-    "ApiAttributeError": ("immichpy.client.generated.exceptions", "ApiAttributeError"),
-    "ApiClient": ("immichpy.client.generated.api_client", "ApiClient"),
-    "ApiException": ("immichpy.client.generated.exceptions", "ApiException"),
-    "ApiKeyCreateDto": (
-        "immichpy.client.generated.models.api_key_create_dto",
-        "ApiKeyCreateDto",
-    ),
-    "ApiKeyCreateResponseDto": (
-        "immichpy.client.generated.models.api_key_create_response_dto",
-        "ApiKeyCreateResponseDto",
-    ),
-    "ApiKeyError": ("immichpy.client.generated.exceptions", "ApiKeyError"),
-    "ApiKeyResponseDto": (
-        "immichpy.client.generated.models.api_key_response_dto",
-        "ApiKeyResponseDto",
-    ),
-    "ApiKeyUpdateDto": (
-        "immichpy.client.generated.models.api_key_update_dto",
-        "ApiKeyUpdateDto",
-    ),
-    "ApiResponse": ("immichpy.client.generated.api_response", "ApiResponse"),
-    "ApiTypeError": ("immichpy.client.generated.exceptions", "ApiTypeError"),
-    "ApiValueError": ("immichpy.client.generated.exceptions", "ApiValueError"),
-    "AssetBulkDeleteDto": (
-        "immichpy.client.generated.models.asset_bulk_delete_dto",
-        "AssetBulkDeleteDto",
-    ),
-    "AssetBulkUpdateDto": (
-        "immichpy.client.generated.models.asset_bulk_update_dto",
-        "AssetBulkUpdateDto",
-    ),
-    "AssetBulkUploadCheckDto": (
-        "immichpy.client.generated.models.asset_bulk_upload_check_dto",
-        "AssetBulkUploadCheckDto",
-    ),
-    "AssetBulkUploadCheckItem": (
-        "immichpy.client.generated.models.asset_bulk_upload_check_item",
-        "AssetBulkUploadCheckItem",
-    ),
-    "AssetBulkUploadCheckResponseDto": (
-        "immichpy.client.generated.models.asset_bulk_upload_check_response_dto",
-        "AssetBulkUploadCheckResponseDto",
-    ),
-    "AssetBulkUploadCheckResult": (
-        "immichpy.client.generated.models.asset_bulk_upload_check_result",
-        "AssetBulkUploadCheckResult",
-    ),
-    "AssetCopyDto": ("immichpy.client.generated.models.asset_copy_dto", "AssetCopyDto"),
-    "AssetEditAction": (
-        "immichpy.client.generated.models.asset_edit_action",
-        "AssetEditAction",
-    ),
-    "AssetEditActionItemDto": (
-        "immichpy.client.generated.models.asset_edit_action_item_dto",
-        "AssetEditActionItemDto",
-    ),
-    "AssetEditActionItemDtoParameters": (
-        "immichpy.client.generated.models.asset_edit_action_item_dto_parameters",
-        "AssetEditActionItemDtoParameters",
-    ),
-    "AssetEditActionItemResponseDto": (
-        "immichpy.client.generated.models.asset_edit_action_item_response_dto",
-        "AssetEditActionItemResponseDto",
-    ),
-    "AssetEditsCreateDto": (
-        "immichpy.client.generated.models.asset_edits_create_dto",
-        "AssetEditsCreateDto",
-    ),
-    "AssetEditsResponseDto": (
-        "immichpy.client.generated.models.asset_edits_response_dto",
-        "AssetEditsResponseDto",
-    ),
-    "AssetFaceCreateDto": (
-        "immichpy.client.generated.models.asset_face_create_dto",
-        "AssetFaceCreateDto",
-    ),
-    "AssetFaceDeleteDto": (
-        "immichpy.client.generated.models.asset_face_delete_dto",
-        "AssetFaceDeleteDto",
-    ),
-    "AssetFaceResponseDto": (
-        "immichpy.client.generated.models.asset_face_response_dto",
-        "AssetFaceResponseDto",
-    ),
-    "AssetFaceUpdateDto": (
-        "immichpy.client.generated.models.asset_face_update_dto",
-        "AssetFaceUpdateDto",
-    ),
-    "AssetFaceUpdateItem": (
-        "immichpy.client.generated.models.asset_face_update_item",
-        "AssetFaceUpdateItem",
-    ),
-    "AssetFileResponseDto": (
-        "immichpy.client.generated.models.asset_file_response_dto",
-        "AssetFileResponseDto",
-    ),
-    "AssetFileType": (
-        "immichpy.client.generated.models.asset_file_type",
-        "AssetFileType",
-    ),
-    "AssetFilesApi": ("immichpy.client.generated.api.asset_files_api", "AssetFilesApi"),
-    "AssetIdErrorReason": (
-        "immichpy.client.generated.models.asset_id_error_reason",
-        "AssetIdErrorReason",
-    ),
-    "AssetIdsDto": ("immichpy.client.generated.models.asset_ids_dto", "AssetIdsDto"),
-    "AssetIdsResponseDto": (
-        "immichpy.client.generated.models.asset_ids_response_dto",
-        "AssetIdsResponseDto",
-    ),
-    "AssetJobName": ("immichpy.client.generated.models.asset_job_name", "AssetJobName"),
-    "AssetJobsDto": ("immichpy.client.generated.models.asset_jobs_dto", "AssetJobsDto"),
-    "AssetMediaResponseDto": (
-        "immichpy.client.generated.models.asset_media_response_dto",
-        "AssetMediaResponseDto",
-    ),
-    "AssetMediaSize": (
-        "immichpy.client.generated.models.asset_media_size",
-        "AssetMediaSize",
-    ),
-    "AssetMediaStatus": (
-        "immichpy.client.generated.models.asset_media_status",
-        "AssetMediaStatus",
-    ),
-    "AssetMetadataBulkDeleteDto": (
-        "immichpy.client.generated.models.asset_metadata_bulk_delete_dto",
-        "AssetMetadataBulkDeleteDto",
-    ),
-    "AssetMetadataBulkDeleteItemDto": (
-        "immichpy.client.generated.models.asset_metadata_bulk_delete_item_dto",
-        "AssetMetadataBulkDeleteItemDto",
-    ),
-    "AssetMetadataBulkResponseDto": (
-        "immichpy.client.generated.models.asset_metadata_bulk_response_dto",
-        "AssetMetadataBulkResponseDto",
-    ),
-    "AssetMetadataBulkUpsertDto": (
-        "immichpy.client.generated.models.asset_metadata_bulk_upsert_dto",
-        "AssetMetadataBulkUpsertDto",
-    ),
-    "AssetMetadataBulkUpsertItemDto": (
-        "immichpy.client.generated.models.asset_metadata_bulk_upsert_item_dto",
-        "AssetMetadataBulkUpsertItemDto",
-    ),
-    "AssetMetadataResponseDto": (
-        "immichpy.client.generated.models.asset_metadata_response_dto",
-        "AssetMetadataResponseDto",
-    ),
-    "AssetMetadataUpsertDto": (
-        "immichpy.client.generated.models.asset_metadata_upsert_dto",
-        "AssetMetadataUpsertDto",
-    ),
-    "AssetMetadataUpsertItemDto": (
-        "immichpy.client.generated.models.asset_metadata_upsert_item_dto",
-        "AssetMetadataUpsertItemDto",
-    ),
-    "AssetOcrResponseDto": (
-        "immichpy.client.generated.models.asset_ocr_response_dto",
-        "AssetOcrResponseDto",
-    ),
-    "AssetOrder": ("immichpy.client.generated.models.asset_order", "AssetOrder"),
-    "AssetOrderBy": ("immichpy.client.generated.models.asset_order_by", "AssetOrderBy"),
-    "AssetRejectReason": (
-        "immichpy.client.generated.models.asset_reject_reason",
-        "AssetRejectReason",
-    ),
-    "AssetResponseDto": (
-        "immichpy.client.generated.models.asset_response_dto",
-        "AssetResponseDto",
-    ),
-    "AssetStackResponseDto": (
-        "immichpy.client.generated.models.asset_stack_response_dto",
-        "AssetStackResponseDto",
-    ),
-    "AssetStatsResponseDto": (
-        "immichpy.client.generated.models.asset_stats_response_dto",
-        "AssetStatsResponseDto",
-    ),
-    "AssetTypeEnum": (
-        "immichpy.client.generated.models.asset_type_enum",
-        "AssetTypeEnum",
-    ),
-    "AssetUploadAction": (
-        "immichpy.client.generated.models.asset_upload_action",
-        "AssetUploadAction",
-    ),
-    "AssetVisibility": (
-        "immichpy.client.generated.models.asset_visibility",
-        "AssetVisibility",
-    ),
-    "AssetsApi": ("immichpy.client.generated.api.assets_api", "AssetsApi"),
-    "AudioCodec": ("immichpy.client.generated.models.audio_codec", "AudioCodec"),
-    "AuthStatusResponseDto": (
-        "immichpy.client.generated.models.auth_status_response_dto",
-        "AuthStatusResponseDto",
-    ),
-    "AuthenticationAdminApi": (
-        "immichpy.client.generated.api.authentication_admin_api",
-        "AuthenticationAdminApi",
-    ),
-    "AuthenticationApi": (
-        "immichpy.client.generated.api.authentication_api",
-        "AuthenticationApi",
-    ),
-    "AvatarUpdate": ("immichpy.client.generated.models.avatar_update", "AvatarUpdate"),
-    "BoolFilter": ("immichpy.client.generated.models.bool_filter", "BoolFilter"),
-    "BulkIdErrorReason": (
-        "immichpy.client.generated.models.bulk_id_error_reason",
-        "BulkIdErrorReason",
-    ),
-    "BulkIdResponseDto": (
-        "immichpy.client.generated.models.bulk_id_response_dto",
-        "BulkIdResponseDto",
-    ),
-    "BulkIdsDto": ("immichpy.client.generated.models.bulk_ids_dto", "BulkIdsDto"),
-    "CQMode": ("immichpy.client.generated.models.cq_mode", "CQMode"),
-    "CalendarHeatmapResponseDto": (
-        "immichpy.client.generated.models.calendar_heatmap_response_dto",
-        "CalendarHeatmapResponseDto",
-    ),
-    "CalendarHeatmapResponseDtoSeriesInner": (
-        "immichpy.client.generated.models.calendar_heatmap_response_dto_series_inner",
-        "CalendarHeatmapResponseDtoSeriesInner",
-    ),
-    "CalendarHeatmapType": (
-        "immichpy.client.generated.models.calendar_heatmap_type",
-        "CalendarHeatmapType",
-    ),
-    "CastResponse": ("immichpy.client.generated.models.cast_response", "CastResponse"),
-    "CastUpdate": ("immichpy.client.generated.models.cast_update", "CastUpdate"),
-    "ChangePasswordDto": (
-        "immichpy.client.generated.models.change_password_dto",
-        "ChangePasswordDto",
-    ),
-    "ClusterGroupRequestCreateDto": (
-        "immichpy.client.generated.models.cluster_group_request_create_dto",
-        "ClusterGroupRequestCreateDto",
-    ),
-    "ClusterGroupRequestResponseDto": (
-        "immichpy.client.generated.models.cluster_group_request_response_dto",
-        "ClusterGroupRequestResponseDto",
-    ),
-    "ClusterGroupsApi": (
-        "immichpy.client.generated.api.cluster_groups_api",
-        "ClusterGroupsApi",
-    ),
-    "Colorspace": ("immichpy.client.generated.models.colorspace", "Colorspace"),
-    "ConfigAdminApi": (
-        "immichpy.client.generated.api.config_admin_api",
-        "ConfigAdminApi",
-    ),
-    "ConfigPublicApi": (
-        "immichpy.client.generated.api.config_public_api",
-        "ConfigPublicApi",
-    ),
-    "ConfigUserApi": ("immichpy.client.generated.api.config_user_api", "ConfigUserApi"),
-    "Configuration": ("immichpy.client.generated.configuration", "Configuration"),
-    "ContributorCountResponseDto": (
-        "immichpy.client.generated.models.contributor_count_response_dto",
-        "ContributorCountResponseDto",
-    ),
-    "CreateAlbumDto": (
-        "immichpy.client.generated.models.create_album_dto",
-        "CreateAlbumDto",
-    ),
-    "CreateLibraryDto": (
-        "immichpy.client.generated.models.create_library_dto",
-        "CreateLibraryDto",
-    ),
-    "CreateProfileImageResponseDto": (
-        "immichpy.client.generated.models.create_profile_image_response_dto",
-        "CreateProfileImageResponseDto",
-    ),
-    "CropParameters": (
-        "immichpy.client.generated.models.crop_parameters",
-        "CropParameters",
-    ),
-    "DatabaseBackupDeleteDto": (
-        "immichpy.client.generated.models.database_backup_delete_dto",
-        "DatabaseBackupDeleteDto",
-    ),
-    "DatabaseBackupDto": (
-        "immichpy.client.generated.models.database_backup_dto",
-        "DatabaseBackupDto",
-    ),
-    "DatabaseBackupListResponseDto": (
-        "immichpy.client.generated.models.database_backup_list_response_dto",
-        "DatabaseBackupListResponseDto",
-    ),
-    "DatabaseBackupsAdminApi": (
-        "immichpy.client.generated.api.database_backups_admin_api",
-        "DatabaseBackupsAdminApi",
-    ),
-    "DateFilter": ("immichpy.client.generated.models.date_filter", "DateFilter"),
-    "DateFilterNullable": (
-        "immichpy.client.generated.models.date_filter_nullable",
-        "DateFilterNullable",
-    ),
-    "DeprecatedApi": ("immichpy.client.generated.api.deprecated_api", "DeprecatedApi"),
-    "DownloadApi": ("immichpy.client.generated.api.download_api", "DownloadApi"),
-    "DownloadArchiveDto": (
-        "immichpy.client.generated.models.download_archive_dto",
-        "DownloadArchiveDto",
-    ),
-    "DownloadArchiveInfo": (
-        "immichpy.client.generated.models.download_archive_info",
-        "DownloadArchiveInfo",
-    ),
-    "DownloadInfoDto": (
-        "immichpy.client.generated.models.download_info_dto",
-        "DownloadInfoDto",
-    ),
-    "DownloadResponse": (
-        "immichpy.client.generated.models.download_response",
-        "DownloadResponse",
-    ),
-    "DownloadResponseDto": (
-        "immichpy.client.generated.models.download_response_dto",
-        "DownloadResponseDto",
-    ),
-    "DownloadUpdate": (
-        "immichpy.client.generated.models.download_update",
-        "DownloadUpdate",
-    ),
-    "DuplicateResolveDto": (
-        "immichpy.client.generated.models.duplicate_resolve_dto",
-        "DuplicateResolveDto",
-    ),
-    "DuplicateResolveGroupDto": (
-        "immichpy.client.generated.models.duplicate_resolve_group_dto",
-        "DuplicateResolveGroupDto",
-    ),
-    "DuplicateResponseDto": (
-        "immichpy.client.generated.models.duplicate_response_dto",
-        "DuplicateResponseDto",
-    ),
-    "DuplicatesApi": ("immichpy.client.generated.api.duplicates_api", "DuplicatesApi"),
-    "EmailNotificationsResponse": (
-        "immichpy.client.generated.models.email_notifications_response",
-        "EmailNotificationsResponse",
-    ),
-    "EmailNotificationsUpdate": (
-        "immichpy.client.generated.models.email_notifications_update",
-        "EmailNotificationsUpdate",
-    ),
-    "EnumFilterAssetType": (
-        "immichpy.client.generated.models.enum_filter_asset_type",
-        "EnumFilterAssetType",
-    ),
-    "EnumFilterAssetVisibility": (
-        "immichpy.client.generated.models.enum_filter_asset_visibility",
-        "EnumFilterAssetVisibility",
-    ),
-    "ExifResponseDto": (
-        "immichpy.client.generated.models.exif_response_dto",
-        "ExifResponseDto",
-    ),
-    "FaceDto": ("immichpy.client.generated.models.face_dto", "FaceDto"),
-    "FacesApi": ("immichpy.client.generated.api.faces_api", "FacesApi"),
-    "FoldersResponse": (
-        "immichpy.client.generated.models.folders_response",
-        "FoldersResponse",
-    ),
-    "FoldersUpdate": (
-        "immichpy.client.generated.models.folders_update",
-        "FoldersUpdate",
-    ),
-    "HlsVideoResolution": (
-        "immichpy.client.generated.models.hls_video_resolution",
-        "HlsVideoResolution",
-    ),
-    "IdFilter": ("immichpy.client.generated.models.id_filter", "IdFilter"),
-    "IdFilterNullable": (
-        "immichpy.client.generated.models.id_filter_nullable",
-        "IdFilterNullable",
-    ),
-    "IdsFilter": ("immichpy.client.generated.models.ids_filter", "IdsFilter"),
-    "ImageFormat": ("immichpy.client.generated.models.image_format", "ImageFormat"),
-    "IntegrityReport": (
-        "immichpy.client.generated.models.integrity_report",
-        "IntegrityReport",
-    ),
-    "IntegrityReportResponseDto": (
-        "immichpy.client.generated.models.integrity_report_response_dto",
-        "IntegrityReportResponseDto",
-    ),
-    "IntegrityReportResponseDtoItemsInner": (
-        "immichpy.client.generated.models.integrity_report_response_dto_items_inner",
-        "IntegrityReportResponseDtoItemsInner",
-    ),
-    "IntegrityReportSummaryResponseDto": (
-        "immichpy.client.generated.models.integrity_report_summary_response_dto",
-        "IntegrityReportSummaryResponseDto",
-    ),
-    "JobCreateDto": ("immichpy.client.generated.models.job_create_dto", "JobCreateDto"),
-    "JobName": ("immichpy.client.generated.models.job_name", "JobName"),
-    "JobsApi": ("immichpy.client.generated.api.jobs_api", "JobsApi"),
-    "LibrariesApi": ("immichpy.client.generated.api.libraries_api", "LibrariesApi"),
-    "LibraryResponseDto": (
-        "immichpy.client.generated.models.library_response_dto",
-        "LibraryResponseDto",
-    ),
-    "LibraryStatsResponseDto": (
-        "immichpy.client.generated.models.library_stats_response_dto",
-        "LibraryStatsResponseDto",
-    ),
-    "LicenseKeyDto": (
-        "immichpy.client.generated.models.license_key_dto",
-        "LicenseKeyDto",
-    ),
-    "LogLevel": ("immichpy.client.generated.models.log_level", "LogLevel"),
-    "LoginCredentialDto": (
-        "immichpy.client.generated.models.login_credential_dto",
-        "LoginCredentialDto",
-    ),
-    "LoginResponseDto": (
-        "immichpy.client.generated.models.login_response_dto",
-        "LoginResponseDto",
-    ),
-    "LogoutResponseDto": (
-        "immichpy.client.generated.models.logout_response_dto",
-        "LogoutResponseDto",
-    ),
-    "MaintenanceAction": (
-        "immichpy.client.generated.models.maintenance_action",
-        "MaintenanceAction",
-    ),
-    "MaintenanceAdminApi": (
-        "immichpy.client.generated.api.maintenance_admin_api",
-        "MaintenanceAdminApi",
-    ),
-    "MaintenanceAuthDto": (
-        "immichpy.client.generated.models.maintenance_auth_dto",
-        "MaintenanceAuthDto",
-    ),
-    "MaintenanceDetectInstallResponseDto": (
-        "immichpy.client.generated.models.maintenance_detect_install_response_dto",
-        "MaintenanceDetectInstallResponseDto",
-    ),
-    "MaintenanceDetectInstallStorageFolderDto": (
-        "immichpy.client.generated.models.maintenance_detect_install_storage_folder_dto",
-        "MaintenanceDetectInstallStorageFolderDto",
-    ),
-    "MaintenanceLoginDto": (
-        "immichpy.client.generated.models.maintenance_login_dto",
-        "MaintenanceLoginDto",
-    ),
-    "MaintenanceStatusResponseDto": (
-        "immichpy.client.generated.models.maintenance_status_response_dto",
-        "MaintenanceStatusResponseDto",
-    ),
-    "ManualJobName": (
-        "immichpy.client.generated.models.manual_job_name",
-        "ManualJobName",
-    ),
-    "MapApi": ("immichpy.client.generated.api.map_api", "MapApi"),
-    "MapMarkerResponseDto": (
-        "immichpy.client.generated.models.map_marker_response_dto",
-        "MapMarkerResponseDto",
-    ),
-    "MapReverseGeocodeResponseDto": (
-        "immichpy.client.generated.models.map_reverse_geocode_response_dto",
-        "MapReverseGeocodeResponseDto",
-    ),
-    "MemoriesApi": ("immichpy.client.generated.api.memories_api", "MemoriesApi"),
-    "MemoriesResponse": (
-        "immichpy.client.generated.models.memories_response",
-        "MemoriesResponse",
-    ),
-    "MemoriesUpdate": (
-        "immichpy.client.generated.models.memories_update",
-        "MemoriesUpdate",
-    ),
-    "MemoryCreateDto": (
-        "immichpy.client.generated.models.memory_create_dto",
-        "MemoryCreateDto",
-    ),
-    "MemoryDataDto": (
-        "immichpy.client.generated.models.memory_data_dto",
-        "MemoryDataDto",
-    ),
-    "MemoryResponseDto": (
-        "immichpy.client.generated.models.memory_response_dto",
-        "MemoryResponseDto",
-    ),
-    "MemorySearchOrder": (
-        "immichpy.client.generated.models.memory_search_order",
-        "MemorySearchOrder",
-    ),
-    "MemoryStatisticsResponseDto": (
-        "immichpy.client.generated.models.memory_statistics_response_dto",
-        "MemoryStatisticsResponseDto",
-    ),
-    "MemoryType": ("immichpy.client.generated.models.memory_type", "MemoryType"),
-    "MemoryTypeV1": ("immichpy.client.generated.models.memory_type_v1", "MemoryTypeV1"),
-    "MemoryUpdateDto": (
-        "immichpy.client.generated.models.memory_update_dto",
-        "MemoryUpdateDto",
-    ),
-    "MergePersonDto": (
-        "immichpy.client.generated.models.merge_person_dto",
-        "MergePersonDto",
-    ),
-    "MetadataSearchDto": (
-        "immichpy.client.generated.models.metadata_search_dto",
-        "MetadataSearchDto",
-    ),
-    "MirrorAxis": ("immichpy.client.generated.models.mirror_axis", "MirrorAxis"),
-    "MirrorParameters": (
-        "immichpy.client.generated.models.mirror_parameters",
-        "MirrorParameters",
-    ),
-    "NotificationCreateDto": (
-        "immichpy.client.generated.models.notification_create_dto",
-        "NotificationCreateDto",
-    ),
-    "NotificationDeleteAllDto": (
-        "immichpy.client.generated.models.notification_delete_all_dto",
-        "NotificationDeleteAllDto",
-    ),
-    "NotificationDto": (
-        "immichpy.client.generated.models.notification_dto",
-        "NotificationDto",
-    ),
-    "NotificationLevel": (
-        "immichpy.client.generated.models.notification_level",
-        "NotificationLevel",
-    ),
-    "NotificationType": (
-        "immichpy.client.generated.models.notification_type",
-        "NotificationType",
-    ),
-    "NotificationUpdateAllDto": (
-        "immichpy.client.generated.models.notification_update_all_dto",
-        "NotificationUpdateAllDto",
-    ),
-    "NotificationUpdateDto": (
-        "immichpy.client.generated.models.notification_update_dto",
-        "NotificationUpdateDto",
-    ),
-    "NotificationsAdminApi": (
-        "immichpy.client.generated.api.notifications_admin_api",
-        "NotificationsAdminApi",
-    ),
-    "NotificationsApi": (
-        "immichpy.client.generated.api.notifications_api",
-        "NotificationsApi",
-    ),
-    "NumberFilter": ("immichpy.client.generated.models.number_filter", "NumberFilter"),
-    "NumberFilterNullable": (
-        "immichpy.client.generated.models.number_filter_nullable",
-        "NumberFilterNullable",
-    ),
-    "OAuthAuthorizeResponseDto": (
-        "immichpy.client.generated.models.o_auth_authorize_response_dto",
-        "OAuthAuthorizeResponseDto",
-    ),
-    "OAuthCallbackDto": (
-        "immichpy.client.generated.models.o_auth_callback_dto",
-        "OAuthCallbackDto",
-    ),
-    "OAuthConfigDto": (
-        "immichpy.client.generated.models.o_auth_config_dto",
-        "OAuthConfigDto",
-    ),
-    "OAuthTokenEndpointAuthMethod": (
-        "immichpy.client.generated.models.o_auth_token_endpoint_auth_method",
-        "OAuthTokenEndpointAuthMethod",
-    ),
-    "OnboardingDto": (
-        "immichpy.client.generated.models.onboarding_dto",
-        "OnboardingDto",
-    ),
-    "OnboardingResponseDto": (
-        "immichpy.client.generated.models.onboarding_response_dto",
-        "OnboardingResponseDto",
-    ),
-    "OpenApiException": ("immichpy.client.generated.exceptions", "OpenApiException"),
-    "PartnerCreateDto": (
-        "immichpy.client.generated.models.partner_create_dto",
-        "PartnerCreateDto",
-    ),
-    "PartnerDirection": (
-        "immichpy.client.generated.models.partner_direction",
-        "PartnerDirection",
-    ),
-    "PartnerResponseDto": (
-        "immichpy.client.generated.models.partner_response_dto",
-        "PartnerResponseDto",
-    ),
-    "PartnerUpdateDto": (
-        "immichpy.client.generated.models.partner_update_dto",
-        "PartnerUpdateDto",
-    ),
-    "PartnersApi": ("immichpy.client.generated.api.partners_api", "PartnersApi"),
-    "PasskeyAuthenticationFinishDto": (
-        "immichpy.client.generated.models.passkey_authentication_finish_dto",
-        "PasskeyAuthenticationFinishDto",
-    ),
-    "PasskeyAuthenticationFinishDtoResponse": (
-        "immichpy.client.generated.models.passkey_authentication_finish_dto_response",
-        "PasskeyAuthenticationFinishDtoResponse",
-    ),
-    "PasskeyAuthenticationFinishDtoResponseResponse": (
-        "immichpy.client.generated.models.passkey_authentication_finish_dto_response_response",
-        "PasskeyAuthenticationFinishDtoResponseResponse",
-    ),
-    "PasskeyRegistrationFinishDto": (
-        "immichpy.client.generated.models.passkey_registration_finish_dto",
-        "PasskeyRegistrationFinishDto",
-    ),
-    "PasskeyResponseDto": (
-        "immichpy.client.generated.models.passkey_response_dto",
-        "PasskeyResponseDto",
-    ),
-    "PasskeyUpdateDto": (
-        "immichpy.client.generated.models.passkey_update_dto",
-        "PasskeyUpdateDto",
-    ),
-    "PasskeysApi": ("immichpy.client.generated.api.passkeys_api", "PasskeysApi"),
-    "PeopleApi": ("immichpy.client.generated.api.people_api", "PeopleApi"),
-    "PeopleDeleteDto": (
-        "immichpy.client.generated.models.people_delete_dto",
-        "PeopleDeleteDto",
-    ),
-    "PeopleResponse": (
-        "immichpy.client.generated.models.people_response",
-        "PeopleResponse",
-    ),
-    "PeopleResponseDto": (
-        "immichpy.client.generated.models.people_response_dto",
-        "PeopleResponseDto",
-    ),
-    "PeopleUpdate": ("immichpy.client.generated.models.people_update", "PeopleUpdate"),
-    "PeopleUpdateDto": (
-        "immichpy.client.generated.models.people_update_dto",
-        "PeopleUpdateDto",
-    ),
-    "PeopleUpdateItem": (
-        "immichpy.client.generated.models.people_update_item",
-        "PeopleUpdateItem",
-    ),
-    "PeopleUserResponseDto": (
-        "immichpy.client.generated.models.people_user_response_dto",
-        "PeopleUserResponseDto",
-    ),
-    "PeopleUsersUpsertDto": (
-        "immichpy.client.generated.models.people_users_upsert_dto",
-        "PeopleUsersUpsertDto",
-    ),
-    "PeopleUsersUpsertType": (
-        "immichpy.client.generated.models.people_users_upsert_type",
-        "PeopleUsersUpsertType",
-    ),
-    "Permission": ("immichpy.client.generated.models.permission", "Permission"),
-    "PersonCreateDto": (
-        "immichpy.client.generated.models.person_create_dto",
-        "PersonCreateDto",
-    ),
-    "PersonDeleteDto": (
-        "immichpy.client.generated.models.person_delete_dto",
-        "PersonDeleteDto",
-    ),
-    "PersonOtherResponseDto": (
-        "immichpy.client.generated.models.person_other_response_dto",
-        "PersonOtherResponseDto",
-    ),
-    "PersonResponseDto": (
-        "immichpy.client.generated.models.person_response_dto",
-        "PersonResponseDto",
-    ),
-    "PersonStatisticsResponseDto": (
-        "immichpy.client.generated.models.person_statistics_response_dto",
-        "PersonStatisticsResponseDto",
-    ),
-    "PersonUpdateDto": (
-        "immichpy.client.generated.models.person_update_dto",
-        "PersonUpdateDto",
-    ),
-    "PersonUpdateStrategy": (
-        "immichpy.client.generated.models.person_update_strategy",
-        "PersonUpdateStrategy",
-    ),
-    "PersonUserRole": (
-        "immichpy.client.generated.models.person_user_role",
-        "PersonUserRole",
-    ),
-    "PersonUsersDeleteDtoInner": (
-        "immichpy.client.generated.models.person_users_delete_dto_inner",
-        "PersonUsersDeleteDtoInner",
-    ),
-    "PersonUsersResponseDtoInner": (
-        "immichpy.client.generated.models.person_users_response_dto_inner",
-        "PersonUsersResponseDtoInner",
-    ),
-    "PinCodeChangeDto": (
-        "immichpy.client.generated.models.pin_code_change_dto",
-        "PinCodeChangeDto",
-    ),
-    "PinCodeResetDto": (
-        "immichpy.client.generated.models.pin_code_reset_dto",
-        "PinCodeResetDto",
-    ),
-    "PinCodeSetupDto": (
-        "immichpy.client.generated.models.pin_code_setup_dto",
-        "PinCodeSetupDto",
-    ),
-    "PlacesResponseDto": (
-        "immichpy.client.generated.models.places_response_dto",
-        "PlacesResponseDto",
-    ),
-    "PluginMethodResponseDto": (
-        "immichpy.client.generated.models.plugin_method_response_dto",
-        "PluginMethodResponseDto",
-    ),
-    "PluginResponseDto": (
-        "immichpy.client.generated.models.plugin_response_dto",
-        "PluginResponseDto",
-    ),
-    "PluginTemplateResponseDto": (
-        "immichpy.client.generated.models.plugin_template_response_dto",
-        "PluginTemplateResponseDto",
-    ),
-    "PluginTemplateStepResponseDto": (
-        "immichpy.client.generated.models.plugin_template_step_response_dto",
-        "PluginTemplateStepResponseDto",
-    ),
-    "PluginsApi": ("immichpy.client.generated.api.plugins_api", "PluginsApi"),
-    "PublicConfigDto": (
-        "immichpy.client.generated.models.public_config_dto",
-        "PublicConfigDto",
-    ),
-    "PublicConfigFFmpegDto": (
-        "immichpy.client.generated.models.public_config_f_fmpeg_dto",
-        "PublicConfigFFmpegDto",
-    ),
-    "PublicConfigFFmpegRealtimeDto": (
-        "immichpy.client.generated.models.public_config_f_fmpeg_realtime_dto",
-        "PublicConfigFFmpegRealtimeDto",
-    ),
-    "PublicConfigMapDto": (
-        "immichpy.client.generated.models.public_config_map_dto",
-        "PublicConfigMapDto",
-    ),
-    "PublicConfigOAuthDto": (
-        "immichpy.client.generated.models.public_config_o_auth_dto",
-        "PublicConfigOAuthDto",
-    ),
-    "PublicConfigPasskeyDto": (
-        "immichpy.client.generated.models.public_config_passkey_dto",
-        "PublicConfigPasskeyDto",
-    ),
-    "PublicConfigPasswordLoginDto": (
-        "immichpy.client.generated.models.public_config_password_login_dto",
-        "PublicConfigPasswordLoginDto",
-    ),
-    "PublicConfigServerDto": (
-        "immichpy.client.generated.models.public_config_server_dto",
-        "PublicConfigServerDto",
-    ),
-    "PurchaseResponse": (
-        "immichpy.client.generated.models.purchase_response",
-        "PurchaseResponse",
-    ),
-    "PurchaseUpdate": (
-        "immichpy.client.generated.models.purchase_update",
-        "PurchaseUpdate",
-    ),
-    "QueueCommand": ("immichpy.client.generated.models.queue_command", "QueueCommand"),
-    "QueueCommandDto": (
-        "immichpy.client.generated.models.queue_command_dto",
-        "QueueCommandDto",
-    ),
-    "QueueDeleteDto": (
-        "immichpy.client.generated.models.queue_delete_dto",
-        "QueueDeleteDto",
-    ),
-    "QueueJobResponseDto": (
-        "immichpy.client.generated.models.queue_job_response_dto",
-        "QueueJobResponseDto",
-    ),
-    "QueueJobStatus": (
-        "immichpy.client.generated.models.queue_job_status",
-        "QueueJobStatus",
-    ),
-    "QueueName": ("immichpy.client.generated.models.queue_name", "QueueName"),
-    "QueueResponseDto": (
-        "immichpy.client.generated.models.queue_response_dto",
-        "QueueResponseDto",
-    ),
-    "QueueResponseLegacyDto": (
-        "immichpy.client.generated.models.queue_response_legacy_dto",
-        "QueueResponseLegacyDto",
-    ),
-    "QueueStatisticsDto": (
-        "immichpy.client.generated.models.queue_statistics_dto",
-        "QueueStatisticsDto",
-    ),
-    "QueueStatusLegacyDto": (
-        "immichpy.client.generated.models.queue_status_legacy_dto",
-        "QueueStatusLegacyDto",
-    ),
-    "QueueUpdateDto": (
-        "immichpy.client.generated.models.queue_update_dto",
-        "QueueUpdateDto",
-    ),
-    "QueuesApi": ("immichpy.client.generated.api.queues_api", "QueuesApi"),
-    "QueuesResponseLegacyDto": (
-        "immichpy.client.generated.models.queues_response_legacy_dto",
-        "QueuesResponseLegacyDto",
-    ),
-    "RandomSearchDto": (
-        "immichpy.client.generated.models.random_search_dto",
-        "RandomSearchDto",
-    ),
-    "RatingsResponse": (
-        "immichpy.client.generated.models.ratings_response",
-        "RatingsResponse",
-    ),
-    "RatingsUpdate": (
-        "immichpy.client.generated.models.ratings_update",
-        "RatingsUpdate",
-    ),
-    "ReactionLevel": (
-        "immichpy.client.generated.models.reaction_level",
-        "ReactionLevel",
-    ),
-    "ReactionType": ("immichpy.client.generated.models.reaction_type", "ReactionType"),
-    "RecentlyAddedResponse": (
-        "immichpy.client.generated.models.recently_added_response",
-        "RecentlyAddedResponse",
-    ),
-    "RecentlyAddedUpdate": (
-        "immichpy.client.generated.models.recently_added_update",
-        "RecentlyAddedUpdate",
-    ),
-    "ReleaseChannel": (
-        "immichpy.client.generated.models.release_channel",
-        "ReleaseChannel",
-    ),
-    "ReleaseEventV1": (
-        "immichpy.client.generated.models.release_event_v1",
-        "ReleaseEventV1",
-    ),
-    "ReleaseType": ("immichpy.client.generated.models.release_type", "ReleaseType"),
-    "ReverseGeocodingStateResponseDto": (
-        "immichpy.client.generated.models.reverse_geocoding_state_response_dto",
-        "ReverseGeocodingStateResponseDto",
-    ),
-    "RotateParameters": (
-        "immichpy.client.generated.models.rotate_parameters",
-        "RotateParameters",
-    ),
-    "SearchAlbumResponseDto": (
-        "immichpy.client.generated.models.search_album_response_dto",
-        "SearchAlbumResponseDto",
-    ),
-    "SearchApi": ("immichpy.client.generated.api.search_api", "SearchApi"),
-    "SearchAssetResponseDto": (
-        "immichpy.client.generated.models.search_asset_response_dto",
-        "SearchAssetResponseDto",
-    ),
-    "SearchExploreItem": (
-        "immichpy.client.generated.models.search_explore_item",
-        "SearchExploreItem",
-    ),
-    "SearchExploreResponseDto": (
-        "immichpy.client.generated.models.search_explore_response_dto",
-        "SearchExploreResponseDto",
-    ),
-    "SearchFacetCountResponseDto": (
-        "immichpy.client.generated.models.search_facet_count_response_dto",
-        "SearchFacetCountResponseDto",
-    ),
-    "SearchFacetResponseDto": (
-        "immichpy.client.generated.models.search_facet_response_dto",
-        "SearchFacetResponseDto",
-    ),
-    "SearchFilter": ("immichpy.client.generated.models.search_filter", "SearchFilter"),
-    "SearchFilterBranch": (
-        "immichpy.client.generated.models.search_filter_branch",
-        "SearchFilterBranch",
-    ),
-    "SearchOrder": ("immichpy.client.generated.models.search_order", "SearchOrder"),
-    "SearchOrderField": (
-        "immichpy.client.generated.models.search_order_field",
-        "SearchOrderField",
-    ),
-    "SearchResponseDto": (
-        "immichpy.client.generated.models.search_response_dto",
-        "SearchResponseDto",
-    ),
-    "SearchStatisticsResponseDto": (
-        "immichpy.client.generated.models.search_statistics_response_dto",
-        "SearchStatisticsResponseDto",
-    ),
-    "SearchSuggestionType": (
-        "immichpy.client.generated.models.search_suggestion_type",
-        "SearchSuggestionType",
-    ),
-    "ServerAboutResponseDto": (
-        "immichpy.client.generated.models.server_about_response_dto",
-        "ServerAboutResponseDto",
-    ),
-    "ServerApi": ("immichpy.client.generated.api.server_api", "ServerApi"),
-    "ServerApkLinksDto": (
-        "immichpy.client.generated.models.server_apk_links_dto",
-        "ServerApkLinksDto",
-    ),
-    "ServerConfigDto": (
-        "immichpy.client.generated.models.server_config_dto",
-        "ServerConfigDto",
-    ),
-    "ServerFeatureLevel": (
-        "immichpy.client.generated.models.server_feature_level",
-        "ServerFeatureLevel",
-    ),
-    "ServerFeaturesDto": (
-        "immichpy.client.generated.models.server_features_dto",
-        "ServerFeaturesDto",
-    ),
-    "ServerMediaTypesResponseDto": (
-        "immichpy.client.generated.models.server_media_types_response_dto",
-        "ServerMediaTypesResponseDto",
-    ),
-    "ServerPingResponse": (
-        "immichpy.client.generated.models.server_ping_response",
-        "ServerPingResponse",
-    ),
-    "ServerStatsResponseDto": (
-        "immichpy.client.generated.models.server_stats_response_dto",
-        "ServerStatsResponseDto",
-    ),
-    "ServerStorageResponseDto": (
-        "immichpy.client.generated.models.server_storage_response_dto",
-        "ServerStorageResponseDto",
-    ),
-    "ServerVersionHistoryResponseDto": (
-        "immichpy.client.generated.models.server_version_history_response_dto",
-        "ServerVersionHistoryResponseDto",
-    ),
-    "ServerVersionResponseDto": (
-        "immichpy.client.generated.models.server_version_response_dto",
-        "ServerVersionResponseDto",
-    ),
-    "SessionCreateDto": (
-        "immichpy.client.generated.models.session_create_dto",
-        "SessionCreateDto",
-    ),
-    "SessionCreateResponseDto": (
-        "immichpy.client.generated.models.session_create_response_dto",
-        "SessionCreateResponseDto",
-    ),
-    "SessionResponseDto": (
-        "immichpy.client.generated.models.session_response_dto",
-        "SessionResponseDto",
-    ),
-    "SessionUnlockDto": (
-        "immichpy.client.generated.models.session_unlock_dto",
-        "SessionUnlockDto",
-    ),
-    "SessionUpdateDto": (
-        "immichpy.client.generated.models.session_update_dto",
-        "SessionUpdateDto",
-    ),
-    "SessionsApi": ("immichpy.client.generated.api.sessions_api", "SessionsApi"),
-    "SetMaintenanceModeDto": (
-        "immichpy.client.generated.models.set_maintenance_mode_dto",
-        "SetMaintenanceModeDto",
-    ),
-    "SharedLinkCreateDto": (
-        "immichpy.client.generated.models.shared_link_create_dto",
-        "SharedLinkCreateDto",
-    ),
-    "SharedLinkEditDto": (
-        "immichpy.client.generated.models.shared_link_edit_dto",
-        "SharedLinkEditDto",
-    ),
-    "SharedLinkLoginDto": (
-        "immichpy.client.generated.models.shared_link_login_dto",
-        "SharedLinkLoginDto",
-    ),
-    "SharedLinkResponseDto": (
-        "immichpy.client.generated.models.shared_link_response_dto",
-        "SharedLinkResponseDto",
-    ),
-    "SharedLinkType": (
-        "immichpy.client.generated.models.shared_link_type",
-        "SharedLinkType",
-    ),
-    "SharedLinksApi": (
-        "immichpy.client.generated.api.shared_links_api",
-        "SharedLinksApi",
-    ),
-    "SharedLinksResponse": (
-        "immichpy.client.generated.models.shared_links_response",
-        "SharedLinksResponse",
-    ),
-    "SharedLinksUpdate": (
-        "immichpy.client.generated.models.shared_links_update",
-        "SharedLinksUpdate",
-    ),
-    "SharingDirection": (
-        "immichpy.client.generated.models.sharing_direction",
-        "SharingDirection",
-    ),
-    "SignUpDto": ("immichpy.client.generated.models.sign_up_dto", "SignUpDto"),
-    "SmartSearchDto": (
-        "immichpy.client.generated.models.smart_search_dto",
-        "SmartSearchDto",
-    ),
-    "SourceType": ("immichpy.client.generated.models.source_type", "SourceType"),
-    "StackCreateDto": (
-        "immichpy.client.generated.models.stack_create_dto",
-        "StackCreateDto",
-    ),
-    "StackResponseDto": (
-        "immichpy.client.generated.models.stack_response_dto",
-        "StackResponseDto",
-    ),
-    "StackUpdateDto": (
-        "immichpy.client.generated.models.stack_update_dto",
-        "StackUpdateDto",
-    ),
-    "StacksApi": ("immichpy.client.generated.api.stacks_api", "StacksApi"),
-    "StatisticsSearchDto": (
-        "immichpy.client.generated.models.statistics_search_dto",
-        "StatisticsSearchDto",
-    ),
-    "StorageFolder": (
-        "immichpy.client.generated.models.storage_folder",
-        "StorageFolder",
-    ),
-    "StringFilter": ("immichpy.client.generated.models.string_filter", "StringFilter"),
-    "StringFilterNullable": (
-        "immichpy.client.generated.models.string_filter_nullable",
-        "StringFilterNullable",
-    ),
-    "StringPatternFilter": (
-        "immichpy.client.generated.models.string_pattern_filter",
-        "StringPatternFilter",
-    ),
-    "StringSimilarityFilter": (
-        "immichpy.client.generated.models.string_similarity_filter",
-        "StringSimilarityFilter",
-    ),
-    "SyncAckDeleteDto": (
-        "immichpy.client.generated.models.sync_ack_delete_dto",
-        "SyncAckDeleteDto",
-    ),
-    "SyncAckDto": ("immichpy.client.generated.models.sync_ack_dto", "SyncAckDto"),
-    "SyncAckSetDto": (
-        "immichpy.client.generated.models.sync_ack_set_dto",
-        "SyncAckSetDto",
-    ),
-    "SyncAlbumDeleteV1": (
-        "immichpy.client.generated.models.sync_album_delete_v1",
-        "SyncAlbumDeleteV1",
-    ),
-    "SyncAlbumToAssetDeleteV1": (
-        "immichpy.client.generated.models.sync_album_to_asset_delete_v1",
-        "SyncAlbumToAssetDeleteV1",
-    ),
-    "SyncAlbumToAssetV1": (
-        "immichpy.client.generated.models.sync_album_to_asset_v1",
-        "SyncAlbumToAssetV1",
-    ),
-    "SyncAlbumUserDeleteV1": (
-        "immichpy.client.generated.models.sync_album_user_delete_v1",
-        "SyncAlbumUserDeleteV1",
-    ),
-    "SyncAlbumUserV1": (
-        "immichpy.client.generated.models.sync_album_user_v1",
-        "SyncAlbumUserV1",
-    ),
-    "SyncAlbumV1": ("immichpy.client.generated.models.sync_album_v1", "SyncAlbumV1"),
-    "SyncAlbumV2": ("immichpy.client.generated.models.sync_album_v2", "SyncAlbumV2"),
-    "SyncApi": ("immichpy.client.generated.api.sync_api", "SyncApi"),
-    "SyncAssetDeleteV1": (
-        "immichpy.client.generated.models.sync_asset_delete_v1",
-        "SyncAssetDeleteV1",
-    ),
-    "SyncAssetEditDeleteV1": (
-        "immichpy.client.generated.models.sync_asset_edit_delete_v1",
-        "SyncAssetEditDeleteV1",
-    ),
-    "SyncAssetEditV1": (
-        "immichpy.client.generated.models.sync_asset_edit_v1",
-        "SyncAssetEditV1",
-    ),
-    "SyncAssetExifV1": (
-        "immichpy.client.generated.models.sync_asset_exif_v1",
-        "SyncAssetExifV1",
-    ),
-    "SyncAssetFaceDeleteV1": (
-        "immichpy.client.generated.models.sync_asset_face_delete_v1",
-        "SyncAssetFaceDeleteV1",
-    ),
-    "SyncAssetFaceV1": (
-        "immichpy.client.generated.models.sync_asset_face_v1",
-        "SyncAssetFaceV1",
-    ),
-    "SyncAssetFaceV3": (
-        "immichpy.client.generated.models.sync_asset_face_v3",
-        "SyncAssetFaceV3",
-    ),
-    "SyncAssetMetadataDeleteV1": (
-        "immichpy.client.generated.models.sync_asset_metadata_delete_v1",
-        "SyncAssetMetadataDeleteV1",
-    ),
-    "SyncAssetMetadataV1": (
-        "immichpy.client.generated.models.sync_asset_metadata_v1",
-        "SyncAssetMetadataV1",
-    ),
-    "SyncAssetOcrDeleteV1": (
-        "immichpy.client.generated.models.sync_asset_ocr_delete_v1",
-        "SyncAssetOcrDeleteV1",
-    ),
-    "SyncAssetOcrV1": (
-        "immichpy.client.generated.models.sync_asset_ocr_v1",
-        "SyncAssetOcrV1",
-    ),
-    "SyncAssetV1": ("immichpy.client.generated.models.sync_asset_v1", "SyncAssetV1"),
-    "SyncAssetV2": ("immichpy.client.generated.models.sync_asset_v2", "SyncAssetV2"),
-    "SyncAuthUserV1": (
-        "immichpy.client.generated.models.sync_auth_user_v1",
-        "SyncAuthUserV1",
-    ),
-    "SyncAuthUserV2": (
-        "immichpy.client.generated.models.sync_auth_user_v2",
-        "SyncAuthUserV2",
-    ),
-    "SyncEntityType": (
-        "immichpy.client.generated.models.sync_entity_type",
-        "SyncEntityType",
-    ),
-    "SyncMemoryAssetDeleteV1": (
-        "immichpy.client.generated.models.sync_memory_asset_delete_v1",
-        "SyncMemoryAssetDeleteV1",
-    ),
-    "SyncMemoryAssetV1": (
-        "immichpy.client.generated.models.sync_memory_asset_v1",
-        "SyncMemoryAssetV1",
-    ),
-    "SyncMemoryDeleteV1": (
-        "immichpy.client.generated.models.sync_memory_delete_v1",
-        "SyncMemoryDeleteV1",
-    ),
-    "SyncMemoryV1": ("immichpy.client.generated.models.sync_memory_v1", "SyncMemoryV1"),
-    "SyncMemoryV2": ("immichpy.client.generated.models.sync_memory_v2", "SyncMemoryV2"),
-    "SyncPartnerDeleteV1": (
-        "immichpy.client.generated.models.sync_partner_delete_v1",
-        "SyncPartnerDeleteV1",
-    ),
-    "SyncPartnerV1": (
-        "immichpy.client.generated.models.sync_partner_v1",
-        "SyncPartnerV1",
-    ),
-    "SyncPersonDeleteV1": (
-        "immichpy.client.generated.models.sync_person_delete_v1",
-        "SyncPersonDeleteV1",
-    ),
-    "SyncPersonV1": ("immichpy.client.generated.models.sync_person_v1", "SyncPersonV1"),
-    "SyncRequestType": (
-        "immichpy.client.generated.models.sync_request_type",
-        "SyncRequestType",
-    ),
-    "SyncStackDeleteV1": (
-        "immichpy.client.generated.models.sync_stack_delete_v1",
-        "SyncStackDeleteV1",
-    ),
-    "SyncStackV1": ("immichpy.client.generated.models.sync_stack_v1", "SyncStackV1"),
-    "SyncStreamDto": (
-        "immichpy.client.generated.models.sync_stream_dto",
-        "SyncStreamDto",
-    ),
-    "SyncUserDeleteV1": (
-        "immichpy.client.generated.models.sync_user_delete_v1",
-        "SyncUserDeleteV1",
-    ),
-    "SyncUserMetadataDeleteV1": (
-        "immichpy.client.generated.models.sync_user_metadata_delete_v1",
-        "SyncUserMetadataDeleteV1",
-    ),
-    "SyncUserMetadataV1": (
-        "immichpy.client.generated.models.sync_user_metadata_v1",
-        "SyncUserMetadataV1",
-    ),
-    "SyncUserV1": ("immichpy.client.generated.models.sync_user_v1", "SyncUserV1"),
-    "SystemConfigApi": (
-        "immichpy.client.generated.api.system_config_api",
-        "SystemConfigApi",
-    ),
-    "SystemConfigTemplateStorageOptionDto": (
-        "immichpy.client.generated.models.system_config_template_storage_option_dto",
-        "SystemConfigTemplateStorageOptionDto",
-    ),
-    "SystemMetadataApi": (
-        "immichpy.client.generated.api.system_metadata_api",
-        "SystemMetadataApi",
-    ),
-    "TagBulkAssetsDto": (
-        "immichpy.client.generated.models.tag_bulk_assets_dto",
-        "TagBulkAssetsDto",
-    ),
-    "TagBulkAssetsResponseDto": (
-        "immichpy.client.generated.models.tag_bulk_assets_response_dto",
-        "TagBulkAssetsResponseDto",
-    ),
-    "TagCreateDto": ("immichpy.client.generated.models.tag_create_dto", "TagCreateDto"),
-    "TagResponseDto": (
-        "immichpy.client.generated.models.tag_response_dto",
-        "TagResponseDto",
-    ),
-    "TagUpdateDto": ("immichpy.client.generated.models.tag_update_dto", "TagUpdateDto"),
-    "TagUpsertDto": ("immichpy.client.generated.models.tag_upsert_dto", "TagUpsertDto"),
-    "TagsApi": ("immichpy.client.generated.api.tags_api", "TagsApi"),
-    "TagsResponse": ("immichpy.client.generated.models.tags_response", "TagsResponse"),
-    "TagsUpdate": ("immichpy.client.generated.models.tags_update", "TagsUpdate"),
-    "TemplateDto": ("immichpy.client.generated.models.template_dto", "TemplateDto"),
-    "TemplateResponseDto": (
-        "immichpy.client.generated.models.template_response_dto",
-        "TemplateResponseDto",
-    ),
-    "TestEmailResponseDto": (
-        "immichpy.client.generated.models.test_email_response_dto",
-        "TestEmailResponseDto",
-    ),
-    "TimeBucketAssetResponseDto": (
-        "immichpy.client.generated.models.time_bucket_asset_response_dto",
-        "TimeBucketAssetResponseDto",
-    ),
-    "TimeBucketsResponseDto": (
-        "immichpy.client.generated.models.time_buckets_response_dto",
-        "TimeBucketsResponseDto",
-    ),
-    "TimelineApi": ("immichpy.client.generated.api.timeline_api", "TimelineApi"),
-    "ToneMapping": ("immichpy.client.generated.models.tone_mapping", "ToneMapping"),
-    "TranscodeHWAccel": (
-        "immichpy.client.generated.models.transcode_hw_accel",
-        "TranscodeHWAccel",
-    ),
-    "TranscodePolicy": (
-        "immichpy.client.generated.models.transcode_policy",
-        "TranscodePolicy",
-    ),
-    "TrashApi": ("immichpy.client.generated.api.trash_api", "TrashApi"),
-    "TrashResponseDto": (
-        "immichpy.client.generated.models.trash_response_dto",
-        "TrashResponseDto",
-    ),
-    "UpdateAlbumDto": (
-        "immichpy.client.generated.models.update_album_dto",
-        "UpdateAlbumDto",
-    ),
-    "UpdateAlbumUserDto": (
-        "immichpy.client.generated.models.update_album_user_dto",
-        "UpdateAlbumUserDto",
-    ),
-    "UpdateAssetDto": (
-        "immichpy.client.generated.models.update_asset_dto",
-        "UpdateAssetDto",
-    ),
-    "UpdateLibraryDto": (
-        "immichpy.client.generated.models.update_library_dto",
-        "UpdateLibraryDto",
-    ),
-    "UsageByUserDto": (
-        "immichpy.client.generated.models.usage_by_user_dto",
-        "UsageByUserDto",
-    ),
-    "UserAdminCreateDto": (
-        "immichpy.client.generated.models.user_admin_create_dto",
-        "UserAdminCreateDto",
-    ),
-    "UserAdminDeleteDto": (
-        "immichpy.client.generated.models.user_admin_delete_dto",
-        "UserAdminDeleteDto",
-    ),
-    "UserAdminResponseDto": (
-        "immichpy.client.generated.models.user_admin_response_dto",
-        "UserAdminResponseDto",
-    ),
-    "UserAdminUpdateDto": (
-        "immichpy.client.generated.models.user_admin_update_dto",
-        "UserAdminUpdateDto",
-    ),
-    "UserAvatarColor": (
-        "immichpy.client.generated.models.user_avatar_color",
-        "UserAvatarColor",
-    ),
-    "UserConfigClipDto": (
-        "immichpy.client.generated.models.user_config_clip_dto",
-        "UserConfigClipDto",
-    ),
-    "UserConfigDto": (
-        "immichpy.client.generated.models.user_config_dto",
-        "UserConfigDto",
-    ),
-    "UserConfigDuplicateDetectionDto": (
-        "immichpy.client.generated.models.user_config_duplicate_detection_dto",
-        "UserConfigDuplicateDetectionDto",
-    ),
-    "UserConfigFFmpegDto": (
-        "immichpy.client.generated.models.user_config_f_fmpeg_dto",
-        "UserConfigFFmpegDto",
-    ),
-    "UserConfigFFmpegRealtimeDto": (
-        "immichpy.client.generated.models.user_config_f_fmpeg_realtime_dto",
-        "UserConfigFFmpegRealtimeDto",
-    ),
-    "UserConfigFacialRecognitionDto": (
-        "immichpy.client.generated.models.user_config_facial_recognition_dto",
-        "UserConfigFacialRecognitionDto",
-    ),
-    "UserConfigGeneratedFullsizeImageDto": (
-        "immichpy.client.generated.models.user_config_generated_fullsize_image_dto",
-        "UserConfigGeneratedFullsizeImageDto",
-    ),
-    "UserConfigGeneratedImageDto": (
-        "immichpy.client.generated.models.user_config_generated_image_dto",
-        "UserConfigGeneratedImageDto",
-    ),
-    "UserConfigImageDto": (
-        "immichpy.client.generated.models.user_config_image_dto",
-        "UserConfigImageDto",
-    ),
-    "UserConfigMachineLearningDto": (
-        "immichpy.client.generated.models.user_config_machine_learning_dto",
-        "UserConfigMachineLearningDto",
-    ),
-    "UserConfigMapDto": (
-        "immichpy.client.generated.models.user_config_map_dto",
-        "UserConfigMapDto",
-    ),
-    "UserConfigNotificationsDto": (
-        "immichpy.client.generated.models.user_config_notifications_dto",
-        "UserConfigNotificationsDto",
-    ),
-    "UserConfigOAuthDto": (
-        "immichpy.client.generated.models.user_config_o_auth_dto",
-        "UserConfigOAuthDto",
-    ),
-    "UserConfigOcrDto": (
-        "immichpy.client.generated.models.user_config_ocr_dto",
-        "UserConfigOcrDto",
-    ),
-    "UserConfigPasskeyDto": (
-        "immichpy.client.generated.models.user_config_passkey_dto",
-        "UserConfigPasskeyDto",
-    ),
-    "UserConfigPasswordLoginDto": (
-        "immichpy.client.generated.models.user_config_password_login_dto",
-        "UserConfigPasswordLoginDto",
-    ),
-    "UserConfigReverseGeocodingDto": (
-        "immichpy.client.generated.models.user_config_reverse_geocoding_dto",
-        "UserConfigReverseGeocodingDto",
-    ),
-    "UserConfigServerDto": (
-        "immichpy.client.generated.models.user_config_server_dto",
-        "UserConfigServerDto",
-    ),
-    "UserConfigSmtpDto": (
-        "immichpy.client.generated.models.user_config_smtp_dto",
-        "UserConfigSmtpDto",
-    ),
-    "UserConfigTrashDto": (
-        "immichpy.client.generated.models.user_config_trash_dto",
-        "UserConfigTrashDto",
-    ),
-    "UserConfigUserDto": (
-        "immichpy.client.generated.models.user_config_user_dto",
-        "UserConfigUserDto",
-    ),
-    "UserLicense": ("immichpy.client.generated.models.user_license", "UserLicense"),
-    "UserMetadataKey": (
-        "immichpy.client.generated.models.user_metadata_key",
-        "UserMetadataKey",
-    ),
-    "UserPreferencesResponseDto": (
-        "immichpy.client.generated.models.user_preferences_response_dto",
-        "UserPreferencesResponseDto",
-    ),
-    "UserPreferencesUpdateDto": (
-        "immichpy.client.generated.models.user_preferences_update_dto",
-        "UserPreferencesUpdateDto",
-    ),
-    "UserResponseDto": (
-        "immichpy.client.generated.models.user_response_dto",
-        "UserResponseDto",
-    ),
-    "UserStatus": ("immichpy.client.generated.models.user_status", "UserStatus"),
-    "UserUpdateMeDto": (
-        "immichpy.client.generated.models.user_update_me_dto",
-        "UserUpdateMeDto",
-    ),
-    "UsersAdminApi": ("immichpy.client.generated.api.users_admin_api", "UsersAdminApi"),
-    "UsersApi": ("immichpy.client.generated.api.users_api", "UsersApi"),
-    "ValidateAccessTokenResponseDto": (
-        "immichpy.client.generated.models.validate_access_token_response_dto",
-        "ValidateAccessTokenResponseDto",
-    ),
-    "ValidateLibraryDto": (
-        "immichpy.client.generated.models.validate_library_dto",
-        "ValidateLibraryDto",
-    ),
-    "ValidateLibraryImportPathResponseDto": (
-        "immichpy.client.generated.models.validate_library_import_path_response_dto",
-        "ValidateLibraryImportPathResponseDto",
-    ),
-    "ValidateLibraryResponseDto": (
-        "immichpy.client.generated.models.validate_library_response_dto",
-        "ValidateLibraryResponseDto",
-    ),
-    "VersionCheckStateResponseDto": (
-        "immichpy.client.generated.models.version_check_state_response_dto",
-        "VersionCheckStateResponseDto",
-    ),
-    "VideoCodec": ("immichpy.client.generated.models.video_codec", "VideoCodec"),
-    "VideoContainer": (
-        "immichpy.client.generated.models.video_container",
-        "VideoContainer",
-    ),
-    "ViewsApi": ("immichpy.client.generated.api.views_api", "ViewsApi"),
-    "WorkflowCreateDto": (
-        "immichpy.client.generated.models.workflow_create_dto",
-        "WorkflowCreateDto",
-    ),
-    "WorkflowLogEntryDto": (
-        "immichpy.client.generated.models.workflow_log_entry_dto",
-        "WorkflowLogEntryDto",
-    ),
-    "WorkflowLogEntryDtoLastStep": (
-        "immichpy.client.generated.models.workflow_log_entry_dto_last_step",
-        "WorkflowLogEntryDtoLastStep",
-    ),
-    "WorkflowResponseDto": (
-        "immichpy.client.generated.models.workflow_response_dto",
-        "WorkflowResponseDto",
-    ),
-    "WorkflowResult": (
-        "immichpy.client.generated.models.workflow_result",
-        "WorkflowResult",
-    ),
-    "WorkflowShareResponseDto": (
-        "immichpy.client.generated.models.workflow_share_response_dto",
-        "WorkflowShareResponseDto",
-    ),
-    "WorkflowShareStepDto": (
-        "immichpy.client.generated.models.workflow_share_step_dto",
-        "WorkflowShareStepDto",
-    ),
-    "WorkflowStepDto": (
-        "immichpy.client.generated.models.workflow_step_dto",
-        "WorkflowStepDto",
-    ),
-    "WorkflowTrigger": (
-        "immichpy.client.generated.models.workflow_trigger",
-        "WorkflowTrigger",
-    ),
-    "WorkflowTriggerResponseDto": (
-        "immichpy.client.generated.models.workflow_trigger_response_dto",
-        "WorkflowTriggerResponseDto",
-    ),
-    "WorkflowType": ("immichpy.client.generated.models.workflow_type", "WorkflowType"),
-    "WorkflowUpdateDto": (
-        "immichpy.client.generated.models.workflow_update_dto",
-        "WorkflowUpdateDto",
-    ),
-    "WorkflowsApi": ("immichpy.client.generated.api.workflows_api", "WorkflowsApi"),
-}
-
-
-def __getattr__(name: str) -> object:
-    try:
-        module, attr = _LAZY_IMPORTS[name]
-    except KeyError:
-        raise AttributeError(f"module {__name__!r} has no attribute {name!r}") from None
+else:
     from importlib import import_module
 
-    value = getattr(import_module(module), attr)
-    globals()[name] = value
-    return value
+    _exports = {
+        "APIKeysApi": ".api.api_keys_api",
+        "ActivitiesApi": ".api.activities_api",
+        "AlbumsApi": ".api.albums_api",
+        "AssetFilesApi": ".api.asset_files_api",
+        "AssetsApi": ".api.assets_api",
+        "AuthenticationApi": ".api.authentication_api",
+        "AuthenticationAdminApi": ".api.authentication_admin_api",
+        "ClusterGroupsApi": ".api.cluster_groups_api",
+        "ConfigAdminApi": ".api.config_admin_api",
+        "ConfigPublicApi": ".api.config_public_api",
+        "ConfigUserApi": ".api.config_user_api",
+        "DatabaseBackupsAdminApi": ".api.database_backups_admin_api",
+        "DeprecatedApi": ".api.deprecated_api",
+        "DownloadApi": ".api.download_api",
+        "DuplicatesApi": ".api.duplicates_api",
+        "FacesApi": ".api.faces_api",
+        "JobsApi": ".api.jobs_api",
+        "LibrariesApi": ".api.libraries_api",
+        "MaintenanceAdminApi": ".api.maintenance_admin_api",
+        "MapApi": ".api.map_api",
+        "MemoriesApi": ".api.memories_api",
+        "NotificationsApi": ".api.notifications_api",
+        "NotificationsAdminApi": ".api.notifications_admin_api",
+        "PartnersApi": ".api.partners_api",
+        "PasskeysApi": ".api.passkeys_api",
+        "PeopleApi": ".api.people_api",
+        "PluginsApi": ".api.plugins_api",
+        "QueuesApi": ".api.queues_api",
+        "SearchApi": ".api.search_api",
+        "ServerApi": ".api.server_api",
+        "SessionsApi": ".api.sessions_api",
+        "SharedLinksApi": ".api.shared_links_api",
+        "StacksApi": ".api.stacks_api",
+        "SyncApi": ".api.sync_api",
+        "SystemConfigApi": ".api.system_config_api",
+        "SystemMetadataApi": ".api.system_metadata_api",
+        "TagsApi": ".api.tags_api",
+        "TimelineApi": ".api.timeline_api",
+        "TrashApi": ".api.trash_api",
+        "UsersApi": ".api.users_api",
+        "UsersAdminApi": ".api.users_admin_api",
+        "ViewsApi": ".api.views_api",
+        "WorkflowsApi": ".api.workflows_api",
+        "ApiResponse": ".api_response",
+        "ApiClient": ".api_client",
+        "Configuration": ".configuration",
+        "OpenApiException": ".exceptions",
+        "ApiTypeError": ".exceptions",
+        "ApiValueError": ".exceptions",
+        "ApiKeyError": ".exceptions",
+        "ApiAttributeError": ".exceptions",
+        "ApiException": ".exceptions",
+        "ActivityCreateDto": ".models.activity_create_dto",
+        "ActivityResponseDto": ".models.activity_response_dto",
+        "ActivityStatisticsResponseDto": ".models.activity_statistics_response_dto",
+        "AddUsersDto": ".models.add_users_dto",
+        "AdminConfigBackupsDto": ".models.admin_config_backups_dto",
+        "AdminConfigClipDto": ".models.admin_config_clip_dto",
+        "AdminConfigDatabaseBackupDto": ".models.admin_config_database_backup_dto",
+        "AdminConfigDto": ".models.admin_config_dto",
+        "AdminConfigDuplicateDetectionDto": ".models.admin_config_duplicate_detection_dto",
+        "AdminConfigFFmpegDto": ".models.admin_config_f_fmpeg_dto",
+        "AdminConfigFFmpegRealtimeDto": ".models.admin_config_f_fmpeg_realtime_dto",
+        "AdminConfigFacesDto": ".models.admin_config_faces_dto",
+        "AdminConfigFacialRecognitionDto": ".models.admin_config_facial_recognition_dto",
+        "AdminConfigGeneratedFullsizeImageDto": ".models.admin_config_generated_fullsize_image_dto",
+        "AdminConfigGeneratedImageDto": ".models.admin_config_generated_image_dto",
+        "AdminConfigImageDto": ".models.admin_config_image_dto",
+        "AdminConfigIntegrityChecksDto": ".models.admin_config_integrity_checks_dto",
+        "AdminConfigIntegrityChecksumJobDto": ".models.admin_config_integrity_checksum_job_dto",
+        "AdminConfigIntegrityJobDto": ".models.admin_config_integrity_job_dto",
+        "AdminConfigJobDto": ".models.admin_config_job_dto",
+        "AdminConfigJobSettingsDto": ".models.admin_config_job_settings_dto",
+        "AdminConfigLibraryDto": ".models.admin_config_library_dto",
+        "AdminConfigLibraryScanDto": ".models.admin_config_library_scan_dto",
+        "AdminConfigLibraryWatchDto": ".models.admin_config_library_watch_dto",
+        "AdminConfigLoggingDto": ".models.admin_config_logging_dto",
+        "AdminConfigMachineLearningAvailabilityChecksDto": ".models.admin_config_machine_learning_availability_checks_dto",
+        "AdminConfigMachineLearningDto": ".models.admin_config_machine_learning_dto",
+        "AdminConfigMapDto": ".models.admin_config_map_dto",
+        "AdminConfigMetadataDto": ".models.admin_config_metadata_dto",
+        "AdminConfigNewVersionCheckDto": ".models.admin_config_new_version_check_dto",
+        "AdminConfigNightlyTasksDto": ".models.admin_config_nightly_tasks_dto",
+        "AdminConfigNotificationsDto": ".models.admin_config_notifications_dto",
+        "AdminConfigOAuthDto": ".models.admin_config_o_auth_dto",
+        "AdminConfigOcrDto": ".models.admin_config_ocr_dto",
+        "AdminConfigPasskeyDto": ".models.admin_config_passkey_dto",
+        "AdminConfigPasswordLoginDto": ".models.admin_config_password_login_dto",
+        "AdminConfigReverseGeocodingDto": ".models.admin_config_reverse_geocoding_dto",
+        "AdminConfigServerDto": ".models.admin_config_server_dto",
+        "AdminConfigSmtpDto": ".models.admin_config_smtp_dto",
+        "AdminConfigSmtpTransportDto": ".models.admin_config_smtp_transport_dto",
+        "AdminConfigStorageTemplateDto": ".models.admin_config_storage_template_dto",
+        "AdminConfigTemplateEmailsDto": ".models.admin_config_template_emails_dto",
+        "AdminConfigTemplatesDto": ".models.admin_config_templates_dto",
+        "AdminConfigThemeDto": ".models.admin_config_theme_dto",
+        "AdminConfigTrashDto": ".models.admin_config_trash_dto",
+        "AdminConfigUserDto": ".models.admin_config_user_dto",
+        "AdminOnboardingUpdateDto": ".models.admin_onboarding_update_dto",
+        "AlbumResponseDto": ".models.album_response_dto",
+        "AlbumStatisticsResponseDto": ".models.album_statistics_response_dto",
+        "AlbumUserAddDto": ".models.album_user_add_dto",
+        "AlbumUserCreateDto": ".models.album_user_create_dto",
+        "AlbumUserResponseDto": ".models.album_user_response_dto",
+        "AlbumUserRole": ".models.album_user_role",
+        "AlbumsAddAssetsDto": ".models.albums_add_assets_dto",
+        "AlbumsAddAssetsResponseDto": ".models.albums_add_assets_response_dto",
+        "AlbumsResponse": ".models.albums_response",
+        "AlbumsUpdate": ".models.albums_update",
+        "ApiKeyCreateDto": ".models.api_key_create_dto",
+        "ApiKeyCreateResponseDto": ".models.api_key_create_response_dto",
+        "ApiKeyResponseDto": ".models.api_key_response_dto",
+        "ApiKeyUpdateDto": ".models.api_key_update_dto",
+        "AssetBulkDeleteDto": ".models.asset_bulk_delete_dto",
+        "AssetBulkUpdateDto": ".models.asset_bulk_update_dto",
+        "AssetBulkUploadCheckDto": ".models.asset_bulk_upload_check_dto",
+        "AssetBulkUploadCheckItem": ".models.asset_bulk_upload_check_item",
+        "AssetBulkUploadCheckResponseDto": ".models.asset_bulk_upload_check_response_dto",
+        "AssetBulkUploadCheckResult": ".models.asset_bulk_upload_check_result",
+        "AssetCopyDto": ".models.asset_copy_dto",
+        "AssetEditAction": ".models.asset_edit_action",
+        "AssetEditActionItemDto": ".models.asset_edit_action_item_dto",
+        "AssetEditActionItemDtoParameters": ".models.asset_edit_action_item_dto_parameters",
+        "AssetEditActionItemResponseDto": ".models.asset_edit_action_item_response_dto",
+        "AssetEditsCreateDto": ".models.asset_edits_create_dto",
+        "AssetEditsResponseDto": ".models.asset_edits_response_dto",
+        "AssetFaceCreateDto": ".models.asset_face_create_dto",
+        "AssetFaceDeleteDto": ".models.asset_face_delete_dto",
+        "AssetFaceResponseDto": ".models.asset_face_response_dto",
+        "AssetFaceUpdateDto": ".models.asset_face_update_dto",
+        "AssetFaceUpdateItem": ".models.asset_face_update_item",
+        "AssetFileResponseDto": ".models.asset_file_response_dto",
+        "AssetFileType": ".models.asset_file_type",
+        "AssetIdErrorReason": ".models.asset_id_error_reason",
+        "AssetIdsDto": ".models.asset_ids_dto",
+        "AssetIdsResponseDto": ".models.asset_ids_response_dto",
+        "AssetJobName": ".models.asset_job_name",
+        "AssetJobsDto": ".models.asset_jobs_dto",
+        "AssetMediaResponseDto": ".models.asset_media_response_dto",
+        "AssetMediaSize": ".models.asset_media_size",
+        "AssetMediaStatus": ".models.asset_media_status",
+        "AssetMetadataBulkDeleteDto": ".models.asset_metadata_bulk_delete_dto",
+        "AssetMetadataBulkDeleteItemDto": ".models.asset_metadata_bulk_delete_item_dto",
+        "AssetMetadataBulkResponseDto": ".models.asset_metadata_bulk_response_dto",
+        "AssetMetadataBulkUpsertDto": ".models.asset_metadata_bulk_upsert_dto",
+        "AssetMetadataBulkUpsertItemDto": ".models.asset_metadata_bulk_upsert_item_dto",
+        "AssetMetadataResponseDto": ".models.asset_metadata_response_dto",
+        "AssetMetadataUpsertDto": ".models.asset_metadata_upsert_dto",
+        "AssetMetadataUpsertItemDto": ".models.asset_metadata_upsert_item_dto",
+        "AssetOcrResponseDto": ".models.asset_ocr_response_dto",
+        "AssetOrder": ".models.asset_order",
+        "AssetOrderBy": ".models.asset_order_by",
+        "AssetRejectReason": ".models.asset_reject_reason",
+        "AssetResponseDto": ".models.asset_response_dto",
+        "AssetStackResponseDto": ".models.asset_stack_response_dto",
+        "AssetStatsResponseDto": ".models.asset_stats_response_dto",
+        "AssetTypeEnum": ".models.asset_type_enum",
+        "AssetUploadAction": ".models.asset_upload_action",
+        "AssetVisibility": ".models.asset_visibility",
+        "AudioCodec": ".models.audio_codec",
+        "AuthStatusResponseDto": ".models.auth_status_response_dto",
+        "AvatarUpdate": ".models.avatar_update",
+        "BoolFilter": ".models.bool_filter",
+        "BulkIdErrorReason": ".models.bulk_id_error_reason",
+        "BulkIdResponseDto": ".models.bulk_id_response_dto",
+        "BulkIdsDto": ".models.bulk_ids_dto",
+        "CQMode": ".models.cq_mode",
+        "CalendarHeatmapResponseDto": ".models.calendar_heatmap_response_dto",
+        "CalendarHeatmapResponseDtoSeriesInner": ".models.calendar_heatmap_response_dto_series_inner",
+        "CalendarHeatmapType": ".models.calendar_heatmap_type",
+        "CastResponse": ".models.cast_response",
+        "CastUpdate": ".models.cast_update",
+        "ChangePasswordDto": ".models.change_password_dto",
+        "ClusterGroupRequestCreateDto": ".models.cluster_group_request_create_dto",
+        "ClusterGroupRequestResponseDto": ".models.cluster_group_request_response_dto",
+        "Colorspace": ".models.colorspace",
+        "ContributorCountResponseDto": ".models.contributor_count_response_dto",
+        "CreateAlbumDto": ".models.create_album_dto",
+        "CreateLibraryDto": ".models.create_library_dto",
+        "CreateProfileImageResponseDto": ".models.create_profile_image_response_dto",
+        "CropParameters": ".models.crop_parameters",
+        "DatabaseBackupDeleteDto": ".models.database_backup_delete_dto",
+        "DatabaseBackupDto": ".models.database_backup_dto",
+        "DatabaseBackupListResponseDto": ".models.database_backup_list_response_dto",
+        "DateFilter": ".models.date_filter",
+        "DateFilterNullable": ".models.date_filter_nullable",
+        "DownloadArchiveDto": ".models.download_archive_dto",
+        "DownloadArchiveInfo": ".models.download_archive_info",
+        "DownloadInfoDto": ".models.download_info_dto",
+        "DownloadResponse": ".models.download_response",
+        "DownloadResponseDto": ".models.download_response_dto",
+        "DownloadUpdate": ".models.download_update",
+        "DuplicateResolveDto": ".models.duplicate_resolve_dto",
+        "DuplicateResolveGroupDto": ".models.duplicate_resolve_group_dto",
+        "DuplicateResponseDto": ".models.duplicate_response_dto",
+        "EmailNotificationsResponse": ".models.email_notifications_response",
+        "EmailNotificationsUpdate": ".models.email_notifications_update",
+        "EnumFilterAssetType": ".models.enum_filter_asset_type",
+        "EnumFilterAssetVisibility": ".models.enum_filter_asset_visibility",
+        "ExifResponseDto": ".models.exif_response_dto",
+        "FaceDto": ".models.face_dto",
+        "FoldersResponse": ".models.folders_response",
+        "FoldersUpdate": ".models.folders_update",
+        "HlsVideoResolution": ".models.hls_video_resolution",
+        "IdFilter": ".models.id_filter",
+        "IdFilterNullable": ".models.id_filter_nullable",
+        "IdsFilter": ".models.ids_filter",
+        "ImageFormat": ".models.image_format",
+        "IntegrityReport": ".models.integrity_report",
+        "IntegrityReportResponseDto": ".models.integrity_report_response_dto",
+        "IntegrityReportResponseDtoItemsInner": ".models.integrity_report_response_dto_items_inner",
+        "IntegrityReportSummaryResponseDto": ".models.integrity_report_summary_response_dto",
+        "JobCreateDto": ".models.job_create_dto",
+        "JobName": ".models.job_name",
+        "LibraryResponseDto": ".models.library_response_dto",
+        "LibraryStatsResponseDto": ".models.library_stats_response_dto",
+        "LicenseKeyDto": ".models.license_key_dto",
+        "LogLevel": ".models.log_level",
+        "LoginCredentialDto": ".models.login_credential_dto",
+        "LoginResponseDto": ".models.login_response_dto",
+        "LogoutResponseDto": ".models.logout_response_dto",
+        "MaintenanceAction": ".models.maintenance_action",
+        "MaintenanceAuthDto": ".models.maintenance_auth_dto",
+        "MaintenanceDetectInstallResponseDto": ".models.maintenance_detect_install_response_dto",
+        "MaintenanceDetectInstallStorageFolderDto": ".models.maintenance_detect_install_storage_folder_dto",
+        "MaintenanceLoginDto": ".models.maintenance_login_dto",
+        "MaintenanceStatusResponseDto": ".models.maintenance_status_response_dto",
+        "ManualJobName": ".models.manual_job_name",
+        "MapMarkerResponseDto": ".models.map_marker_response_dto",
+        "MapReverseGeocodeResponseDto": ".models.map_reverse_geocode_response_dto",
+        "MemoriesResponse": ".models.memories_response",
+        "MemoriesUpdate": ".models.memories_update",
+        "MemoryCreateDto": ".models.memory_create_dto",
+        "MemoryDataDto": ".models.memory_data_dto",
+        "MemoryResponseDto": ".models.memory_response_dto",
+        "MemorySearchOrder": ".models.memory_search_order",
+        "MemoryStatisticsResponseDto": ".models.memory_statistics_response_dto",
+        "MemoryType": ".models.memory_type",
+        "MemoryTypeV1": ".models.memory_type_v1",
+        "MemoryUpdateDto": ".models.memory_update_dto",
+        "MergePersonDto": ".models.merge_person_dto",
+        "MetadataSearchDto": ".models.metadata_search_dto",
+        "MirrorAxis": ".models.mirror_axis",
+        "MirrorParameters": ".models.mirror_parameters",
+        "NotificationCreateDto": ".models.notification_create_dto",
+        "NotificationDeleteAllDto": ".models.notification_delete_all_dto",
+        "NotificationDto": ".models.notification_dto",
+        "NotificationLevel": ".models.notification_level",
+        "NotificationType": ".models.notification_type",
+        "NotificationUpdateAllDto": ".models.notification_update_all_dto",
+        "NotificationUpdateDto": ".models.notification_update_dto",
+        "NumberFilter": ".models.number_filter",
+        "NumberFilterNullable": ".models.number_filter_nullable",
+        "OAuthAuthorizeResponseDto": ".models.o_auth_authorize_response_dto",
+        "OAuthCallbackDto": ".models.o_auth_callback_dto",
+        "OAuthConfigDto": ".models.o_auth_config_dto",
+        "OAuthTokenEndpointAuthMethod": ".models.o_auth_token_endpoint_auth_method",
+        "OnboardingDto": ".models.onboarding_dto",
+        "OnboardingResponseDto": ".models.onboarding_response_dto",
+        "PartnerCreateDto": ".models.partner_create_dto",
+        "PartnerDirection": ".models.partner_direction",
+        "PartnerResponseDto": ".models.partner_response_dto",
+        "PartnerUpdateDto": ".models.partner_update_dto",
+        "PasskeyAuthenticationFinishDto": ".models.passkey_authentication_finish_dto",
+        "PasskeyAuthenticationFinishDtoResponse": ".models.passkey_authentication_finish_dto_response",
+        "PasskeyAuthenticationFinishDtoResponseResponse": ".models.passkey_authentication_finish_dto_response_response",
+        "PasskeyRegistrationFinishDto": ".models.passkey_registration_finish_dto",
+        "PasskeyResponseDto": ".models.passkey_response_dto",
+        "PasskeyUpdateDto": ".models.passkey_update_dto",
+        "PeopleDeleteDto": ".models.people_delete_dto",
+        "PeopleResponse": ".models.people_response",
+        "PeopleResponseDto": ".models.people_response_dto",
+        "PeopleUpdate": ".models.people_update",
+        "PeopleUpdateDto": ".models.people_update_dto",
+        "PeopleUpdateItem": ".models.people_update_item",
+        "PeopleUserResponseDto": ".models.people_user_response_dto",
+        "PeopleUsersUpsertDto": ".models.people_users_upsert_dto",
+        "PeopleUsersUpsertType": ".models.people_users_upsert_type",
+        "Permission": ".models.permission",
+        "PersonCreateDto": ".models.person_create_dto",
+        "PersonDeleteDto": ".models.person_delete_dto",
+        "PersonOtherResponseDto": ".models.person_other_response_dto",
+        "PersonResponseDto": ".models.person_response_dto",
+        "PersonStatisticsResponseDto": ".models.person_statistics_response_dto",
+        "PersonUpdateDto": ".models.person_update_dto",
+        "PersonUpdateStrategy": ".models.person_update_strategy",
+        "PersonUserRole": ".models.person_user_role",
+        "PersonUsersDeleteDtoInner": ".models.person_users_delete_dto_inner",
+        "PersonUsersResponseDtoInner": ".models.person_users_response_dto_inner",
+        "PinCodeChangeDto": ".models.pin_code_change_dto",
+        "PinCodeResetDto": ".models.pin_code_reset_dto",
+        "PinCodeSetupDto": ".models.pin_code_setup_dto",
+        "PlacesResponseDto": ".models.places_response_dto",
+        "PluginMethodResponseDto": ".models.plugin_method_response_dto",
+        "PluginResponseDto": ".models.plugin_response_dto",
+        "PluginTemplateResponseDto": ".models.plugin_template_response_dto",
+        "PluginTemplateStepResponseDto": ".models.plugin_template_step_response_dto",
+        "PublicConfigDto": ".models.public_config_dto",
+        "PublicConfigFFmpegDto": ".models.public_config_f_fmpeg_dto",
+        "PublicConfigFFmpegRealtimeDto": ".models.public_config_f_fmpeg_realtime_dto",
+        "PublicConfigMapDto": ".models.public_config_map_dto",
+        "PublicConfigOAuthDto": ".models.public_config_o_auth_dto",
+        "PublicConfigPasskeyDto": ".models.public_config_passkey_dto",
+        "PublicConfigPasswordLoginDto": ".models.public_config_password_login_dto",
+        "PublicConfigServerDto": ".models.public_config_server_dto",
+        "PurchaseResponse": ".models.purchase_response",
+        "PurchaseUpdate": ".models.purchase_update",
+        "QueueCommand": ".models.queue_command",
+        "QueueCommandDto": ".models.queue_command_dto",
+        "QueueDeleteDto": ".models.queue_delete_dto",
+        "QueueJobResponseDto": ".models.queue_job_response_dto",
+        "QueueJobStatus": ".models.queue_job_status",
+        "QueueName": ".models.queue_name",
+        "QueueResponseDto": ".models.queue_response_dto",
+        "QueueResponseLegacyDto": ".models.queue_response_legacy_dto",
+        "QueueStatisticsDto": ".models.queue_statistics_dto",
+        "QueueStatusLegacyDto": ".models.queue_status_legacy_dto",
+        "QueueUpdateDto": ".models.queue_update_dto",
+        "QueuesResponseLegacyDto": ".models.queues_response_legacy_dto",
+        "RandomSearchDto": ".models.random_search_dto",
+        "RatingsResponse": ".models.ratings_response",
+        "RatingsUpdate": ".models.ratings_update",
+        "ReactionLevel": ".models.reaction_level",
+        "ReactionType": ".models.reaction_type",
+        "RecentlyAddedResponse": ".models.recently_added_response",
+        "RecentlyAddedUpdate": ".models.recently_added_update",
+        "ReleaseChannel": ".models.release_channel",
+        "ReleaseEventV1": ".models.release_event_v1",
+        "ReleaseType": ".models.release_type",
+        "ReverseGeocodingStateResponseDto": ".models.reverse_geocoding_state_response_dto",
+        "RotateParameters": ".models.rotate_parameters",
+        "SearchAlbumResponseDto": ".models.search_album_response_dto",
+        "SearchAssetResponseDto": ".models.search_asset_response_dto",
+        "SearchExploreItem": ".models.search_explore_item",
+        "SearchExploreResponseDto": ".models.search_explore_response_dto",
+        "SearchFacetCountResponseDto": ".models.search_facet_count_response_dto",
+        "SearchFacetResponseDto": ".models.search_facet_response_dto",
+        "SearchFilter": ".models.search_filter",
+        "SearchFilterBranch": ".models.search_filter_branch",
+        "SearchOrder": ".models.search_order",
+        "SearchOrderField": ".models.search_order_field",
+        "SearchResponseDto": ".models.search_response_dto",
+        "SearchStatisticsResponseDto": ".models.search_statistics_response_dto",
+        "SearchSuggestionType": ".models.search_suggestion_type",
+        "ServerAboutResponseDto": ".models.server_about_response_dto",
+        "ServerApkLinksDto": ".models.server_apk_links_dto",
+        "ServerConfigDto": ".models.server_config_dto",
+        "ServerFeatureLevel": ".models.server_feature_level",
+        "ServerFeaturesDto": ".models.server_features_dto",
+        "ServerMediaTypesResponseDto": ".models.server_media_types_response_dto",
+        "ServerPingResponse": ".models.server_ping_response",
+        "ServerStatsResponseDto": ".models.server_stats_response_dto",
+        "ServerStorageResponseDto": ".models.server_storage_response_dto",
+        "ServerVersionHistoryResponseDto": ".models.server_version_history_response_dto",
+        "ServerVersionResponseDto": ".models.server_version_response_dto",
+        "SessionCreateDto": ".models.session_create_dto",
+        "SessionCreateResponseDto": ".models.session_create_response_dto",
+        "SessionResponseDto": ".models.session_response_dto",
+        "SessionUnlockDto": ".models.session_unlock_dto",
+        "SessionUpdateDto": ".models.session_update_dto",
+        "SetMaintenanceModeDto": ".models.set_maintenance_mode_dto",
+        "SharedLinkCreateDto": ".models.shared_link_create_dto",
+        "SharedLinkEditDto": ".models.shared_link_edit_dto",
+        "SharedLinkLoginDto": ".models.shared_link_login_dto",
+        "SharedLinkResponseDto": ".models.shared_link_response_dto",
+        "SharedLinkType": ".models.shared_link_type",
+        "SharedLinksResponse": ".models.shared_links_response",
+        "SharedLinksUpdate": ".models.shared_links_update",
+        "SharingDirection": ".models.sharing_direction",
+        "SignUpDto": ".models.sign_up_dto",
+        "SmartSearchDto": ".models.smart_search_dto",
+        "SourceType": ".models.source_type",
+        "StackCreateDto": ".models.stack_create_dto",
+        "StackResponseDto": ".models.stack_response_dto",
+        "StackUpdateDto": ".models.stack_update_dto",
+        "StatisticsSearchDto": ".models.statistics_search_dto",
+        "StorageFolder": ".models.storage_folder",
+        "StringFilter": ".models.string_filter",
+        "StringFilterNullable": ".models.string_filter_nullable",
+        "StringPatternFilter": ".models.string_pattern_filter",
+        "StringSimilarityFilter": ".models.string_similarity_filter",
+        "SyncAckDeleteDto": ".models.sync_ack_delete_dto",
+        "SyncAckDto": ".models.sync_ack_dto",
+        "SyncAckSetDto": ".models.sync_ack_set_dto",
+        "SyncAlbumDeleteV1": ".models.sync_album_delete_v1",
+        "SyncAlbumToAssetDeleteV1": ".models.sync_album_to_asset_delete_v1",
+        "SyncAlbumToAssetV1": ".models.sync_album_to_asset_v1",
+        "SyncAlbumUserDeleteV1": ".models.sync_album_user_delete_v1",
+        "SyncAlbumUserV1": ".models.sync_album_user_v1",
+        "SyncAlbumV1": ".models.sync_album_v1",
+        "SyncAlbumV2": ".models.sync_album_v2",
+        "SyncAssetDeleteV1": ".models.sync_asset_delete_v1",
+        "SyncAssetEditDeleteV1": ".models.sync_asset_edit_delete_v1",
+        "SyncAssetEditV1": ".models.sync_asset_edit_v1",
+        "SyncAssetExifV1": ".models.sync_asset_exif_v1",
+        "SyncAssetFaceDeleteV1": ".models.sync_asset_face_delete_v1",
+        "SyncAssetFaceV1": ".models.sync_asset_face_v1",
+        "SyncAssetFaceV3": ".models.sync_asset_face_v3",
+        "SyncAssetMetadataDeleteV1": ".models.sync_asset_metadata_delete_v1",
+        "SyncAssetMetadataV1": ".models.sync_asset_metadata_v1",
+        "SyncAssetOcrDeleteV1": ".models.sync_asset_ocr_delete_v1",
+        "SyncAssetOcrV1": ".models.sync_asset_ocr_v1",
+        "SyncAssetV1": ".models.sync_asset_v1",
+        "SyncAssetV2": ".models.sync_asset_v2",
+        "SyncAuthUserV1": ".models.sync_auth_user_v1",
+        "SyncAuthUserV2": ".models.sync_auth_user_v2",
+        "SyncEntityType": ".models.sync_entity_type",
+        "SyncMemoryAssetDeleteV1": ".models.sync_memory_asset_delete_v1",
+        "SyncMemoryAssetV1": ".models.sync_memory_asset_v1",
+        "SyncMemoryDeleteV1": ".models.sync_memory_delete_v1",
+        "SyncMemoryV1": ".models.sync_memory_v1",
+        "SyncMemoryV2": ".models.sync_memory_v2",
+        "SyncPartnerDeleteV1": ".models.sync_partner_delete_v1",
+        "SyncPartnerV1": ".models.sync_partner_v1",
+        "SyncPersonDeleteV1": ".models.sync_person_delete_v1",
+        "SyncPersonV1": ".models.sync_person_v1",
+        "SyncRequestType": ".models.sync_request_type",
+        "SyncStackDeleteV1": ".models.sync_stack_delete_v1",
+        "SyncStackV1": ".models.sync_stack_v1",
+        "SyncStreamDto": ".models.sync_stream_dto",
+        "SyncUserDeleteV1": ".models.sync_user_delete_v1",
+        "SyncUserMetadataDeleteV1": ".models.sync_user_metadata_delete_v1",
+        "SyncUserMetadataV1": ".models.sync_user_metadata_v1",
+        "SyncUserV1": ".models.sync_user_v1",
+        "SystemConfigTemplateStorageOptionDto": ".models.system_config_template_storage_option_dto",
+        "TagBulkAssetsDto": ".models.tag_bulk_assets_dto",
+        "TagBulkAssetsResponseDto": ".models.tag_bulk_assets_response_dto",
+        "TagCreateDto": ".models.tag_create_dto",
+        "TagResponseDto": ".models.tag_response_dto",
+        "TagUpdateDto": ".models.tag_update_dto",
+        "TagUpsertDto": ".models.tag_upsert_dto",
+        "TagsResponse": ".models.tags_response",
+        "TagsUpdate": ".models.tags_update",
+        "TemplateDto": ".models.template_dto",
+        "TemplateResponseDto": ".models.template_response_dto",
+        "TestEmailResponseDto": ".models.test_email_response_dto",
+        "TimeBucketAssetResponseDto": ".models.time_bucket_asset_response_dto",
+        "TimeBucketsResponseDto": ".models.time_buckets_response_dto",
+        "ToneMapping": ".models.tone_mapping",
+        "TranscodeHWAccel": ".models.transcode_hw_accel",
+        "TranscodePolicy": ".models.transcode_policy",
+        "TrashResponseDto": ".models.trash_response_dto",
+        "UpdateAlbumDto": ".models.update_album_dto",
+        "UpdateAlbumUserDto": ".models.update_album_user_dto",
+        "UpdateAssetDto": ".models.update_asset_dto",
+        "UpdateLibraryDto": ".models.update_library_dto",
+        "UsageByUserDto": ".models.usage_by_user_dto",
+        "UserAdminCreateDto": ".models.user_admin_create_dto",
+        "UserAdminDeleteDto": ".models.user_admin_delete_dto",
+        "UserAdminResponseDto": ".models.user_admin_response_dto",
+        "UserAdminUpdateDto": ".models.user_admin_update_dto",
+        "UserAvatarColor": ".models.user_avatar_color",
+        "UserConfigClipDto": ".models.user_config_clip_dto",
+        "UserConfigDto": ".models.user_config_dto",
+        "UserConfigDuplicateDetectionDto": ".models.user_config_duplicate_detection_dto",
+        "UserConfigFFmpegDto": ".models.user_config_f_fmpeg_dto",
+        "UserConfigFFmpegRealtimeDto": ".models.user_config_f_fmpeg_realtime_dto",
+        "UserConfigFacialRecognitionDto": ".models.user_config_facial_recognition_dto",
+        "UserConfigGeneratedFullsizeImageDto": ".models.user_config_generated_fullsize_image_dto",
+        "UserConfigGeneratedImageDto": ".models.user_config_generated_image_dto",
+        "UserConfigImageDto": ".models.user_config_image_dto",
+        "UserConfigMachineLearningDto": ".models.user_config_machine_learning_dto",
+        "UserConfigMapDto": ".models.user_config_map_dto",
+        "UserConfigNotificationsDto": ".models.user_config_notifications_dto",
+        "UserConfigOAuthDto": ".models.user_config_o_auth_dto",
+        "UserConfigOcrDto": ".models.user_config_ocr_dto",
+        "UserConfigPasskeyDto": ".models.user_config_passkey_dto",
+        "UserConfigPasswordLoginDto": ".models.user_config_password_login_dto",
+        "UserConfigReverseGeocodingDto": ".models.user_config_reverse_geocoding_dto",
+        "UserConfigServerDto": ".models.user_config_server_dto",
+        "UserConfigSmtpDto": ".models.user_config_smtp_dto",
+        "UserConfigTrashDto": ".models.user_config_trash_dto",
+        "UserConfigUserDto": ".models.user_config_user_dto",
+        "UserLicense": ".models.user_license",
+        "UserMetadataKey": ".models.user_metadata_key",
+        "UserPreferencesResponseDto": ".models.user_preferences_response_dto",
+        "UserPreferencesUpdateDto": ".models.user_preferences_update_dto",
+        "UserResponseDto": ".models.user_response_dto",
+        "UserStatus": ".models.user_status",
+        "UserUpdateMeDto": ".models.user_update_me_dto",
+        "ValidateAccessTokenResponseDto": ".models.validate_access_token_response_dto",
+        "ValidateLibraryDto": ".models.validate_library_dto",
+        "ValidateLibraryImportPathResponseDto": ".models.validate_library_import_path_response_dto",
+        "ValidateLibraryResponseDto": ".models.validate_library_response_dto",
+        "VersionCheckStateResponseDto": ".models.version_check_state_response_dto",
+        "VideoCodec": ".models.video_codec",
+        "VideoContainer": ".models.video_container",
+        "WorkflowCreateDto": ".models.workflow_create_dto",
+        "WorkflowLogEntryDto": ".models.workflow_log_entry_dto",
+        "WorkflowLogEntryDtoLastStep": ".models.workflow_log_entry_dto_last_step",
+        "WorkflowResponseDto": ".models.workflow_response_dto",
+        "WorkflowResult": ".models.workflow_result",
+        "WorkflowShareResponseDto": ".models.workflow_share_response_dto",
+        "WorkflowShareStepDto": ".models.workflow_share_step_dto",
+        "WorkflowStepDto": ".models.workflow_step_dto",
+        "WorkflowTrigger": ".models.workflow_trigger",
+        "WorkflowTriggerResponseDto": ".models.workflow_trigger_response_dto",
+        "WorkflowType": ".models.workflow_type",
+        "WorkflowUpdateDto": ".models.workflow_update_dto",
+    }
+
+    def __getattr__(name: str) -> object:
+        if (module_name := _exports.get(name)) is None:
+            raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+        value = getattr(import_module(module_name, __name__), name)
+        globals()[name] = value
+        return value
+
+    def __dir__() -> list[str]:
+        return sorted(globals().keys() | _exports.keys())
