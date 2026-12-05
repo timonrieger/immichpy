@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID
 
@@ -36,14 +37,28 @@ app = typer.Typer(
 )
 
 
+class CreatePersonUnset(StrEnum):
+    BIRTH_DATE = "birth-date"
+    COLOR = "color"
+    NAME = "name"
+
+
 @app.command("create-person", deprecated=False, rich_help_panel="API commands")
 def create_person(
     ctx: typer.Context,
+    birth_date: str | None = typer.Option(
+        None, "--birth-date", help=r"""Person date of birth"""
+    ),
+    color: str | None = typer.Option(None, "--color", help=r"""Person color (hex)"""),
     is_favorite: Literal["true", "false"] | None = typer.Option(
         None, "--is-favorite", help=r"""Mark as favorite"""
     ),
     is_hidden: Literal["true", "false"] | None = typer.Option(
         None, "--is-hidden", help=r"""Person visibility (hidden)"""
+    ),
+    name: str | None = typer.Option(None, "--name", help=r"""Person name"""),
+    unset: list[CreatePersonUnset] = typer.Option(
+        [], "--unset", help="Set a field to null, repeat for several"
     ),
 ) -> None:
     """Create a person
@@ -52,10 +67,24 @@ def create_person(
     """
     kwargs = {}
     json_data = {}
+    if birth_date is not None:
+        set_nested(json_data, ["birthDate"], birth_date)
+    if color is not None:
+        set_nested(json_data, ["color"], color)
     if is_favorite is not None:
         set_nested(json_data, ["isFavorite"], is_favorite.lower() == "true")
     if is_hidden is not None:
         set_nested(json_data, ["isHidden"], is_hidden.lower() == "true")
+    if name is not None:
+        set_nested(json_data, ["name"], name)
+    for field in unset:
+        set_nested(
+            json_data,
+            {"birth-date": ["birthDate"], "color": ["color"], "name": ["name"]}[
+                field.value
+            ],
+            None,
+        )
     person_create_dto = PersonCreateDto.model_validate(json_data)
     kwargs["person_create_dto"] = person_create_dto
     client: AsyncClient = ctx.obj["client"]
@@ -367,7 +396,7 @@ def update_people(
         "--people",
         help=r"""People to update
 
-As a JSON string with keys: birthDate (['string', 'null']), color (['string', 'null']), featureFaceAssetId (string), id (string), isFavorite (boolean), isHidden (boolean), name (['string', 'null']), userId (string)""",
+As a JSON string with keys: birthDate (string), color (string), featureFaceAssetId (string), id (string), isFavorite (boolean), isHidden (boolean), name (string), userId (string)""",
     ),
 ) -> None:
     """Update people
@@ -385,10 +414,20 @@ As a JSON string with keys: birthDate (['string', 'null']), color (['string', 'n
     print_response(result, ctx=ctx)
 
 
+class UpdatePersonUnset(StrEnum):
+    BIRTH_DATE = "birth-date"
+    COLOR = "color"
+    NAME = "name"
+
+
 @app.command("update-person", deprecated=False, rich_help_panel="API commands")
 def update_person(
     ctx: typer.Context,
     id: UUID = typer.Argument(..., help=r""""""),
+    birth_date: str | None = typer.Option(
+        None, "--birth-date", help=r"""Person date of birth"""
+    ),
+    color: str | None = typer.Option(None, "--color", help=r"""Person color (hex)"""),
     feature_face_asset_id: UUID | None = typer.Option(
         None,
         "--feature-face-asset-id",
@@ -400,10 +439,14 @@ def update_person(
     is_hidden: Literal["true", "false"] | None = typer.Option(
         None, "--is-hidden", help=r"""Person visibility (hidden)"""
     ),
+    name: str | None = typer.Option(None, "--name", help=r"""Person name"""),
     user_id: UUID | None = typer.Option(
         None,
         "--user-id",
         help=r"""Restrict the update to the person record of this User ID""",
+    ),
+    unset: list[UpdatePersonUnset] = typer.Option(
+        [], "--unset", help="Set a field to null, repeat for several"
     ),
 ) -> None:
     """Update person
@@ -413,14 +456,28 @@ def update_person(
     kwargs = {}
     json_data = {}
     kwargs["id"] = id
+    if birth_date is not None:
+        set_nested(json_data, ["birthDate"], birth_date)
+    if color is not None:
+        set_nested(json_data, ["color"], color)
     if feature_face_asset_id is not None:
         set_nested(json_data, ["featureFaceAssetId"], feature_face_asset_id)
     if is_favorite is not None:
         set_nested(json_data, ["isFavorite"], is_favorite.lower() == "true")
     if is_hidden is not None:
         set_nested(json_data, ["isHidden"], is_hidden.lower() == "true")
+    if name is not None:
+        set_nested(json_data, ["name"], name)
     if user_id is not None:
         set_nested(json_data, ["userId"], user_id)
+    for field in unset:
+        set_nested(
+            json_data,
+            {"birth-date": ["birthDate"], "color": ["color"], "name": ["name"]}[
+                field.value
+            ],
+            None,
+        )
     person_update_dto = PersonUpdateDto.model_validate(json_data)
     kwargs["person_update_dto"] = person_update_dto
     client: AsyncClient = ctx.obj["client"]

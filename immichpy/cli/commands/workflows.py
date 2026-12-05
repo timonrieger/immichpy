@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from enum import StrEnum
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID
 
@@ -30,15 +31,24 @@ app = typer.Typer(
 )
 
 
+class CreateWorkflowUnset(StrEnum):
+    DESCRIPTION = "description"
+    NAME = "name"
+
+
 @app.command("create-workflow", deprecated=False, rich_help_panel="API commands")
 def create_workflow(
     ctx: typer.Context,
+    description: str | None = typer.Option(
+        None, "--description", help=r"""Workflow description"""
+    ),
     enabled: Literal["true", "false"] | None = typer.Option(
         None, "--enabled", help=r"""Workflow enabled"""
     ),
     logging: Literal["true", "false"] | None = typer.Option(
         None, "--logging", help=r"""Workflow logs run results"""
     ),
+    name: str | None = typer.Option(None, "--name", help=r"""Workflow name"""),
     steps: list[str] | None = typer.Option(
         None,
         "--steps",
@@ -47,6 +57,9 @@ def create_workflow(
     trigger: WorkflowTrigger = typer.Option(
         ..., "--trigger", help=r"""Plugin trigger type"""
     ),
+    unset: list[CreateWorkflowUnset] = typer.Option(
+        [], "--unset", help="Set a field to null, repeat for several"
+    ),
 ) -> None:
     """Create a workflow
 
@@ -54,14 +67,24 @@ def create_workflow(
     """
     kwargs = {}
     json_data = {}
+    if description is not None:
+        set_nested(json_data, ["description"], description)
     if enabled is not None:
         set_nested(json_data, ["enabled"], enabled.lower() == "true")
     if logging is not None:
         set_nested(json_data, ["logging"], logging.lower() == "true")
+    if name is not None:
+        set_nested(json_data, ["name"], name)
     if steps is not None:
         value_steps = parse_json_options(steps, "--steps", ctx=ctx)
         set_nested(json_data, ["steps"], value_steps)
     set_nested(json_data, ["trigger"], trigger)
+    for field in unset:
+        set_nested(
+            json_data,
+            {"description": ["description"], "name": ["name"]}[field.value],
+            None,
+        )
     workflow_create_dto = WorkflowCreateDto.model_validate(json_data)
     kwargs["workflow_create_dto"] = workflow_create_dto
     client: AsyncClient = ctx.obj["client"]
@@ -208,16 +231,25 @@ def search_workflows(
     print_response(result, ctx=ctx)
 
 
+class UpdateWorkflowUnset(StrEnum):
+    DESCRIPTION = "description"
+    NAME = "name"
+
+
 @app.command("update-workflow", deprecated=False, rich_help_panel="API commands")
 def update_workflow(
     ctx: typer.Context,
     id: UUID = typer.Argument(..., help=r""""""),
+    description: str | None = typer.Option(
+        None, "--description", help=r"""Workflow description"""
+    ),
     enabled: Literal["true", "false"] | None = typer.Option(
         None, "--enabled", help=r"""Workflow enabled"""
     ),
     logging: Literal["true", "false"] | None = typer.Option(
         None, "--logging", help=r"""Workflow logs run results"""
     ),
+    name: str | None = typer.Option(None, "--name", help=r"""Workflow name"""),
     steps: list[str] | None = typer.Option(
         None,
         "--steps",
@@ -225,6 +257,9 @@ def update_workflow(
     ),
     trigger: WorkflowTrigger | None = typer.Option(
         None, "--trigger", help=r"""Plugin trigger type"""
+    ),
+    unset: list[UpdateWorkflowUnset] = typer.Option(
+        [], "--unset", help="Set a field to null, repeat for several"
     ),
 ) -> None:
     """Update a workflow
@@ -234,15 +269,25 @@ def update_workflow(
     kwargs = {}
     json_data = {}
     kwargs["id"] = id
+    if description is not None:
+        set_nested(json_data, ["description"], description)
     if enabled is not None:
         set_nested(json_data, ["enabled"], enabled.lower() == "true")
     if logging is not None:
         set_nested(json_data, ["logging"], logging.lower() == "true")
+    if name is not None:
+        set_nested(json_data, ["name"], name)
     if steps is not None:
         value_steps = parse_json_options(steps, "--steps", ctx=ctx)
         set_nested(json_data, ["steps"], value_steps)
     if trigger is not None:
         set_nested(json_data, ["trigger"], trigger)
+    for field in unset:
+        set_nested(
+            json_data,
+            {"description": ["description"], "name": ["name"]}[field.value],
+            None,
+        )
     workflow_update_dto = WorkflowUpdateDto.model_validate(json_data)
     kwargs["workflow_update_dto"] = workflow_update_dto
     client: AsyncClient = ctx.obj["client"]

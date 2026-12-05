@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID
 
@@ -102,6 +103,10 @@ As a JSON string with keys: role (string), userId (string)""",
     print_response(result, ctx=ctx)
 
 
+class CreateAlbumUnset(StrEnum):
+    DESCRIPTION = "description"
+
+
 @app.command("create-album", deprecated=False, rich_help_panel="API commands")
 def create_album(
     ctx: typer.Context,
@@ -116,6 +121,12 @@ As a JSON string with keys: role (string), userId (string)""",
     asset_ids: list[UUID] | None = typer.Option(
         None, "--asset-ids", help=r"""Initial asset IDs"""
     ),
+    description: str | None = typer.Option(
+        None, "--description", help=r"""Album description"""
+    ),
+    unset: list[CreateAlbumUnset] = typer.Option(
+        [], "--unset", help="Set a field to null, repeat for several"
+    ),
 ) -> None:
     """Create an album
 
@@ -129,6 +140,10 @@ As a JSON string with keys: role (string), userId (string)""",
         set_nested(json_data, ["albumUsers"], value_album_users)
     if asset_ids is not None:
         set_nested(json_data, ["assetIds"], asset_ids)
+    if description is not None:
+        set_nested(json_data, ["description"], description)
+    for field in unset:
+        set_nested(json_data, {"description": ["description"]}[field.value], None)
     create_album_dto = CreateAlbumDto.model_validate(json_data)
     kwargs["create_album_dto"] = create_album_dto
     client: AsyncClient = ctx.obj["client"]
@@ -296,6 +311,10 @@ def remove_user_from_album(
     print_response(result, ctx=ctx)
 
 
+class UpdateAlbumInfoUnset(StrEnum):
+    DESCRIPTION = "description"
+
+
 @app.command("update-album-info", deprecated=False, rich_help_panel="API commands")
 def update_album_info(
     ctx: typer.Context,
@@ -303,6 +322,9 @@ def update_album_info(
     album_name: str | None = typer.Option(None, "--album-name", help=r"""Album name"""),
     album_thumbnail_asset_id: UUID | None = typer.Option(
         None, "--album-thumbnail-asset-id", help=r"""Album thumbnail asset ID"""
+    ),
+    description: str | None = typer.Option(
+        None, "--description", help=r"""Album description"""
     ),
     is_activity_enabled: Literal["true", "false"] | None = typer.Option(
         None, "--is-activity-enabled", help=r"""Enable activity feed"""
@@ -312,6 +334,9 @@ def update_album_info(
     ),
     order: AssetOrder | None = typer.Option(
         None, "--order", help=r"""Asset sort order"""
+    ),
+    unset: list[UpdateAlbumInfoUnset] = typer.Option(
+        [], "--unset", help="Set a field to null, repeat for several"
     ),
 ) -> None:
     """Update an album
@@ -325,6 +350,8 @@ def update_album_info(
         set_nested(json_data, ["albumName"], album_name)
     if album_thumbnail_asset_id is not None:
         set_nested(json_data, ["albumThumbnailAssetId"], album_thumbnail_asset_id)
+    if description is not None:
+        set_nested(json_data, ["description"], description)
     if is_activity_enabled is not None:
         set_nested(
             json_data, ["isActivityEnabled"], is_activity_enabled.lower() == "true"
@@ -333,6 +360,8 @@ def update_album_info(
         set_nested(json_data, ["isPinned"], is_pinned.lower() == "true")
     if order is not None:
         set_nested(json_data, ["order"], order)
+    for field in unset:
+        set_nested(json_data, {"description": ["description"]}[field.value], None)
     update_album_dto = UpdateAlbumDto.model_validate(json_data)
     kwargs["update_album_dto"] = update_album_dto
     client: AsyncClient = ctx.obj["client"]

@@ -127,11 +127,29 @@ BANDIT_PASSWORD_NAME = re.compile(
 )
 
 
+def unwrap_nullable(schema: dict[str, Any]) -> dict[str, Any]:
+    """Strip the null type from an OpenAPI 3.1 schema, marking it `nullable` for `--unset`.
+
+    Nullable fields come as `type: [X, "null"]`, or as `anyOf: [X, {type: "null"}]` around a `$ref`.
+    """
+    types = schema.get("type")
+    if isinstance(types, list):
+        (type_,) = (t for t in types if t != "null")
+        return schema | {"type": type_, "nullable": True}
+    any_of = schema.get("anyOf")
+    if isinstance(any_of, list) and {"type": "null"} in any_of:
+        (inner,) = (s for s in any_of if s != {"type": "null"})
+        outer = {k: v for k, v in schema.items() if k != "anyOf"}
+        return unwrap_nullable(inner) | outer | {"nullable": True}
+    return schema
+
+
 def python_type_from_schema(
     schema: dict[str, Any],
     spec: dict[str, Any] | None = None,
 ) -> PythonType:
     """Convert OpenAPI schema to Python type hint."""
+    schema = unwrap_nullable(schema)
     # Extract enum name from $ref BEFORE normalization
     enum_name: str | None = None
     if "$ref" in schema:
@@ -188,9 +206,11 @@ def normalize_schema(
     Today this focuses on "allOf" by merging object-ish schemas so we can keep
     generating dotted flags instead of collapsing to JSON strings.
     """
+    schema = unwrap_nullable(schema)
     # If we can, resolve refs up-front to expose actual types/properties.
     if "$ref" in schema and spec is not None:
-        schema = resolve_schema_ref(spec, schema["$ref"])
+        nullable = {"nullable": True} if schema.get("nullable") else {}
+        schema = resolve_schema_ref(spec, schema["$ref"]) | nullable
 
     # Merge allOf when possible (common in Immich OpenAPI for composed DTOs).
     if "allOf" in schema and isinstance(schema.get("allOf"), list):
@@ -259,6 +279,7 @@ def flatten_schema(
     if path is None:
         path = []
 
+    schema = unwrap_nullable(schema)
     ref = schema.get("$ref")
     schema = normalize_schema(schema, spec)
 
@@ -476,7 +497,7 @@ def generate_command_function(
             for p in nullable
             for name in [to_python_ident(p.flag_name).upper()]
         ]
-        lines[0:0] = [f"class {unset_enum}(str, Enum):", *members, "", ""]
+        lines[0:0] = [f"class {unset_enum}(StrEnum):", *members, "", ""]
     lines.append(") -> None:")
 
     # Function body
@@ -654,7 +675,7 @@ def generate_tag_app(
         "import typer",
         "import json",
         "from datetime import datetime",
-        "from enum import Enum",
+        "from enum import StrEnum",
         "from pathlib import Path",
         "from uuid import UUID",
         "from typing import Literal, TYPE_CHECKING",

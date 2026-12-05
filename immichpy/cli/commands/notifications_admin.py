@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import datetime
+from enum import StrEnum
 from typing import TYPE_CHECKING
 from uuid import UUID
 
@@ -11,6 +13,7 @@ if TYPE_CHECKING:
     from immichpy import AsyncClient
 
 from immichpy.cli.runtime import (
+    parse_datetime,
     parse_json_option,
     print_response,
     run_command,
@@ -31,6 +34,11 @@ app = typer.Typer(
 )
 
 
+class CreateNotificationUnset(StrEnum):
+    DESCRIPTION = "description"
+    READ_AT = "read-at"
+
+
 @app.command("create-notification", deprecated=False, rich_help_panel="API commands")
 def create_notification(
     ctx: typer.Context,
@@ -41,8 +49,20 @@ def create_notification(
 
 As a JSON string""",
     ),
+    description: str | None = typer.Option(
+        None, "--description", help=r"""Notification description"""
+    ),
     level: NotificationLevel | None = typer.Option(
         None, "--level", help=r"""Notification level"""
+    ),
+    read_at: datetime | None = typer.Option(
+        None,
+        "--read-at",
+        help=r"""Date when notification was read
+
+Example: 2024-01-01T00:00:00.000Z""",
+        parser=parse_datetime,
+        metavar="<ISO 8601>",
     ),
     title: str = typer.Option(..., "--title", help=r"""Notification title"""),
     type: NotificationType | None = typer.Option(
@@ -50,6 +70,9 @@ As a JSON string""",
     ),
     user_id: UUID = typer.Option(
         ..., "--user-id", help=r"""User ID to send notification to"""
+    ),
+    unset: list[CreateNotificationUnset] = typer.Option(
+        [], "--unset", help="Set a field to null, repeat for several"
     ),
 ) -> None:
     """Create a notification
@@ -61,12 +84,22 @@ As a JSON string""",
     if data is not None:
         value_data = parse_json_option(data, "--data", ctx=ctx)
         set_nested(json_data, ["data"], value_data)
+    if description is not None:
+        set_nested(json_data, ["description"], description)
     if level is not None:
         set_nested(json_data, ["level"], level)
+    if read_at is not None:
+        set_nested(json_data, ["readAt"], read_at)
     set_nested(json_data, ["title"], title)
     if type is not None:
         set_nested(json_data, ["type"], type)
     set_nested(json_data, ["userId"], user_id)
+    for field in unset:
+        set_nested(
+            json_data,
+            {"description": ["description"], "read-at": ["readAt"]}[field.value],
+            None,
+        )
     notification_create_dto = NotificationCreateDto.model_validate(json_data)
     kwargs["notification_create_dto"] = notification_create_dto
     client: AsyncClient = ctx.obj["client"]

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
 from pathlib import Path
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID
@@ -562,10 +563,22 @@ def update_my_preferences(
     print_response(result, ctx=ctx)
 
 
+class UpdateMyUserUnset(StrEnum):
+    AVATAR_COLOR = "avatar-color"
+    NAME = "name"
+
+
 @app.command("update-my-user", deprecated=False, rich_help_panel="API commands")
 def update_my_user(
     ctx: typer.Context,
+    avatar_color: UserAvatarColor | None = typer.Option(
+        None, "--avatar-color", help=r"""User avatar color"""
+    ),
     email: str | None = typer.Option(None, "--email", help=r"""User email"""),
+    name: str | None = typer.Option(None, "--name", help=r"""User name"""),
+    unset: list[UpdateMyUserUnset] = typer.Option(
+        [], "--unset", help="Set a field to null, repeat for several"
+    ),
 ) -> None:
     """Update current user
 
@@ -573,8 +586,18 @@ def update_my_user(
     """
     kwargs = {}
     json_data = {}
+    if avatar_color is not None:
+        set_nested(json_data, ["avatarColor"], avatar_color)
     if email is not None:
         set_nested(json_data, ["email"], email)
+    if name is not None:
+        set_nested(json_data, ["name"], name)
+    for field in unset:
+        set_nested(
+            json_data,
+            {"avatar-color": ["avatarColor"], "name": ["name"]}[field.value],
+            None,
+        )
     user_update_me_dto = UserUpdateMeDto.model_validate(json_data)
     kwargs["user_update_me_dto"] = user_update_me_dto
     client: AsyncClient = ctx.obj["client"]
