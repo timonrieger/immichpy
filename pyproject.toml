@@ -24,17 +24,12 @@ classifiers = [
 ]
 dependencies = [
     "aiohttp>=3.8.4,<4.0.0",
-    # TODO: drop once https://github.com/OpenAPITools/openapi-generator/pull/25677
-    # is released and generate-client uses that openapi-generator-cli version
-    "aiohttp-retry>=2.8.3,<3.0.0",
     "pydantic>=2.12.0,<3.0.0",
-    # TODO: drop once https://github.com/OpenAPITools/openapi-generator/pull/25678
-    # is released and generate-client uses that openapi-generator-cli version
-    "typing-extensions>=4.12.2,<5.0.0",
 ]
 
 [project.optional-dependencies]
 build = ["uv==0.13.6"]
+retry = ["aiohttp-retry>=2.8.3,<3.0.0"]
 cli = [
     "rich>=13.8.0,<16.0.0",
     "rtoml>=0.13.0,<1",
