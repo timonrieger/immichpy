@@ -208,7 +208,7 @@ Each library raises different exceptions for connection failures, timeouts, and 
     ``` python
     import logging
     import aiohttp
-    from immichpy.client.generated.exceptions import ApiException
+    from immichpy import ApiException
 
     try:
         # ... your API call here (e.g. await client.server.get_server_version()) ...
