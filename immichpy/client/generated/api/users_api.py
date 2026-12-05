@@ -15,11 +15,12 @@ from typing import Annotated, Any, Dict, List, Optional, Tuple, Union
 
 from datetime import date
 from pydantic import Field, StrictBytes, StrictStr
-from typing import Annotated, Any, List, Optional, Tuple, Union
+from typing import Annotated, List, Optional, Tuple, Union
 from uuid import UUID
 from immichpy.client.generated.models.calendar_heatmap_response_dto import (
     CalendarHeatmapResponseDto,
 )
+from immichpy.client.generated.models.calendar_heatmap_type import CalendarHeatmapType
 from immichpy.client.generated.models.create_profile_image_response_dto import (
     CreateProfileImageResponseDto,
 )
@@ -991,7 +992,7 @@ class UsersApi:
             Optional[date], Field(description="Start date in UTC")
         ] = None,
         to: Annotated[Optional[date], Field(description="End date in UTC")] = None,
-        type: Optional[Any] = None,
+        type: Optional[CalendarHeatmapType] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1065,7 +1066,7 @@ class UsersApi:
             Optional[date], Field(description="Start date in UTC")
         ] = None,
         to: Annotated[Optional[date], Field(description="End date in UTC")] = None,
-        type: Optional[Any] = None,
+        type: Optional[CalendarHeatmapType] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1139,7 +1140,7 @@ class UsersApi:
             Optional[date], Field(description="Start date in UTC")
         ] = None,
         to: Annotated[Optional[date], Field(description="End date in UTC")] = None,
-        type: Optional[Any] = None,
+        type: Optional[CalendarHeatmapType] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
