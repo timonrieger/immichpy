@@ -201,34 +201,19 @@ def resolve_schema_ref(spec: dict[str, Any], ref: str) -> dict[str, Any]:
 def normalize_schema(
     schema: dict[str, Any], spec: dict[str, Any] | None = None
 ) -> dict[str, Any]:
-    """Normalize a schema for CLI generation.
-
-    Today this focuses on "allOf" by merging object-ish schemas so we can keep
-    generating dotted flags instead of collapsing to JSON strings.
-    """
+    """Normalize a schema for CLI generation: strip the null type and resolve a `$ref`."""
     schema = unwrap_nullable(schema)
     # If we can, resolve refs up-front to expose actual types/properties.
     if "$ref" in schema and spec is not None:
         nullable = {"nullable": True} if schema.get("nullable") else {}
         schema = resolve_schema_ref(spec, schema["$ref"]) | nullable
 
-    # Merge allOf when possible (common in Immich OpenAPI for composed DTOs).
-    if "allOf" in schema and isinstance(schema.get("allOf"), list):
-        merged: dict[str, Any] = {k: v for k, v in schema.items() if k != "allOf"}
-
-        for sub in schema.get("allOf", []) or []:
-            sub_norm = normalize_schema(sub, spec)
-            for k, v in sub_norm.items():
-                merged[k] = v
-
-        schema = merged
-
     return schema
 
 
 def _schema_type_hint(schema: dict[str, Any], spec: dict[str, Any]) -> str:
     schema = normalize_schema(schema, spec)
-    composite = any(key in schema for key in ("oneOf", "anyOf", "allOf"))
+    composite = any(key in schema for key in ("oneOf", "anyOf"))
     t = schema.get("type", "object" if composite else "string")
     if t == "array":
         item_hint = _schema_type_hint(schema.get("items", {}), spec)
@@ -247,7 +232,7 @@ def schema_keys(schema: dict[str, Any], spec: dict[str, Any]) -> str:
 
 
 def is_complex_type(schema: dict[str, Any], spec: dict[str, Any] | None = None) -> bool:
-    """Check if schema represents a complex type (object, array-of-object, oneOf/anyOf, etc.)."""
+    """Check if schema represents a complex type (object, array-of-object, oneOf/anyOf)."""
     schema = normalize_schema(schema, spec)
 
     schema_type = schema.get("type")
@@ -262,8 +247,8 @@ def is_complex_type(schema: dict[str, Any], spec: dict[str, Any] | None = None) 
             return "enum" not in resolved
         return is_complex_type(items, spec)
 
-    # oneOf, anyOf, allOf are complex
-    return any(key in schema for key in ["oneOf", "anyOf", "allOf"])
+    # oneOf, anyOf are complex
+    return any(key in schema for key in ["oneOf", "anyOf"])
 
 
 def flatten_schema(
