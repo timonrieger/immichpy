@@ -21,8 +21,7 @@ from typing import Any, ClassVar, Dict, List
 from immichpy.client.generated.models.search_facet_count_response_dto import (
     SearchFacetCountResponseDto,
 )
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

@@ -24,8 +24,7 @@ from immichpy.client.generated.models.workflow_log_entry_dto_last_step import (
     WorkflowLogEntryDtoLastStep,
 )
 from immichpy.client.generated.models.workflow_result import WorkflowResult
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

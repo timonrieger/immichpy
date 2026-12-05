@@ -11,13 +11,11 @@ Do not edit the class manually.
 
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
-from typing import Any, Dict, List, Optional, Tuple, Union
-from typing_extensions import Annotated
+from typing import Annotated, Any, Dict, List, Optional, Tuple, Union
 
 from datetime import date
 from pydantic import Field, StrictBytes, StrictStr
-from typing import List, Optional, Tuple, Union
-from typing_extensions import Annotated
+from typing import Annotated, List, Optional, Tuple, Union
 from uuid import UUID
 from immichpy.client.generated.models.calendar_heatmap_response_dto import (
     CalendarHeatmapResponseDto,

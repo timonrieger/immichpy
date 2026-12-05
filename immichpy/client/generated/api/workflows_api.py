@@ -11,13 +11,11 @@ Do not edit the class manually.
 
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
-from typing import Any, Dict, List, Optional, Tuple, Union
-from typing_extensions import Annotated
+from typing import Annotated, Any, Dict, List, Optional, Tuple, Union
 
 from datetime import datetime
 from pydantic import Field, StrictBool, StrictStr
-from typing import List, Optional
-from typing_extensions import Annotated
+from typing import Annotated, List, Optional
 from uuid import UUID
 from immichpy.client.generated.models.workflow_create_dto import WorkflowCreateDto
 from immichpy.client.generated.models.workflow_log_entry_dto import WorkflowLogEntryDto
@@ -1299,7 +1297,16 @@ class WorkflowsApi:
         # process the query parameters
         if before is not None:
             if isinstance(before, datetime):
-                _query_params.append(("before", before.isoformat()))
+                _query_params.append(
+                    (
+                        "before",
+                        before.isoformat()
+                        if self.api_client.configuration.datetime_format is None
+                        else before.strftime(
+                            self.api_client.configuration.datetime_format
+                        ),
+                    )
+                )
             else:
                 _query_params.append(("before", before))
 

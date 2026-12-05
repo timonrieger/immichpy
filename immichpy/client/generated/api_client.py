@@ -810,8 +810,6 @@ class ApiClient:
         """
         try:
             return datetime.datetime.fromisoformat(string).date()
-        except ImportError:
-            return string
         except ValueError:
             raise rest.ApiException(
                 status=0, reason="Failed to parse `{0}` as date object".format(string)
@@ -827,8 +825,6 @@ class ApiClient:
         """
         try:
             return datetime.datetime.fromisoformat(string)
-        except ImportError:
-            return string
         except ValueError:
             raise rest.ApiException(
                 status=0,

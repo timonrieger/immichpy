@@ -21,8 +21,7 @@ from typing import Any, ClassVar, Dict, List
 from immichpy.client.generated.models.asset_metadata_upsert_item_dto import (
     AssetMetadataUpsertItemDto,
 )
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

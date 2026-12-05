@@ -34,8 +34,7 @@ from immichpy.client.generated.models.recently_added_response import (
 )
 from immichpy.client.generated.models.shared_links_response import SharedLinksResponse
 from immichpy.client.generated.models.tags_response import TagsResponse
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

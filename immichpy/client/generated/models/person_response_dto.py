@@ -26,8 +26,7 @@ from immichpy.client.generated.models.people_user_response_dto import (
 from immichpy.client.generated.models.person_other_response_dto import (
     PersonOtherResponseDto,
 )
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

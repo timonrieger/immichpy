@@ -23,8 +23,7 @@ from immichpy.client.generated.models.asset_edit_action import AssetEditAction
 from immichpy.client.generated.models.asset_edit_action_item_dto_parameters import (
     AssetEditActionItemDtoParameters,
 )
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

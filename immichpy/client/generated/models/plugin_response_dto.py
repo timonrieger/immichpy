@@ -22,8 +22,7 @@ from uuid import UUID
 from immichpy.client.generated.models.plugin_method_response_dto import (
     PluginMethodResponseDto,
 )
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

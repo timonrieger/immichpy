@@ -27,8 +27,7 @@ from pydantic import (
 )
 from typing import Any, ClassVar, Dict, List, Union
 from uuid import UUID
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

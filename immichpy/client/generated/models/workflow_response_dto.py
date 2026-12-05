@@ -21,8 +21,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from immichpy.client.generated.models.workflow_step_dto import WorkflowStepDto
 from immichpy.client.generated.models.workflow_trigger import WorkflowTrigger
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

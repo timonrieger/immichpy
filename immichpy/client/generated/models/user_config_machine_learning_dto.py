@@ -26,8 +26,7 @@ from immichpy.client.generated.models.user_config_facial_recognition_dto import 
     UserConfigFacialRecognitionDto,
 )
 from immichpy.client.generated.models.user_config_ocr_dto import UserConfigOcrDto
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

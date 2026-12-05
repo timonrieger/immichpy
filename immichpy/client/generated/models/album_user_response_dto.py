@@ -20,8 +20,7 @@ from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List
 from immichpy.client.generated.models.album_user_role import AlbumUserRole
 from immichpy.client.generated.models.user_response_dto import UserResponseDto
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

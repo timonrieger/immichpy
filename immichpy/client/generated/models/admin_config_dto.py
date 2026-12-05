@@ -73,8 +73,7 @@ from immichpy.client.generated.models.admin_config_templates_dto import (
 from immichpy.client.generated.models.admin_config_theme_dto import AdminConfigThemeDto
 from immichpy.client.generated.models.admin_config_trash_dto import AdminConfigTrashDto
 from immichpy.client.generated.models.admin_config_user_dto import AdminConfigUserDto
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

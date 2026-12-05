@@ -36,8 +36,7 @@ from immichpy.client.generated.models.string_pattern_filter import StringPattern
 from immichpy.client.generated.models.string_similarity_filter import (
     StringSimilarityFilter,
 )
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

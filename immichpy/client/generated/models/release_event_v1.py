@@ -22,8 +22,7 @@ from immichpy.client.generated.models.release_type import ReleaseType
 from immichpy.client.generated.models.server_version_response_dto import (
     ServerVersionResponseDto,
 )
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

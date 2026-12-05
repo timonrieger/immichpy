@@ -28,8 +28,7 @@ from typing import Optional
 from immichpy.client.generated.models.crop_parameters import CropParameters
 from immichpy.client.generated.models.mirror_parameters import MirrorParameters
 from immichpy.client.generated.models.rotate_parameters import RotateParameters
-from typing import Union, Any, List, Set, TYPE_CHECKING, Optional, Dict
-from typing_extensions import Literal, Self
+from typing import Union, Any, List, Set, TYPE_CHECKING, Optional, Dict, Literal, Self
 from pydantic import model_serializer, model_validator
 from pydantic import Field
 

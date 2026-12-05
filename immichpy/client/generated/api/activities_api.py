@@ -11,12 +11,10 @@ Do not edit the class manually.
 
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
-from typing import Any, Dict, List, Optional, Tuple, Union
-from typing_extensions import Annotated
+from typing import Annotated, Any, Dict, List, Optional, Tuple, Union
 
 from pydantic import Field
-from typing import List, Optional
-from typing_extensions import Annotated
+from typing import Annotated, List, Optional
 from uuid import UUID
 from immichpy.client.generated.models.activity_create_dto import ActivityCreateDto
 from immichpy.client.generated.models.activity_response_dto import ActivityResponseDto

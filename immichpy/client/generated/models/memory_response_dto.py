@@ -23,8 +23,7 @@ from uuid import UUID
 from immichpy.client.generated.models.asset_response_dto import AssetResponseDto
 from immichpy.client.generated.models.memory_data_dto import MemoryDataDto
 from immichpy.client.generated.models.memory_type import MemoryType
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

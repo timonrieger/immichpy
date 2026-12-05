@@ -22,8 +22,7 @@ from immichpy.client.generated.models.plugin_template_step_response_dto import (
     PluginTemplateStepResponseDto,
 )
 from immichpy.client.generated.models.workflow_trigger import WorkflowTrigger
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

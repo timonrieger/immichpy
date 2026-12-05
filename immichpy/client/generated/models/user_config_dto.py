@@ -40,8 +40,7 @@ from immichpy.client.generated.models.user_config_reverse_geocoding_dto import (
 from immichpy.client.generated.models.user_config_server_dto import UserConfigServerDto
 from immichpy.client.generated.models.user_config_trash_dto import UserConfigTrashDto
 from immichpy.client.generated.models.user_config_user_dto import UserConfigUserDto
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

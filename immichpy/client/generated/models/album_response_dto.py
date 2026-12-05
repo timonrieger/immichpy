@@ -18,8 +18,7 @@ import json
 
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
+from typing import Annotated, Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from immichpy.client.generated.models.album_user_response_dto import (
     AlbumUserResponseDto,
@@ -28,8 +27,7 @@ from immichpy.client.generated.models.asset_order import AssetOrder
 from immichpy.client.generated.models.contributor_count_response_dto import (
     ContributorCountResponseDto,
 )
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 

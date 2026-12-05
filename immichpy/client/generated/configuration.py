@@ -10,15 +10,29 @@ Do not edit the class manually.
 """  # noqa: E501
 
 import aiohttp
-import aiohttp_retry
 import base64
 import copy
 import http.client as httplib
 import logging
 from logging import FileHandler
 import sys
-from typing import Any, ClassVar, Dict, List, Literal, Optional, TypedDict, Union
-from typing_extensions import NotRequired, Self
+from typing import (
+    Any,
+    ClassVar,
+    Dict,
+    List,
+    Literal,
+    NotRequired,
+    Optional,
+    Self,
+    TypedDict,
+    Union,
+)
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    import aiohttp_retry
 
 
 JSON_SCHEMA_VALIDATION_KEYWORDS = {
@@ -189,6 +203,7 @@ class Configuration:
         :param client_side_validation: Enable client-side validation. Default True.
         :param socket_options: Options to pass down to the underlying urllib3 socket.
         :param datetime_format: Datetime format string for serialization.
+          If None, datetime.isoformat() is used, which is RFC 3339 compliant.
         :param date_format: Date format string for serialization.
 
         :Example:
@@ -229,7 +244,7 @@ class Configuration:
         server_operation_variables: Optional[Dict[int, ServerVariablesT]] = None,
         ignore_operation_servers: bool = False,
         ssl_ca_cert: Optional[str] = None,
-        retries: Optional[Union[int, aiohttp_retry.RetryOptionsBase]] = None,
+        retries: Optional[Union[int, "aiohttp_retry.RetryOptionsBase"]] = None,
         trace_configs: Optional[List[aiohttp.TraceConfig]] = None,
         tcp_connector_limit_per_host: Optional[int] = None,
         client_session_kwargs: Optional[Dict[str, Any]] = None,
@@ -245,7 +260,7 @@ class Configuration:
         safe_chars_for_path_param: str = "",
         client_side_validation: bool = True,
         socket_options: Optional[Any] = None,
-        datetime_format: str = "%Y-%m-%dT%H:%M:%S.%f%z",
+        datetime_format: Optional[str] = None,
         date_format: str = "%Y-%m-%d",
         *,
         debug: Optional[bool] = None,

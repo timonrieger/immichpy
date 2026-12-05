@@ -22,8 +22,7 @@ from immichpy.client.generated.models.queue_statistics_dto import QueueStatistic
 from immichpy.client.generated.models.queue_status_legacy_dto import (
     QueueStatusLegacyDto,
 )
-from typing import Optional, Set
-from typing_extensions import Self
+from typing import Optional, Set, Self
 from pydantic_core import to_jsonable_python
 
 
