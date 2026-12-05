@@ -533,9 +533,6 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
-build = [
-    { name = "uv" },
-]
 cli = [
     { name = "rich" },
     { name = "rtoml" },
@@ -546,6 +543,9 @@ retry = [
 ]
 
 [package.dev-dependencies]
+build = [
+    { name = "uv" },
+]
 dev = [
     { name = "pillow" },
     { name = "pytest" },
@@ -570,11 +570,11 @@ requires-dist = [
     { name = "rich", marker = "extra == 'cli'", specifier = ">=13.8.0,<16.0.0" },
     { name = "rtoml", marker = "extra == 'cli'", specifier = ">=0.13.0,<1" },
     { name = "typer", marker = "extra == 'cli'", specifier = ">=0.27.2,<1" },
-    { name = "uv", marker = "extra == 'build'", specifier = "==0.13.6" },
 ]
-provides-extras = ["build", "retry", "cli"]
+provides-extras = ["retry", "cli"]
 
 [package.metadata.requires-dev]
+build = [{ name = "uv", specifier = "==0.13.6" }]
 dev = [
     { name = "pillow", specifier = ">=13.0.0,<14.0.0" },
     { name = "pytest", specifier = ">=9.0.0,<10.0.0" },
