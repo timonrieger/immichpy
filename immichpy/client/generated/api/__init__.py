@@ -1,9 +1,55 @@
 # flake8: noqa
 
-# import apis into api package
-from typing import TYPE_CHECKING
+__all__ = [
+    "APIKeysApi",
+    "ActivitiesApi",
+    "AlbumsApi",
+    "AssetFilesApi",
+    "AssetsApi",
+    "AuthenticationApi",
+    "AuthenticationAdminApi",
+    "ClusterGroupsApi",
+    "ConfigAdminApi",
+    "ConfigPublicApi",
+    "ConfigUserApi",
+    "DatabaseBackupsAdminApi",
+    "DeprecatedApi",
+    "DownloadApi",
+    "DuplicatesApi",
+    "FacesApi",
+    "JobsApi",
+    "LibrariesApi",
+    "MaintenanceAdminApi",
+    "MapApi",
+    "MemoriesApi",
+    "NotificationsApi",
+    "NotificationsAdminApi",
+    "PartnersApi",
+    "PasskeysApi",
+    "PeopleApi",
+    "PluginsApi",
+    "QueuesApi",
+    "SearchApi",
+    "ServerApi",
+    "SessionsApi",
+    "SharedLinksApi",
+    "StacksApi",
+    "SyncApi",
+    "SystemConfigApi",
+    "SystemMetadataApi",
+    "TagsApi",
+    "TimelineApi",
+    "TrashApi",
+    "UsersApi",
+    "UsersAdminApi",
+    "ViewsApi",
+    "WorkflowsApi",
+]
 
-if TYPE_CHECKING:
+import typing as _typing
+
+if _typing.TYPE_CHECKING:
+    # import apis into api package
     from immichpy.client.generated.api.api_keys_api import APIKeysApi
     from immichpy.client.generated.api.activities_api import ActivitiesApi
     from immichpy.client.generated.api.albums_api import AlbumsApi
@@ -54,96 +100,61 @@ if TYPE_CHECKING:
     from immichpy.client.generated.api.views_api import ViewsApi
     from immichpy.client.generated.api.workflows_api import WorkflowsApi
 
-_LAZY_IMPORTS: dict[str, tuple[str, str]] = {
-    "APIKeysApi": ("immichpy.client.generated.api.api_keys_api", "APIKeysApi"),
-    "ActivitiesApi": ("immichpy.client.generated.api.activities_api", "ActivitiesApi"),
-    "AlbumsApi": ("immichpy.client.generated.api.albums_api", "AlbumsApi"),
-    "AssetFilesApi": ("immichpy.client.generated.api.asset_files_api", "AssetFilesApi"),
-    "AssetsApi": ("immichpy.client.generated.api.assets_api", "AssetsApi"),
-    "AuthenticationAdminApi": (
-        "immichpy.client.generated.api.authentication_admin_api",
-        "AuthenticationAdminApi",
-    ),
-    "AuthenticationApi": (
-        "immichpy.client.generated.api.authentication_api",
-        "AuthenticationApi",
-    ),
-    "ClusterGroupsApi": (
-        "immichpy.client.generated.api.cluster_groups_api",
-        "ClusterGroupsApi",
-    ),
-    "ConfigAdminApi": (
-        "immichpy.client.generated.api.config_admin_api",
-        "ConfigAdminApi",
-    ),
-    "ConfigPublicApi": (
-        "immichpy.client.generated.api.config_public_api",
-        "ConfigPublicApi",
-    ),
-    "ConfigUserApi": ("immichpy.client.generated.api.config_user_api", "ConfigUserApi"),
-    "DatabaseBackupsAdminApi": (
-        "immichpy.client.generated.api.database_backups_admin_api",
-        "DatabaseBackupsAdminApi",
-    ),
-    "DeprecatedApi": ("immichpy.client.generated.api.deprecated_api", "DeprecatedApi"),
-    "DownloadApi": ("immichpy.client.generated.api.download_api", "DownloadApi"),
-    "DuplicatesApi": ("immichpy.client.generated.api.duplicates_api", "DuplicatesApi"),
-    "FacesApi": ("immichpy.client.generated.api.faces_api", "FacesApi"),
-    "JobsApi": ("immichpy.client.generated.api.jobs_api", "JobsApi"),
-    "LibrariesApi": ("immichpy.client.generated.api.libraries_api", "LibrariesApi"),
-    "MaintenanceAdminApi": (
-        "immichpy.client.generated.api.maintenance_admin_api",
-        "MaintenanceAdminApi",
-    ),
-    "MapApi": ("immichpy.client.generated.api.map_api", "MapApi"),
-    "MemoriesApi": ("immichpy.client.generated.api.memories_api", "MemoriesApi"),
-    "NotificationsAdminApi": (
-        "immichpy.client.generated.api.notifications_admin_api",
-        "NotificationsAdminApi",
-    ),
-    "NotificationsApi": (
-        "immichpy.client.generated.api.notifications_api",
-        "NotificationsApi",
-    ),
-    "PartnersApi": ("immichpy.client.generated.api.partners_api", "PartnersApi"),
-    "PasskeysApi": ("immichpy.client.generated.api.passkeys_api", "PasskeysApi"),
-    "PeopleApi": ("immichpy.client.generated.api.people_api", "PeopleApi"),
-    "PluginsApi": ("immichpy.client.generated.api.plugins_api", "PluginsApi"),
-    "QueuesApi": ("immichpy.client.generated.api.queues_api", "QueuesApi"),
-    "SearchApi": ("immichpy.client.generated.api.search_api", "SearchApi"),
-    "ServerApi": ("immichpy.client.generated.api.server_api", "ServerApi"),
-    "SessionsApi": ("immichpy.client.generated.api.sessions_api", "SessionsApi"),
-    "SharedLinksApi": (
-        "immichpy.client.generated.api.shared_links_api",
-        "SharedLinksApi",
-    ),
-    "StacksApi": ("immichpy.client.generated.api.stacks_api", "StacksApi"),
-    "SyncApi": ("immichpy.client.generated.api.sync_api", "SyncApi"),
-    "SystemConfigApi": (
-        "immichpy.client.generated.api.system_config_api",
-        "SystemConfigApi",
-    ),
-    "SystemMetadataApi": (
-        "immichpy.client.generated.api.system_metadata_api",
-        "SystemMetadataApi",
-    ),
-    "TagsApi": ("immichpy.client.generated.api.tags_api", "TagsApi"),
-    "TimelineApi": ("immichpy.client.generated.api.timeline_api", "TimelineApi"),
-    "TrashApi": ("immichpy.client.generated.api.trash_api", "TrashApi"),
-    "UsersAdminApi": ("immichpy.client.generated.api.users_admin_api", "UsersAdminApi"),
-    "UsersApi": ("immichpy.client.generated.api.users_api", "UsersApi"),
-    "ViewsApi": ("immichpy.client.generated.api.views_api", "ViewsApi"),
-    "WorkflowsApi": ("immichpy.client.generated.api.workflows_api", "WorkflowsApi"),
-}
-
-
-def __getattr__(name: str) -> object:
-    try:
-        module, attr = _LAZY_IMPORTS[name]
-    except KeyError:
-        raise AttributeError(f"module {__name__!r} has no attribute {name!r}") from None
+else:
     from importlib import import_module
 
-    value = getattr(import_module(module), attr)
-    globals()[name] = value
-    return value
+    _exports = {
+        "APIKeysApi": ".api_keys_api",
+        "ActivitiesApi": ".activities_api",
+        "AlbumsApi": ".albums_api",
+        "AssetFilesApi": ".asset_files_api",
+        "AssetsApi": ".assets_api",
+        "AuthenticationApi": ".authentication_api",
+        "AuthenticationAdminApi": ".authentication_admin_api",
+        "ClusterGroupsApi": ".cluster_groups_api",
+        "ConfigAdminApi": ".config_admin_api",
+        "ConfigPublicApi": ".config_public_api",
+        "ConfigUserApi": ".config_user_api",
+        "DatabaseBackupsAdminApi": ".database_backups_admin_api",
+        "DeprecatedApi": ".deprecated_api",
+        "DownloadApi": ".download_api",
+        "DuplicatesApi": ".duplicates_api",
+        "FacesApi": ".faces_api",
+        "JobsApi": ".jobs_api",
+        "LibrariesApi": ".libraries_api",
+        "MaintenanceAdminApi": ".maintenance_admin_api",
+        "MapApi": ".map_api",
+        "MemoriesApi": ".memories_api",
+        "NotificationsApi": ".notifications_api",
+        "NotificationsAdminApi": ".notifications_admin_api",
+        "PartnersApi": ".partners_api",
+        "PasskeysApi": ".passkeys_api",
+        "PeopleApi": ".people_api",
+        "PluginsApi": ".plugins_api",
+        "QueuesApi": ".queues_api",
+        "SearchApi": ".search_api",
+        "ServerApi": ".server_api",
+        "SessionsApi": ".sessions_api",
+        "SharedLinksApi": ".shared_links_api",
+        "StacksApi": ".stacks_api",
+        "SyncApi": ".sync_api",
+        "SystemConfigApi": ".system_config_api",
+        "SystemMetadataApi": ".system_metadata_api",
+        "TagsApi": ".tags_api",
+        "TimelineApi": ".timeline_api",
+        "TrashApi": ".trash_api",
+        "UsersApi": ".users_api",
+        "UsersAdminApi": ".users_admin_api",
+        "ViewsApi": ".views_api",
+        "WorkflowsApi": ".workflows_api",
+    }
+
+    def __getattr__(name: str) -> object:
+        if (module_name := _exports.get(name)) is None:
+            raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+        value = getattr(import_module(module_name, __name__), name)
+        globals()[name] = value
+        return value
+
+    def __dir__() -> list[str]:
+        return sorted(globals().keys() | _exports.keys())
