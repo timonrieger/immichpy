@@ -51,7 +51,9 @@ def create_user_admin(
     notify: Literal["true", "false"] | None = typer.Option(
         None, "--notify", help=r"""Send notification email"""
     ),
-    password: str = typer.Option(..., "--password", help=r"""User password"""),
+    password: str | None = typer.Option(
+        None, "--password", help=r"""User password (required unless OAuth is enabled)"""
+    ),
     pin_code: str | None = typer.Option(
         None,
         "--pin-code",
@@ -92,7 +94,8 @@ Example: 123456""",
     set_nested(json_data, ["name"], name)
     if notify is not None:
         set_nested(json_data, ["notify"], notify.lower() == "true")
-    set_nested(json_data, ["password"], password)
+    if password is not None:
+        set_nested(json_data, ["password"], password)
     if pin_code is not None:
         set_nested(json_data, ["pinCode"], pin_code)
     if quota_size_in_bytes is not None:

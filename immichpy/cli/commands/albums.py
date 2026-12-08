@@ -295,9 +295,7 @@ def remove_asset_from_album(
 def remove_user_from_album(
     ctx: typer.Context,
     id: UUID = typer.Argument(..., help=r"""Album ID"""),
-    user_id: str = typer.Argument(
-        ..., help=r"""Album user ID, or "me" to reference the current user."""
-    ),
+    user_id: UUID = typer.Argument(..., help=r"""Album user ID"""),
 ) -> None:
     """Remove user from album
 
@@ -373,9 +371,7 @@ def update_album_info(
 def update_album_user(
     ctx: typer.Context,
     id: UUID = typer.Argument(..., help=r"""Album ID"""),
-    user_id: str = typer.Argument(
-        ..., help=r"""Album user ID, or "me" to reference the current user."""
-    ),
+    user_id: UUID = typer.Argument(..., help=r"""Album user ID"""),
     role: AlbumUserRole = typer.Option(..., "--role", help=r"""Album user role"""),
 ) -> None:
     """Update user role

@@ -601,7 +601,7 @@ immichpy albums remove-user-from-album [OPTIONS] {id} {user_id}
 **Arguments**:
 
 * `id`: Album ID  [required]
-* `user_id`: Album user ID, or &quot;me&quot; to reference the current user.  [required]
+* `user_id`: Album user ID  [required]
 
 **Options**:
 
@@ -649,7 +649,7 @@ immichpy albums update-album-user [OPTIONS] {id} {user_id}
 **Arguments**:
 
 * `id`: Album ID  [required]
-* `user_id`: Album user ID, or &quot;me&quot; to reference the current user.  [required]
+* `user_id`: Album user ID  [required]
 
 **Options**:
 
@@ -7866,7 +7866,7 @@ immichpy users-admin create-user-admin [OPTIONS]
 * `--is-admin <true|false>`: Grant admin privileges
 * `--name <str>`: User name  [required]
 * `--notify <true|false>`: Send notification email
-* `--password <str>`: User password  [required]
+* `--password <str>`: User password (required unless OAuth is enabled)
 * `--pin-code <str>`: PIN code
 
 Example: 123456
