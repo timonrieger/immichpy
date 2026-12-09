@@ -40,6 +40,7 @@ cli = [
 immichpy = "immichpy.cli.__main__:main"
 
 [project.urls]
+Documentation = "https://immichpy.timonrieger.de"
 Repository = "https://github.com/timonrieger/immichpy"
 Changelog = "https://github.com/timonrieger/immichpy/releases"
 
