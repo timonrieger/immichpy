@@ -10,8 +10,8 @@
     <a href="https://pypi.org/project/immichpy" target="_blank">
         <img src="https://img.shields.io/pypi/pyversions/immichpy.svg?color=blue" alt="Supported Python versions">
     </a>
-    <a href="https://github.com/immich-app/immich/releases" target="_blank">
-        <img src="https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/timonrieger/immichpy/main/IMMICH-VERSION&search=(.*)&replace=v2.4.1%20-%20$1&label=supported%20Immich%20versions&color=blue" alt="Supported Immich version">
+    <a href="https://github.com/timonrieger/immichpy/blob/main/COMPATIBILITY.csv" target="_blank">
+        <img src="https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/timonrieger/immichpy/main/COMPATIBILITY.csv&search=,(v%5B%5E,%5D%2B),%5B%5E,%5Cn%5D*%5Cs*%24&replace=%E2%89%A5%20%241&label=supported%20Immich%20versions&color=blue" alt="Supported Immich version">
     </a>
     <img src="https://img.shields.io/github/actions/workflow/status/timonrieger/immichpy/cd.yml?branch=main&event=push&logo=github&label=Continuous%20Delivery&color=blue" alt="CD Status">
 </p>
