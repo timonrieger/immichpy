@@ -19,6 +19,39 @@
 > [!NOTE]
 > This project is not affiliated with or endorsed by Immich.
 
+An async client with Pydantic models and a CLI for scripting and automation, both generated from the Immich OpenAPI spec and synced with every Immich release.
+
+## Quickstart
+
+### Client
+
+```bash
+pip install immichpy
+```
+
+```python
+import asyncio
+from immichpy import AsyncClient
+
+
+async def main():
+    async with AsyncClient(
+        api_key="your-immich-api-key", base_url="http://localhost:2283/api"
+    ) as client:
+        print(await client.server.get_about_info())
+
+
+asyncio.run(main())
+```
+
+### CLI
+
+```bash
+pip install "immichpy[cli]"
+immichpy setup
+immichpy server get-about-info
+```
+
 ## Documentation
 
 For full documentation, visit [immichpy.timonrieger.de](https://immichpy.timonrieger.de).
