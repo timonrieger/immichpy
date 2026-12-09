@@ -21,7 +21,7 @@ You need Python 3.11–3.15 installed to be able to use this library.
 
 ## Structure
 
-This client is **async-only**. It exposes API groups as attributes, and endpoints as methods on those groups. Groups and endpoints are documented in the [Reference](reference/index.md) section. See the [Immich API documentation](https://api.immich.app/endpoints) for more information.
+This client is **async-only** (see [synchronous usage](integration-guide.md#synchronous-clients)). It exposes API groups as attributes, and endpoints as methods on those groups. Groups and endpoints are documented in the [Reference](reference/index.md) section. See the [Immich API documentation](https://api.immich.app/endpoints) for more information.
 
 ## Setup
 
