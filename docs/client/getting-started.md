@@ -1,4 +1,4 @@
-# Getting Started
+# Client Getting Started
 
 !!! info "Why immichpy?"
     Looking for a stable, ecosystem-aligned API client? Read the [adoption rationale](../overview/why.md).

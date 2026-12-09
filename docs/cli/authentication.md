@@ -1,4 +1,4 @@
-# Authentication
+# CLI Authentication
 
 The CLI supports three ways to provide credentials, applied in this priority order (highest first):
 

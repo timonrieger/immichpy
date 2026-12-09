@@ -1,4 +1,4 @@
-# Getting Started
+# CLI Getting Started
 
 ## Installation
 

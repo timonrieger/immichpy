@@ -76,7 +76,7 @@ run = "uv run zensical serve"
 description = "Run documentation development server"
 
 [tasks.docs-generate-cli]
-run = "uv run typer immichpy/cli/main.py utils docs --name immichpy --output docs/cli/reference.md --title Reference"
+run = "uv run typer immichpy/cli/main.py utils docs --name immichpy --output docs/cli/reference.md --title \"CLI Reference\""
 description = "Generate CLI documentation"
 
 [tasks.ci-gen]

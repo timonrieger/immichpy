@@ -1,4 +1,4 @@
-# Usage Tips
+# CLI Usage Tips
 
 Practical notes on CLI behaviour that isn't obvious from `--help` alone.
 
