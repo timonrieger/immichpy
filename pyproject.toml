@@ -62,7 +62,7 @@ docs = [
     "pymdown-extensions>=11,<12.4",
     "termynal>=0.14.0,<0.15.0",
     "typer>=0.27.2,<0.28.0",
-    "zensical>=0.0.59,<0.0.74",
+    "zensical>=0.1.1,<0.1.7",
 ]
 
 [tool.semantic_release]
