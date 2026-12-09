@@ -7,7 +7,7 @@ license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [{name = "Timon Rieger", email = "contact@timonrieger.de"}]
 version = "10.4.1"
-keywords = ["immich", "client", "api", "cli", "automation", "integrations"]
+keywords = ["immich", "immich-api", "client", "api", "sdk", "cli", "async", "pydantic", "openapi", "automation", "self-hosted", "photos"]
 
 classifiers = [
     "Topic :: Multimedia",
