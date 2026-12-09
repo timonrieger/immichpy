@@ -1,13 +1,13 @@
 [project]
 name = "immichpy"
-description = "The stable, typed Python API layer for Immich automation and integrations."
+description = "Typed Python client and CLI for the Immich API."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [{name = "Timon Rieger", email = "contact@timonrieger.de"}]
 version = "10.4.1"
-keywords = ["immich", "client", "api", "cli", "automation", "integrations"]
+keywords = ["immich", "immich-api", "client", "api", "sdk", "cli", "async", "pydantic", "openapi", "automation", "self-hosted", "photos"]
 
 classifiers = [
     "Topic :: Multimedia",
@@ -40,6 +40,7 @@ cli = [
 immichpy = "immichpy.cli.__main__:main"
 
 [project.urls]
+Documentation = "https://immichpy.timonrieger.de"
 Repository = "https://github.com/timonrieger/immichpy"
 Changelog = "https://github.com/timonrieger/immichpy/releases"
 
@@ -61,7 +62,7 @@ docs = [
     "pymdown-extensions>=11,<12.4",
     "termynal>=0.14.0,<0.15.0",
     "typer>=0.27.2,<0.28.0",
-    "zensical>=0.0.59,<0.0.74",
+    "zensical>=0.1.1,<0.1.7",
 ]
 
 [tool.semantic_release]

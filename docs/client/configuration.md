@@ -1,4 +1,4 @@
-# Configuration
+# Client Configuration
 
 This section covers additional configuration of the client. For most usecases, the default configuration is sufficient and this section can be skipped.
 

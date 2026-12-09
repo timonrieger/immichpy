@@ -1,4 +1,8 @@
-# Getting Started
+---
+description: Install the immichpy CLI with pip or uv, create a profile and run your first commands against an Immich server.
+---
+
+# CLI Getting Started
 
 ## Installation
 
