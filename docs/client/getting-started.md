@@ -1,3 +1,7 @@
+---
+description: Install the async immichpy client with pip or uv and make your first typed call to the Immich API.
+---
+
 # Client Getting Started
 
 !!! info "Why immichpy?"

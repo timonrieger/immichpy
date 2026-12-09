@@ -322,6 +322,8 @@ name = "View on PyPI"
 # ----------------------------------------------------------------------------
 [project.plugins.awesome-nav]
 
+[project.plugins.meta-descriptions]
+
 [project.plugins.redirects.redirect_maps]
 "overview/index.md" = "overview/getting-started.md"
 "cli/index.md" = "cli/getting-started.md"
