@@ -115,6 +115,7 @@ features = [
     # will generate an edit button for the page. This works for common
     # repository hosting services.
     # https://zensical.org/docs/setup/repository/#code-actions
+    "content.action.copy",
     "content.action.edit",
 
     # If you have a repository configured and turn on this feature, Zensical
@@ -323,6 +324,11 @@ name = "View on PyPI"
 [project.plugins.awesome-nav]
 
 [project.plugins.meta-descriptions]
+
+[project.plugins.llmstxt.sections]
+Overview = ["overview/*.md"]
+CLI = ["cli/*.md"]
+Client = ["client/getting-started.md", "client/integration-guide.md", "client/response-types.md", "client/exception-handling.md", "client/configuration.md", "client/reference/index.md", "client/reference/api/*.md"]
 
 [project.plugins.redirects.redirect_maps]
 "overview/index.md" = "overview/getting-started.md"
