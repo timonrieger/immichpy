@@ -52,6 +52,8 @@ immichpy setup
 immichpy server get-about-info
 ```
 
+See the [CLI examples](https://immichpy.timonrieger.de/cli/examples/) for common tasks such as uploading folders, sharing albums and triggering library scans.
+
 ## Documentation
 
 For full documentation, visit [immichpy.timonrieger.de](https://immichpy.timonrieger.de).
