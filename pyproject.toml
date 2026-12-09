@@ -1,6 +1,6 @@
 [project]
 name = "immichpy"
-description = "The stable, typed Python API layer for Immich automation and integrations."
+description = "Typed Python client and CLI for the Immich API."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

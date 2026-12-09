@@ -16,7 +16,7 @@ site_name = "immichpy"
 # meaningful description of the site content for use by search engines.
 #
 # Read more: https://zensical.org/docs/setup/basics/#site_description
-site_description = "The stable, typed Python API layer for Immich automation and integrations."
+site_description = "Typed Python client and CLI for the Immich API."
 
 # The site_author attribute. This is used in the HTML head element.
 #

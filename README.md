@@ -1,5 +1,5 @@
 <h1 align="center">immichpy</h1>
-<h3 align="center">The stable, typed Python API layer for <a href="https://immich.app">Immich</a> automation and integrations.</h3>
+<h3 align="center">Typed Python client and CLI for the <a href="https://immich.app">Immich</a> API.</h3>
 <p align="center">
     <a href="https://pypi.org/project/immichpy" target="_blank">
         <img src="https://img.shields.io/pypi/v/immichpy?color=blue&label=pypi%20package" alt="Package version">
