@@ -45,6 +45,7 @@ from immichpy.client.generated.api.system_metadata_api import SystemMetadataApi
 from immichpy.client.generated.api.tags_api import TagsApi
 from immichpy.client.generated.api.timeline_api import TimelineApi
 from immichpy.client.generated.api.trash_api import TrashApi
+from immichpy.client.generated.api.upload_api import UploadApi
 from immichpy.client.generated.api.users_admin_api import UsersAdminApi
 from immichpy.client.generated.api.views_api import ViewsApi
 from immichpy.client.generated.api.workflows_api import WorkflowsApi
@@ -315,6 +316,12 @@ class AsyncClient:
     See [TrashApi][immichpy.client.generated.api.trash_api.TrashApi] for available methods and [Immich API Documentation](https://api.immich.app/endpoints/trash) for more information.
     """
 
+    upload: UploadApi
+    """Endpoints for resumable uploads, which transfer an asset over one or more requests and can continue after an interruption.
+
+    See [UploadApi][immichpy.client.generated.api.upload_api.UploadApi] for available methods and [Immich API Documentation](https://api.immich.app/endpoints/upload) for more information.
+    """
+
     users_admin: UsersAdminApi
     """Administrative endpoints for managing users, including creating, updating, deleting, and restoring users. Also includes endpoints for resetting passwords and PIN codes.
 
@@ -407,6 +414,7 @@ class AsyncClient:
         self.tags = TagsApi(self.base_client)
         self.timeline = TimelineApi(self.base_client)
         self.trash = TrashApi(self.base_client)
+        self.upload = UploadApi(self.base_client)
         self.users = UsersApiWrapped(self.base_client)
         self.users_admin = UsersAdminApi(self.base_client)
         self.views = ViewsApi(self.base_client)

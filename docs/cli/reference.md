@@ -60,6 +60,7 @@ immichpy [OPTIONS] COMMAND [ARGS]...
 * `tags`: A tag is a user-defined label that can be...
 * `timeline`: Specialized endpoints related to the...
 * `trash`: Endpoints for managing the trash can,...
+* `upload`: Endpoints for resumable uploads, which...
 * `users`: Endpoints for viewing and updating the...
 * `users-admin`: Administrative endpoints for managing...
 * `views`: Endpoints for specialized views, such as...
@@ -7458,6 +7459,167 @@ immichpy trash restore-trash [OPTIONS]
 
 **Options**:
 
+* `--help`: Show this message and exit.
+
+## `immichpy upload`
+
+Endpoints for resumable uploads, which transfer an asset over one or more requests and can continue after an interruption.
+
+<a href="https://api.immich.app/endpoints/upload">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy upload [OPTIONS] COMMAND [ARGS]...
+```
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+**Commands**:
+
+* `cancel-upload`: Cancel an upload
+* `get-upload-options`: Get upload options
+* `get-upload-status`: Get upload status
+* `resume-upload`: Resume an upload
+* `start-upload`: Start an upload
+* `upload-sidecar`: Upload a sidecar
+
+### `immichpy upload cancel-upload`
+
+Cancel an upload
+
+<a href="https://api.immich.app/endpoints/upload/cancelUpload">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy upload cancel-upload [OPTIONS] {id}
+```
+
+**Arguments**:
+
+* `id`: [required]
+
+**Options**:
+
+* `--key <str>`
+* `--slug <str>`
+* `--help`: Show this message and exit.
+
+### `immichpy upload get-upload-options`
+
+Get upload options
+
+<a href="https://api.immich.app/endpoints/upload/getUploadOptions">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy upload get-upload-options [OPTIONS]
+```
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+### `immichpy upload get-upload-status`
+
+Get upload status
+
+<a href="https://api.immich.app/endpoints/upload/getUploadStatus">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy upload get-upload-status [OPTIONS] {id}
+```
+
+**Arguments**:
+
+* `id`: [required]
+
+**Options**:
+
+* `--key <str>`
+* `--slug <str>`
+* `--help`: Show this message and exit.
+
+### `immichpy upload resume-upload`
+
+Resume an upload
+
+<a href="https://api.immich.app/endpoints/upload/resumeUpload">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy upload resume-upload [OPTIONS] {id}
+```
+
+**Arguments**:
+
+* `id`: [required]
+
+**Options**:
+
+* `--body <path>`
+* `--key <str>`
+* `--slug <str>`
+* `--upload-complete <str>`: Structured boolean indicating whether this request completes the file.  [required]
+* `--upload-length <int range>`: [x&gt;=0]
+* `--upload-offset <int range>`: Non-negative byte offset indicating the starting position of the data in the request body within the entire file.  [x&gt;=0; required]
+* `--help`: Show this message and exit.
+
+### `immichpy upload start-upload`
+
+Start an upload
+
+<a href="https://api.immich.app/endpoints/upload/startUpload">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy upload start-upload [OPTIONS]
+```
+
+**Options**:
+
+* `--body <path>`
+* `--key <str>`
+* `--repr-digest <str>`: RFC 9651 structured dictionary containing an `sha` (bytesequence) checksum used to detect duplicate files and validate data integrity.  [required]
+* `--slug <str>`
+* `--upload-complete <str>`: Structured boolean indicating whether this request completes the file.
+* `--upload-draft-interop-version <int range>`: Indicates the draft version of the RUFH protocol implemented by the client. Clients of the final RFC omit it.  [6&lt;=x&lt;=11]
+* `--upload-length <int range>`: [x&gt;=0]
+* `--x-immich-asset-data <str>`: RFC 9651 structured dictionary with the keys of UploadAssetData
+
+Example: original-file-name=&quot;photo.jpg&quot;, file-created-at=&quot;2024-01-01T00:00:00Z&quot;, file-modified-at=&quot;2024-01-01T00:00:00Z&quot;  [required]
+
+* `--help`: Show this message and exit.
+
+### `immichpy upload upload-sidecar`
+
+Upload a sidecar
+
+<a href="https://api.immich.app/endpoints/upload/uploadSidecar">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy upload upload-sidecar [OPTIONS] {id}
+```
+
+**Arguments**:
+
+* `id`: [required]
+
+**Options**:
+
+* `--body <path>`: [required]
+* `--key <str>`
+* `--slug <str>`
 * `--help`: Show this message and exit.
 
 ## `immichpy users`

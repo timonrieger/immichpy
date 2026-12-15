@@ -50,6 +50,7 @@ from immichpy.cli.commands import system_metadata as system_metadata_commands
 from immichpy.cli.commands import tags as tags_commands
 from immichpy.cli.commands import timeline as timeline_commands
 from immichpy.cli.commands import trash as trash_commands
+from immichpy.cli.commands import upload as upload_commands
 from immichpy.cli.commands import users_admin as users_admin_commands
 from immichpy.cli.commands import views as views_commands
 from immichpy.cli.commands import workflows as workflows_commands
@@ -182,6 +183,7 @@ app.add_typer(
 app.add_typer(tags_commands.app, name="tags", rich_help_panel="API commands")
 app.add_typer(timeline_commands.app, name="timeline", rich_help_panel="API commands")
 app.add_typer(trash_commands.app, name="trash", rich_help_panel="API commands")
+app.add_typer(upload_commands.app, name="upload", rich_help_panel="API commands")
 app.add_typer(users_wrapper.app, name="users", rich_help_panel="API commands")
 app.add_typer(
     users_admin_commands.app, name="users-admin", rich_help_panel="API commands"
