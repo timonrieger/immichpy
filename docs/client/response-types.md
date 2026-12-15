@@ -32,6 +32,8 @@ await client.server.get_about_info_with_http_info()  # (1)!
 
 1. See [ServerApi.get_about_info_with_http_info](reference/api/server_api.md#immichpy.client.generated.api.server_api.ServerApi.get_about_info_with_http_info) for more details.
 
+Some endpoints return their data only in headers, such as [resumable uploads](resumable-uploads.md).
+
 ```python
 ApiResponse(
     status_code=200,

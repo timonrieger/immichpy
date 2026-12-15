@@ -319,7 +319,7 @@ class AsyncClient:
     upload: UploadApi
     """Endpoints for resumable uploads, which transfer an asset over one or more requests and can continue after an interruption.
 
-    See [UploadApi][immichpy.client.generated.api.upload_api.UploadApi] for available methods and [Immich API Documentation](https://api.immich.app/endpoints/upload) for more information.
+    See [UploadApi][immichpy.client.generated.api.upload_api.UploadApi] for available methods, [Resumable uploads](../resumable-uploads.md) for the flow and [Immich API Documentation](https://api.immich.app/endpoints/upload) for more information.
     """
 
     users_admin: UsersAdminApi
