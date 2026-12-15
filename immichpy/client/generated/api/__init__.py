@@ -40,6 +40,7 @@ __all__ = [
     "TagsApi",
     "TimelineApi",
     "TrashApi",
+    "UploadApi",
     "UsersApi",
     "UsersAdminApi",
     "ViewsApi",
@@ -95,6 +96,7 @@ if _typing.TYPE_CHECKING:
     from immichpy.client.generated.api.tags_api import TagsApi
     from immichpy.client.generated.api.timeline_api import TimelineApi
     from immichpy.client.generated.api.trash_api import TrashApi
+    from immichpy.client.generated.api.upload_api import UploadApi
     from immichpy.client.generated.api.users_api import UsersApi
     from immichpy.client.generated.api.users_admin_api import UsersAdminApi
     from immichpy.client.generated.api.views_api import ViewsApi
@@ -143,6 +145,7 @@ else:
         "TagsApi": ".tags_api",
         "TimelineApi": ".timeline_api",
         "TrashApi": ".trash_api",
+        "UploadApi": ".upload_api",
         "UsersApi": ".users_api",
         "UsersAdminApi": ".users_admin_api",
         "ViewsApi": ".views_api",

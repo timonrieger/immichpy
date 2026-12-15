@@ -1586,12 +1586,15 @@ immichpy auth change-pin-code [OPTIONS]
 
 **Options**:
 
-* `--new-pin-code <str>`: New PIN code (4-6 digits)  [required]
+* `--new-pin-code <str>`: New PIN code (6 digits)
+
+Example: 123456  [required]
+
 * `--password <str>`: User password (required if PIN code is not provided)
 
 Example: password
 
-* `--pin-code <str>`: New PIN code (4-6 digits)
+* `--pin-code <str>`: New PIN code (6 digits)
 
 Example: 123456
 
@@ -1793,7 +1796,7 @@ immichpy auth reset-pin-code [OPTIONS]
 
 Example: password
 
-* `--pin-code <str>`: New PIN code (4-6 digits)
+* `--pin-code <str>`: New PIN code (6 digits)
 
 Example: 123456
 
@@ -1813,7 +1816,7 @@ immichpy auth setup-pin-code [OPTIONS]
 
 **Options**:
 
-* `--pin-code <str>`: PIN code (4-6 digits)
+* `--pin-code <str>`: PIN code (6 digits)
 
 Example: 123456  [required]
 
@@ -1901,7 +1904,7 @@ immichpy auth unlock-auth-session [OPTIONS]
 
 Example: password
 
-* `--pin-code <str>`: New PIN code (4-6 digits)
+* `--pin-code <str>`: New PIN code (6 digits)
 
 Example: 123456
 
@@ -2364,6 +2367,7 @@ immichpy config-admin update-admin-config [OPTIONS]
 * `--nightly-tasks-database-cleanup`: Database cleanup  [required]
 * `--nightly-tasks-generate-memories`: Generate memories  [required]
 * `--nightly-tasks-missing-thumbnails`: Missing thumbnails  [required]
+* `--nightly-tasks-remove-stale-uploads`: Remove stale uploads  [required]
 * `--nightly-tasks-start-time <str>`: Start time (HH:MM)  [required]
 * `--nightly-tasks-sync-quota-usage`: Sync quota usage  [required]
 * `--notifications-apprise-config-id <str>`: Apprise configuration ID the username and password belong to  [required]
@@ -2420,8 +2424,13 @@ immichpy config-admin update-admin-config [OPTIONS]
 * `--theme-custom-css <str>`: Custom CSS for theming  [required]
 * `--trash-days <int range>`: Days  [0&lt;=x&lt;=9007199254740991; required]
 * `--trash-enabled`: Enabled  [required]
+* `--upload-max-age <int range>`: Lifetime of an incomplete upload in seconds  [1&lt;=x&lt;=9007199254740991; required]
+* `--upload-max-append-size <int range>`: Maximum content size of a single upload request in bytes  [1&lt;=x&lt;=9007199254740991; required]
+* `--upload-max-size <int range>`: Maximum upload size in bytes  [1&lt;=x&lt;=9007199254740991; required]
+* `--upload-min-append-size <int range>`: Minimum content size of a single upload request in bytes  [0&lt;=x&lt;=9007199254740991; required]
+* `--upload-min-size <int range>`: Minimum size in bytes of an upload that is not sent in one request  [1&lt;=x&lt;=9007199254740991; required]
 * `--user-delete-delay <int range>`: Delete delay  [1&lt;=x&lt;=9007199254740991; required]
-* `--unset <oauth-default-storage-quota|passkey-domain>`: Set a field to null, repeat for several
+* `--unset <oauth-default-storage-quota|passkey-domain|upload-max-append-size|upload-max-size|upload-min-append-size>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ## `immichpy config-public`
@@ -6890,6 +6899,7 @@ immichpy system-config update-config [OPTIONS]
 * `--nightly-tasks-database-cleanup`: Database cleanup  [required]
 * `--nightly-tasks-generate-memories`: Generate memories  [required]
 * `--nightly-tasks-missing-thumbnails`: Missing thumbnails  [required]
+* `--nightly-tasks-remove-stale-uploads`: Remove stale uploads  [required]
 * `--nightly-tasks-start-time <str>`: Start time (HH:MM)  [required]
 * `--nightly-tasks-sync-quota-usage`: Sync quota usage  [required]
 * `--notifications-apprise-config-id <str>`: Apprise configuration ID the username and password belong to  [required]
@@ -6946,8 +6956,13 @@ immichpy system-config update-config [OPTIONS]
 * `--theme-custom-css <str>`: Custom CSS for theming  [required]
 * `--trash-days <int range>`: Days  [0&lt;=x&lt;=9007199254740991; required]
 * `--trash-enabled`: Enabled  [required]
+* `--upload-max-age <int range>`: Lifetime of an incomplete upload in seconds  [1&lt;=x&lt;=9007199254740991; required]
+* `--upload-max-append-size <int range>`: Maximum content size of a single upload request in bytes  [1&lt;=x&lt;=9007199254740991; required]
+* `--upload-max-size <int range>`: Maximum upload size in bytes  [1&lt;=x&lt;=9007199254740991; required]
+* `--upload-min-append-size <int range>`: Minimum content size of a single upload request in bytes  [0&lt;=x&lt;=9007199254740991; required]
+* `--upload-min-size <int range>`: Minimum size in bytes of an upload that is not sent in one request  [1&lt;=x&lt;=9007199254740991; required]
 * `--user-delete-delay <int range>`: Delete delay  [1&lt;=x&lt;=9007199254740991; required]
-* `--unset <oauth-default-storage-quota|passkey-domain>`: Set a field to null, repeat for several
+* `--unset <oauth-default-storage-quota|passkey-domain|upload-max-append-size|upload-max-size|upload-min-append-size>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ## `immichpy system-metadata`

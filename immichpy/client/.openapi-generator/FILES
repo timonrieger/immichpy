@@ -39,6 +39,7 @@ generated/api/system_metadata_api.py
 generated/api/tags_api.py
 generated/api/timeline_api.py
 generated/api/trash_api.py
+generated/api/upload_api.py
 generated/api/users_admin_api.py
 generated/api/users_api.py
 generated/api/views_api.py
@@ -96,6 +97,7 @@ generated/models/admin_config_template_emails_dto.py
 generated/models/admin_config_templates_dto.py
 generated/models/admin_config_theme_dto.py
 generated/models/admin_config_trash_dto.py
+generated/models/admin_config_upload_dto.py
 generated/models/admin_config_user_dto.py
 generated/models/admin_onboarding_update_dto.py
 generated/models/album_response_dto.py
@@ -339,12 +341,9 @@ generated/models/release_event_v1.py
 generated/models/release_type.py
 generated/models/reverse_geocoding_state_response_dto.py
 generated/models/rotate_parameters.py
-generated/models/search_album_response_dto.py
 generated/models/search_asset_response_dto.py
 generated/models/search_explore_item.py
 generated/models/search_explore_response_dto.py
-generated/models/search_facet_count_response_dto.py
-generated/models/search_facet_response_dto.py
 generated/models/search_filter.py
 generated/models/search_filter_branch.py
 generated/models/search_order.py
@@ -462,6 +461,7 @@ generated/models/update_album_dto.py
 generated/models/update_album_user_dto.py
 generated/models/update_asset_dto.py
 generated/models/update_library_dto.py
+generated/models/upload_asset_data.py
 generated/models/usage_by_user_dto.py
 generated/models/user_admin_create_dto.py
 generated/models/user_admin_delete_dto.py
@@ -501,6 +501,10 @@ generated/models/validate_access_token_response_dto.py
 generated/models/validate_library_dto.py
 generated/models/validate_library_import_path_response_dto.py
 generated/models/validate_library_response_dto.py
+generated/models/validation_error_response_dto.py
+generated/models/validation_format.py
+generated/models/validation_issue_code.py
+generated/models/validation_issue_dto.py
 generated/models/version_check_state_response_dto.py
 generated/models/video_codec.py
 generated/models/video_container.py

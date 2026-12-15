@@ -74,7 +74,11 @@ Example: password""",
 def change_pin_code(
     ctx: typer.Context,
     new_pin_code: str = typer.Option(
-        ..., "--new-pin-code", help=r"""New PIN code (4-6 digits)"""
+        ...,
+        "--new-pin-code",
+        help=r"""New PIN code (6 digits)
+
+Example: 123456""",
     ),
     password: str | None = typer.Option(
         None,
@@ -86,7 +90,7 @@ Example: password""",
     pin_code: str | None = typer.Option(
         None,
         "--pin-code",
-        help=r"""New PIN code (4-6 digits)
+        help=r"""New PIN code (6 digits)
 
 Example: 123456""",
     ),
@@ -335,7 +339,7 @@ Example: password""",
     pin_code: str | None = typer.Option(
         None,
         "--pin-code",
-        help=r"""New PIN code (4-6 digits)
+        help=r"""New PIN code (6 digits)
 
 Example: 123456""",
     ),
@@ -363,7 +367,7 @@ def setup_pin_code(
     pin_code: str = typer.Option(
         ...,
         "--pin-code",
-        help=r"""PIN code (4-6 digits)
+        help=r"""PIN code (6 digits)
 
 Example: 123456""",
     ),
@@ -490,7 +494,7 @@ Example: password""",
     pin_code: str | None = typer.Option(
         None,
         "--pin-code",
-        help=r"""New PIN code (4-6 digits)
+        help=r"""New PIN code (6 digits)
 
 Example: 123456""",
     ),
