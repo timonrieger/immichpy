@@ -83,6 +83,9 @@ def get_storage_template_options(
 class UpdateConfigUnset(StrEnum):
     OAUTH_DEFAULT_STORAGE_QUOTA = "oauth-default-storage-quota"
     PASSKEY_DOMAIN = "passkey-domain"
+    UPLOAD_MAX_APPEND_SIZE = "upload-max-append-size"
+    UPLOAD_MAX_SIZE = "upload-max-size"
+    UPLOAD_MIN_APPEND_SIZE = "upload-min-append-size"
 
 
 @app.command("update-config", deprecated=True, rich_help_panel="API commands")
@@ -507,6 +510,9 @@ def update_config(
     nightly_tasks_missing_thumbnails: bool = typer.Option(
         ..., "--nightly-tasks-missing-thumbnails", help=r"""Missing thumbnails"""
     ),
+    nightly_tasks_remove_stale_uploads: bool = typer.Option(
+        ..., "--nightly-tasks-remove-stale-uploads", help=r"""Remove stale uploads"""
+    ),
     nightly_tasks_start_time: str = typer.Option(
         ..., "--nightly-tasks-start-time", help=r"""Start time (HH:MM)"""
     ),
@@ -701,6 +707,41 @@ def update_config(
         ..., "--trash-days", help=r"""Days""", min=0, max=9007199254740991
     ),
     trash_enabled: bool = typer.Option(..., "--trash-enabled", help=r"""Enabled"""),
+    upload_max_age: int = typer.Option(
+        ...,
+        "--upload-max-age",
+        help=r"""Lifetime of an incomplete upload in seconds""",
+        min=1,
+        max=9007199254740991,
+    ),
+    upload_max_append_size: int = typer.Option(
+        ...,
+        "--upload-max-append-size",
+        help=r"""Maximum content size of a single upload request in bytes""",
+        min=1,
+        max=9007199254740991,
+    ),
+    upload_max_size: int = typer.Option(
+        ...,
+        "--upload-max-size",
+        help=r"""Maximum upload size in bytes""",
+        min=1,
+        max=9007199254740991,
+    ),
+    upload_min_append_size: int = typer.Option(
+        ...,
+        "--upload-min-append-size",
+        help=r"""Minimum content size of a single upload request in bytes""",
+        min=0,
+        max=9007199254740991,
+    ),
+    upload_min_size: int = typer.Option(
+        ...,
+        "--upload-min-size",
+        help=r"""Minimum size in bytes of an upload that is not sent in one request""",
+        min=1,
+        max=9007199254740991,
+    ),
     user_delete_delay: int = typer.Option(
         ...,
         "--user-delete-delay",
@@ -990,6 +1031,11 @@ def update_config(
         ["nightlyTasks", "missingThumbnails"],
         nightly_tasks_missing_thumbnails,
     )
+    set_nested(
+        json_data,
+        ["nightlyTasks", "removeStaleUploads"],
+        nightly_tasks_remove_stale_uploads,
+    )
     set_nested(json_data, ["nightlyTasks", "startTime"], nightly_tasks_start_time)
     set_nested(
         json_data, ["nightlyTasks", "syncQuotaUsage"], nightly_tasks_sync_quota_usage
@@ -1127,6 +1173,11 @@ def update_config(
     set_nested(json_data, ["theme", "customCss"], theme_custom_css)
     set_nested(json_data, ["trash", "days"], trash_days)
     set_nested(json_data, ["trash", "enabled"], trash_enabled)
+    set_nested(json_data, ["upload", "maxAge"], upload_max_age)
+    set_nested(json_data, ["upload", "maxAppendSize"], upload_max_append_size)
+    set_nested(json_data, ["upload", "maxSize"], upload_max_size)
+    set_nested(json_data, ["upload", "minAppendSize"], upload_min_append_size)
+    set_nested(json_data, ["upload", "minSize"], upload_min_size)
     set_nested(json_data, ["user", "deleteDelay"], user_delete_delay)
     for field in unset:
         set_nested(
@@ -1134,6 +1185,9 @@ def update_config(
             {
                 "oauth-default-storage-quota": ["oauth", "defaultStorageQuota"],
                 "passkey-domain": ["passkey", "domain"],
+                "upload-max-append-size": ["upload", "maxAppendSize"],
+                "upload-max-size": ["upload", "maxSize"],
+                "upload-min-append-size": ["upload", "minAppendSize"],
             }[field.value],
             None,
         )
