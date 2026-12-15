@@ -64,8 +64,8 @@ def openapi_url(ref: str) -> str:
     )
 
 
-# `re` cannot compile the unicode email pattern, and the uuid/date patterns only
-# repeat the field's type (stricter: v4-only UUIDs). Drop them, server validates anyways.
+# The uuid/date patterns only repeat the field's type (stricter: v4-only UUIDs), and
+# `re` cannot compile unicode property escapes (`\p{L}` in emails). Drop them, server validates anyways.
 PATTERN_FREE_FORMATS = {"email", "uuid", "date-time", "date"}
 
 
@@ -73,7 +73,7 @@ def drop_format_patterns(schema: dict[str, object]) -> dict[str, object]:
     if (
         isinstance(schema.get("format"), str)
         and schema["format"] in PATTERN_FREE_FORMATS
-    ):
+    ) or (isinstance(schema.get("pattern"), str) and "\\p{" in schema["pattern"]):
         schema.pop("pattern", None)
     return schema
 
@@ -114,8 +114,8 @@ def rewrite_imports_in_tree(root: Path) -> int:
       from generated...  -> from immichpy.client.generated...
       import generated... -> import immichpy.client.generated...
 
-    Also make enums accept unknown values, and let anyOf/oneOf wrappers validate
-    and dump raw values.
+    Also make enums accept unknown values, let anyOf/oneOf wrappers validate
+    and dump raw values, and send integer headers as strings.
     """
     replacements: list[tuple[str, str]] = [
         ("from generated.", "from immichpy.client.generated."),
@@ -128,6 +128,11 @@ def rewrite_imports_in_tree(root: Path) -> int:
             "return cls(json.loads(json_str))\n" + ENUM_MISSING_METHOD,
         ),
         ("    def __init__(self, *args, **kwargs) -> None:", WRAPPER_RAW_METHODS),
+        # aiohttp only sends string header values; booleans are lowered later on
+        (
+            "        headers[name] = value\n",
+            "        headers[name] = str(value) if type(value) is int else value\n",
+        ),
         *(
             (line, line + "from pydantic import model_serializer, model_validator\n")
             for line in (

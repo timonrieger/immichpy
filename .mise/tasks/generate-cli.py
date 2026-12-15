@@ -28,9 +28,10 @@ from pydantic import AfterValidator, BaseModel
 
 def python_triple_quoted_str(value: str) -> str:
     """Return a Python triple-quoted string literal for generated source code."""
-    # Avoid accidental termination of the literal.
-    safe = value.replace('"""', '\\"""')
-    return f'"""{safe}"""'
+    # Avoid accidental termination of the literal, also by a value ending in a quote.
+    quote = "'''" if value.endswith('"') else '"""'
+    safe = value.replace(quote, "\\" + quote)
+    return f"{quote}{safe}{quote}"
 
 
 PythonType = (
@@ -324,7 +325,22 @@ def get_request_body_info(
 
     request_body = operation["requestBody"]
     media_type = _get_media_type(operation)
-    ref: str = request_body["content"][media_type]["schema"]["$ref"]
+    schema = request_body["content"][media_type]["schema"]
+    if "$ref" not in schema:
+        # Raw binary body (e.g. application/partial-upload): one file option passed as `body`
+        return [
+            RequestParam(
+                oaschema=schema,
+                location="body",
+                type=python_type_from_schema(schema, spec),
+                required=request_body.get("required", False),
+                name="body",
+                description="",
+                operation_id=operation["operationId"],
+                body_path=["body"],
+            )
+        ]
+    ref: str = schema["$ref"]
     model_name: str = ref.split("/")[-1]
     resolved_schema = resolve_schema_ref(spec, ref)
     flattened = flatten_schema(resolved_schema, spec)
@@ -604,7 +620,7 @@ def generate_command_function(
                         f"    {model_instance} = {param.model_name}.model_validate(json_data)"
                     )
                     lines.append(f"    kwargs['{model_instance}'] = {model_instance}")
-                elif media_type in (
+                elif param.model_name is None or media_type in (
                     "multipart/form-data",
                     "application/x-www-form-urlencoded",
                 ):
@@ -705,7 +721,14 @@ def main() -> None:
 
     for path, path_item in spec.get("paths").items():
         for method, operation in path_item.items():
-            if method.lower() not in ["get", "post", "put", "patch", "delete"]:
+            if method.lower() not in [
+                "get",
+                "post",
+                "put",
+                "patch",
+                "delete",
+                "options",
+            ]:
                 continue
 
             # Group by first tag
