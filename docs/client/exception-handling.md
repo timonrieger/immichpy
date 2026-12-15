@@ -97,6 +97,35 @@ async def validate_api_key(base_url: str, api_key: str) -> str:
             raise ValueError("Invalid Immich API key or no access to the API.") from e
 ```
 
+### Validation errors (400)
+
+When a request fails validation, the body of [BadRequestException](reference/exceptions.md#immichpy.client.generated.exceptions.BadRequestException) is a [ValidationErrorResponseDto](reference/models/validation_error_response_dto.md) with one issue per invalid field. Other 400 responses have no `errors`, so check for it first:
+
+```python
+import json
+
+from immichpy import (
+    AsyncClient,
+    BadRequestException,
+    CreateAlbumDto,
+    ValidationErrorResponseDto,
+)
+
+
+async def create_album(client: AsyncClient, album_name: str) -> str:
+    try:
+        new_album = await client.albums.create_album(
+            create_album_dto=CreateAlbumDto(albumName=album_name),
+        )
+        return str(new_album.id)
+    except BadRequestException as e:
+        body = json.loads(e.body)
+        if "errors" in body:
+            for issue in ValidationErrorResponseDto.model_validate(body).errors:
+                print(".".join(issue.path), issue.code.value, issue.message)
+        raise
+```
+
 ### Conflict or unprocessable (409, 422)
 
 When creating a resource that might already exist (e.g. album by name), catch [ConflictException](reference/exceptions.md#immichpy.client.generated.exceptions.ConflictException) (409) and [UnprocessableEntityException](reference/exceptions.md#immichpy.client.generated.exceptions.UnprocessableEntityException) (422) to raise a clear error message.
