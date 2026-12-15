@@ -109,7 +109,7 @@ class AsyncClient:
     assets: AssetsApiWrapped
     """An asset is an image or video that has been uploaded to Immich.
 
-    See [AssetsApiWrapped][immichpy.client.wrapper.assets_api_wrapped.AssetsApiWrapped] for available methods and [Immich API Documentation](https://api.immich.app/endpoints/assets) for more information.
+    See [AssetsApiWrapped][immichpy.client.wrapper.assets_api_wrapped.AssetsApiWrapped] for available methods and [Immich API Documentation](https://api.immich.app/endpoints/assets) for more information. For chunked uploads of large files, see [Resumable uploads](../resumable-uploads.md).
     """
 
     auth: AuthenticationApi
