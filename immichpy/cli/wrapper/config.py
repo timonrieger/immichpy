@@ -1,6 +1,6 @@
 import typer
 
-from immichpy.cli.config_file import ConfigFile
+from immichpy.cli.config_file import ConfigFile, ConfigKeyError
 from immichpy.cli.utils import mask, print_
 
 
@@ -38,7 +38,11 @@ def set(
     ),
 ) -> None:  # pragma: no cover
     """Set a value in the config file."""
-    ConfigFile().set(key, value)
+    try:
+        ConfigFile().set(key, value)
+    except ConfigKeyError as e:
+        print_(str(e), type="error")
+        raise typer.Exit(code=1)
     print_(f"Successfully set '{key}'!", type="success")
 
 
@@ -53,7 +57,11 @@ def get(
     ),
 ) -> None:  # pragma: no cover
     """Get a value from the config file. Secrets are redacted by default."""
-    value = _require_config().get(key)
+    try:
+        value = _require_config().get(key)
+    except ConfigKeyError as e:
+        print_(str(e), type="error", ctx=ctx)
+        raise typer.Exit(code=1)
     if not show_secrets:
         value = mask(value, key=key)
     print_(message=value, type="text", ctx=ctx)

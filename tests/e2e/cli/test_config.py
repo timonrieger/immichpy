@@ -58,6 +58,21 @@ class TestConfigSet:
         config_data = rtoml.load(mock_config_path)
         assert config_data["key"] == "new-value"
 
+    def test_set_through_value(
+        self, runner_without_auth: CliRunner, mock_config_path: Path
+    ):
+        """Test that setting below a non-table prints an error."""
+        mock_config_path.parent.mkdir(parents=True, exist_ok=True)
+        mock_config_path.write_text('key = "value"')
+
+        result = runner_without_auth.invoke(
+            config_commands.app,
+            ["set", "key.sub", "--value", "x"],
+        )
+
+        assert result.exit_code == 1
+        assert "'key' is not a table" in result.stdout
+
 
 class TestConfigGet:
     def test_get_simple_key(
@@ -145,6 +160,22 @@ class TestConfigGet:
 
         assert result.exit_code == 1
         assert "Config file does not exist" in result.stdout
+
+    def test_get_missing_profile(
+        self, runner_without_auth: CliRunner, mock_config_path: Path
+    ):
+        """Test that a missing nested key prints an error instead of a traceback."""
+        mock_config_path.parent.mkdir(parents=True, exist_ok=True)
+        mock_config_path.write_text('[profiles.work]\nbase_url = "x"')
+
+        result = runner_without_auth.invoke(
+            config_commands.app,
+            ["get", "profiles.default"],
+        )
+
+        assert result.exit_code == 1
+        assert result.exception is None or isinstance(result.exception, SystemExit)
+        assert "no 'default' under 'profiles'" in result.stdout
 
 
 class TestConfigReset:
