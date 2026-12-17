@@ -344,3 +344,20 @@ class TestPrint:
         ctx.obj = None
         print_('{"key": "value"}', type="json", ctx=ctx)
         mock_print_json.assert_called_once_with('{"key": "value"}')
+
+    @pytest.mark.parametrize(
+        ("message", "expected"),
+        [
+            ('{"a": 1, "b": null, "c": {"d": "x"}}', 'a = 1\n\n[c]\nd = "x"'),
+            ('[{"a": 1}, {"a": 2}]', "[[items]]\na = 1\n\n[[items]]\na = 2"),
+            ('"value"', "value"),
+            ("not json", "not json"),
+        ],
+    )
+    @patch("builtins.print")
+    def test_print_toml(self, mock_print: Mock, message: str, expected: str) -> None:
+        """Test print_ with json type in toml format."""
+        ctx = Mock(spec=typer.Context)
+        ctx.obj = {"format": "toml"}
+        print_(message, type="json", ctx=ctx)
+        mock_print.assert_called_once_with(expected)

@@ -212,6 +212,21 @@ def _print_dict_table(data: dict[str, Any]) -> None:  # pragma: no cover
     print_rich(table)
 
 
+def _to_toml(data: Any) -> str:
+    """
+    Render JSON data as TOML. TOML has no null, so ``None`` values are omitted.
+
+    :param data: The decoded JSON data
+    :return: TOML for a dict, an ``[[items]]`` array of tables for a list,
+        and the plain value for anything else
+    """
+    if isinstance(data, list):
+        data = {"items": data}
+    if isinstance(data, dict):
+        return rtoml.dumps(data, none_value=None).rstrip()
+    return str(data)
+
+
 def print_(
     message: str,
     *,
@@ -242,6 +257,11 @@ def print_(
                     except json.JSONDecodeError:
                         print(message)
                     print_("The 'table' format is experimental.", type="warning")
+                case "toml":
+                    try:
+                        print(_to_toml(json.loads(message)))
+                    except json.JSONDecodeError:
+                        print(message)
         case "text":
             print(message)
         case "info":
