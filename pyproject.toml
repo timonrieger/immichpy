@@ -6,7 +6,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [{name = "Timon Rieger", email = "contact@timonrieger.de"}]
-version = "10.4.2"
+version = "10.5.0"
 keywords = ["immich", "immich-api", "client", "api", "sdk", "cli", "async", "pydantic", "openapi", "automation", "self-hosted", "photos"]
 
 classifiers = [

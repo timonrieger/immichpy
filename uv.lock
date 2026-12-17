@@ -516,7 +516,7 @@ wheels = [
 
 [[package]]
 name = "immichpy"
-version = "10.4.2"
+version = "10.5.0"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },
