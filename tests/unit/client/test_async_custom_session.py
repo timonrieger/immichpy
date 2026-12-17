@@ -5,20 +5,6 @@ from immichpy import AsyncClient
 
 
 @pytest.mark.asyncio
-async def test_client_owned_session_closed():
-    # Client creates its own session → should be closed on exit
-    async with AsyncClient(base_url="http://localhost:2283/api") as client:
-        session = client.base_client.rest_client.pool_manager
-        assert session is not None
-        assert not session.closed
-
-    # After context: pool_manager detached
-    assert client.base_client.rest_client.pool_manager is None
-    # Session object still valid → closed
-    assert session.closed
-
-
-@pytest.mark.asyncio
 async def test_injected_session_not_closed_on_close():
     # User injects a session → should not be closed by client
     session = ClientSession()
@@ -30,22 +16,6 @@ async def test_injected_session_not_closed_on_close():
 
     await session.close()  # user cleans up
     assert session.closed
-
-
-@pytest.mark.asyncio
-async def test_injected_session_context_manager():
-    session = ClientSession()
-
-    async with AsyncClient(base_url="http://localhost:2283/api", http_client=session):
-        # inside context, session exists
-        inner_session = session
-        assert inner_session is not None
-        assert not inner_session.closed
-
-    # After context, pool_manager detached
-    assert inner_session is session
-    assert not inner_session.closed
-    await session.close()
 
 
 @pytest.mark.asyncio

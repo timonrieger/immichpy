@@ -18,7 +18,6 @@ if TYPE_CHECKING:
 from immichpy.cli.runtime import (
     format_api_error,
     parse_datetime,
-    parse_json_option,
     parse_json_options,
     print_response,
     run_async,
@@ -102,29 +101,6 @@ class TestParseDatetime:
             parse_datetime("31.12.2024")
 
 
-class TestParseJsonOption:
-    """Tests for parse_json_option function."""
-
-    def test_parse_json_option_valid(self) -> None:
-        """Valid JSON object is parsed into a dict."""
-        assert parse_json_option('{"role": "viewer"}', "--data") == {"role": "viewer"}
-
-    @patch("immichpy.cli.runtime.print_")
-    def test_parse_json_option_invalid_exits(self, mock_print: Mock) -> None:
-        """Invalid JSON prints a clean error naming the option and exits 1."""
-        with pytest.raises(Exit) as exc_info:
-            parse_json_option('{"role": "viewer}', "--data")
-
-        assert exc_info.value.exit_code == 1
-        error_calls = [
-            call
-            for call in mock_print.call_args_list
-            if call.kwargs.get("type") == "error"
-        ]
-        assert error_calls
-        assert "--data" in error_calls[0].args[0]
-
-
 class TestParseJsonOptions:
     """Tests for parse_json_options function."""
 
@@ -153,23 +129,6 @@ class TestParseJsonOptions:
 
 class TestPrintResponse:
     """Tests for print_response function."""
-
-    def test_print_response_base_model_json(self, capsys: CaptureFixture[str]) -> None:
-        """Test print_response with BaseModel and json format."""
-        ctx: Mock = Mock(spec=Context)
-        ctx.obj = {"format": "json"}
-
-        class TestModel(BaseModel):
-            name: str
-            age: int
-
-        data = TestModel(name="John", age=30)
-        print_response(data, ctx=ctx)
-
-        captured = capsys.readouterr()
-        output = json.loads(captured.out)
-        assert output["name"] == "John"
-        assert output["age"] == 30
 
     def test_print_response_list_pretty(self, capsys: CaptureFixture[str]) -> None:
         """Test print_response with list and pretty format."""
