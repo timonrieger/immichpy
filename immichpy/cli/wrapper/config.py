@@ -1,6 +1,7 @@
 import typer
 
 from immichpy.cli.config_file import ConfigFile, ConfigKeyError
+from immichpy.cli.runtime import print_response
 from immichpy.cli.utils import mask, print_
 
 
@@ -64,7 +65,7 @@ def get(
         raise typer.Exit(code=1)
     if not show_secrets:
         value = mask(value, key=key)
-    print_(message=value, type="text", ctx=ctx)
+    print_response(value, ctx)
 
 
 @app.command("reset")

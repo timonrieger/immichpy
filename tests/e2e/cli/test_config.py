@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import rtoml
@@ -176,6 +177,25 @@ class TestConfigGet:
         assert result.exit_code == 1
         assert result.exception is None or isinstance(result.exception, SystemExit)
         assert "no 'default' under 'profiles'" in result.stdout
+
+    def test_get_table_as_json(
+        self, runner_without_auth: CliRunner, mock_config_path: Path
+    ):
+        """Test that a table prints as JSON with secrets masked."""
+        mock_config_path.parent.mkdir(parents=True, exist_ok=True)
+        mock_config_path.write_text(
+            '[profiles.work]\nbase_url = "x"\napi_key = "secret-key-123"'
+        )
+
+        result = runner_without_auth.invoke(
+            config_commands.app,
+            ["get", "profiles"],
+        )
+
+        assert result.exit_code == 0
+        assert json.loads(result.stdout) == {
+            "work": {"base_url": "x", "api_key": "sec********123"}
+        }
 
 
 class TestConfigReset:
