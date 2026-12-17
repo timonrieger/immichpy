@@ -8,95 +8,10 @@ from immichpy.cli.types import ClientConfig
 from immichpy.cli.utils import (
     _is_secret_key,
     _redact_secret,
-    check_config,
-    get_path,
-    load_config,
     mask,
     print_,
     resolve_client_config,
-    set_path,
-    write_config,
 )
-
-
-class TestSetPath:
-    def test_set_path_single_level(self):
-        """Test setting a single-level path."""
-        data = {}
-        set_path(data, "name", "John")
-        assert data == {"name": "John"}
-
-    def test_set_path_nested(self):
-        """Test setting a nested path."""
-        data = {}
-        set_path(data, "user.name", "John")
-        assert data == {"user": {"name": "John"}}
-
-    def test_set_path_overwrite_existing(self):
-        """Test overwriting an existing value."""
-        data = {"user": {"name": "John"}}
-        set_path(data, "user.name", "Jane")
-        assert data == {"user": {"name": "Jane"}}
-
-
-class TestGetPath:
-    def test_get_path_nested(self):
-        """Test getting a nested path."""
-        data = {"user": {"name": "John"}}
-        assert get_path(data, "user.name") == "John"
-
-    def test_get_path_key_error(self):
-        """Test that KeyError is raised for missing keys."""
-        data = {"user": {"name": "John"}}
-        with pytest.raises(KeyError):
-            get_path(data, "user.age")
-
-
-class TestLoadConfig:
-    def test_load_config_does_not_create_file(self, mock_config_path: Path):
-        """Test load_config does not create file if it doesn't exist."""
-        result = load_config()
-        assert not mock_config_path.exists()
-        assert result == {}
-
-    def test_load_config_existing_file(self, mock_config_path: Path):
-        """Test load_config on existing file."""
-        mock_config_path.parent.mkdir(parents=True, exist_ok=True)
-        mock_config_path.write_text('key = "value"')
-        result = load_config()
-        assert result == {"key": "value"}
-
-    def test_load_config_file_not_exists(self, mock_config_path: Path):
-        """Test load_config when file doesn't exist."""
-        result = load_config()
-        assert result == {}
-
-
-class TestWriteConfig:
-    def test_write_config_creates_file_and_sets_permissions(
-        self, mock_config_path: Path
-    ):
-        """Test that write_config creates the file and sets permissions."""
-        mock_config_path.parent.mkdir(parents=True, exist_ok=True)
-        write_config({"key": "value"})
-        assert mock_config_path.exists()
-        assert mock_config_path.read_text() == 'key = "value"\n'
-        assert oct(mock_config_path.stat().st_mode)[-3:] == "600"
-
-
-class TestCheckConfig:
-    def test_check_config_file_exists(self, mock_config_path: Path):
-        """Test check_config when file exists."""
-        mock_config_path.parent.mkdir(parents=True, exist_ok=True)
-        mock_config_path.touch()
-        result = check_config()
-        assert result is None
-
-    def test_check_config_file_not_exists(self, mock_config_path: Path):
-        """Test check_config when file doesn't exist."""
-        with pytest.raises(typer.Exit) as exc_info:
-            check_config()
-        assert exc_info.value.exit_code == 1
 
 
 class TestGetClientConfig:

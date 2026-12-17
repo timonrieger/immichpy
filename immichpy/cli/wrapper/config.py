@@ -1,15 +1,25 @@
 import typer
 
-from immichpy.cli.consts import CONFIG_FILE
-from immichpy.cli.utils import (
-    check_config,
-    get_path,
-    load_config,
-    mask,
-    print_,
-    set_path,
-    write_config,
-)
+from immichpy.cli.config_file import ConfigFile
+from immichpy.cli.utils import mask, print_
+
+
+def _require_config() -> ConfigFile:
+    """
+    Get the config file, exiting if it does not exist.
+
+    :raises typer.Exit: If the config file does not exist
+    :return: The config file
+    """
+    config = ConfigFile()
+    if not config.path.exists():
+        print_(
+            "Config file does not exist. Run [bold]immichpy setup[/bold] to create it.",
+            type="error",
+        )
+        raise typer.Exit(code=1)
+    return config
+
 
 app = typer.Typer(
     help="""Configure the CLI with server details, profiles, and request settings."""
@@ -28,9 +38,7 @@ def set(
     ),
 ) -> None:  # pragma: no cover
     """Set a value in the config file."""
-    data = load_config()
-    set_path(data, key, value)
-    write_config(data)
+    ConfigFile().set(key, value)
     print_(f"Successfully set '{key}'!", type="success")
 
 
@@ -45,9 +53,7 @@ def get(
     ),
 ) -> None:  # pragma: no cover
     """Get a value from the config file. Secrets are redacted by default."""
-    check_config()
-    data = load_config()
-    value = get_path(data, key)
+    value = _require_config().get(key)
     if not show_secrets:
         value = mask(value, key=key)
     print_(message=value, type="text", ctx=ctx)
@@ -65,13 +71,11 @@ def reset(
     ),
 ) -> None:  # pragma: no cover
     """Reset the configuration by deleting the config file."""
-    check_config()
-    CONFIG_FILE.unlink()
+    _require_config().delete()
     print_("Config file removed", type="success", ctx=ctx)
 
 
 @app.command("open")
 def open() -> None:  # pragma: no cover
     """Open the config file in the default editor."""
-    check_config()
-    typer.launch(str(CONFIG_FILE), locate=True)
+    typer.launch(str(_require_config().path), locate=True)

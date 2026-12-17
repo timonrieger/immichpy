@@ -7,102 +7,33 @@ from rich import print as print_rich
 from rich import print_json
 from rich.table import Table
 
-from immichpy.cli.consts import CONFIG_FILE, DEFAULT_FORMAT, SECRET_KEYS
+from immichpy.cli.config_file import ConfigFile, ConfigKeyError
+from immichpy.cli.consts import DEFAULT_FORMAT, SECRET_KEYS
 from immichpy.cli.types import ClientConfig, FormatMode, PrintType
-
-
-def set_path(data: dict[str, Any], path: str, value: Any) -> None:
-    """
-    Set a nested dictionary value using a path list.
-
-    Example: set_path({}, 'user.name', 'John') -> {'user': {'name': 'John'}}
-
-    :param data: The data to set the value in
-    :param path: The path to the value
-    :param value: The value to set
-    :return: None
-    """
-    parts = path.split(".")
-    cur = data
-    for p in parts[:-1]:
-        cur = cur.setdefault(p, {})
-    cur[parts[-1]] = value
-
-
-def get_path(data: dict[str, Any], path: str) -> Any:
-    """
-    Get a nested dictionary value using a path list.
-
-    Example: get_path({'user': {'name': 'John'}}, 'user.name') -> 'John'
-
-    :param data: The data to get the value from
-    :param path: The path to the value
-    :return: The value
-    """
-    parts = path.split(".")
-    cur = data
-    for p in parts:
-        cur = cur[p]
-    return cur
-
-
-def load_config() -> dict[str, Any]:
-    """
-    Load the config file. Returns an empty dict if the file does not exist.
-    """
-    if not CONFIG_FILE.exists():
-        return {}
-    return rtoml.load(CONFIG_FILE, none_value="")
-
-
-def write_config(data: dict[str, Any]) -> None:
-    """
-    Write the config data to the config file and set permissions.
-
-    :param data: The data to write to the config file
-    :return: None
-    """
-    CONFIG_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with CONFIG_FILE.open("w") as f:
-        rtoml.dump(data, f, none_value="")
-    CONFIG_FILE.chmod(0o600)
-
-
-def check_config() -> None:
-    """
-    Check if the config file exists.
-    """
-    if not CONFIG_FILE.exists():
-        print_(
-            "Config file does not exist. Run [bold]immichpy setup[/bold] to create it.",
-            type="error",
-        )
-        raise typer.Exit(code=1)
 
 
 def resolve_client_config(
     config: ClientConfig, profile: str, profile_explicit: bool = False
 ) -> ClientConfig:
     """
-    Resolve the client config from the config file.
+    Fill the unset fields of ``config`` from a profile in the config file.
 
-    :param config: The config to resolve
-    :param profile: The profile to use
+    :param config: The config given on the command line or by environment variables
+    :param profile: The profile to read
     :param profile_explicit: Whether the profile was explicitly set by the user
     :raises typer.Exit: If the profile is not found in the config
     :return: The resolved config
     """
-    data = load_config()
-    profiles: dict[str, Any] = data.get("profiles", {})
-
-    if profile_explicit and profile not in profiles:
-        print_(
-            f"Profile '{profile}' not found. Run immichpy setup --profile {profile}.",
-            type="error",
-        )
-        raise typer.Exit(code=1)
-
-    profile_data = profiles.get(profile, {})
+    try:
+        profile_data: dict[str, Any] = ConfigFile().get(f"profiles.{profile}")
+    except ConfigKeyError:
+        if profile_explicit:
+            print_(
+                f"Profile '{profile}' not found. Run immichpy setup --profile {profile}.",
+                type="error",
+            )
+            raise typer.Exit(code=1)
+        profile_data = {}
 
     return ClientConfig(
         api_key=config.api_key or profile_data.get("api_key"),

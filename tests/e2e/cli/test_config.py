@@ -137,6 +137,15 @@ class TestConfigGet:
 
         assert result.exit_code != 0
 
+    def test_get_without_config_file(
+        self, runner_without_auth: CliRunner, mock_config_path: Path
+    ):
+        """Test that get fails when the config file doesn't exist."""
+        result = runner_without_auth.invoke(config_commands.app, ["get", "key"])
+
+        assert result.exit_code == 1
+        assert "Config file does not exist" in result.stdout
+
 
 class TestConfigReset:
     def test_reset_deletes_file(
