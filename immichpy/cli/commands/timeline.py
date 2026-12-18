@@ -31,6 +31,11 @@ def get_time_bucket(
 
 Example: 11.075683,49.416711,11.117589,49.454875""",
     ),
+    has_coordinates: Literal["true", "false"] | None = typer.Option(
+        None,
+        "--has-coordinates",
+        help=r"""Filter by GPS coordinates (true for assets with coordinates only, false for assets without)""",
+    ),
     is_favorite: Literal["true", "false"] | None = typer.Option(
         None,
         "--is-favorite",
@@ -97,6 +102,8 @@ Example: 2024-01-01T00:00:00.000Z""",
         kwargs["album_id"] = album_id
     if bbox is not None:
         kwargs["bbox"] = bbox
+    if has_coordinates is not None:
+        kwargs["has_coordinates"] = has_coordinates.lower() == "true"
     if is_favorite is not None:
         kwargs["is_favorite"] = is_favorite.lower() == "true"
     if is_trashed is not None:
@@ -141,6 +148,11 @@ def get_time_buckets(
         help=r"""Bounding box coordinates as west,south,east,north (WGS84)
 
 Example: 11.075683,49.416711,11.117589,49.454875""",
+    ),
+    has_coordinates: Literal["true", "false"] | None = typer.Option(
+        None,
+        "--has-coordinates",
+        help=r"""Filter by GPS coordinates (true for assets with coordinates only, false for assets without)""",
     ),
     is_favorite: Literal["true", "false"] | None = typer.Option(
         None,
@@ -201,6 +213,8 @@ Example: 11.075683,49.416711,11.117589,49.454875""",
         kwargs["album_id"] = album_id
     if bbox is not None:
         kwargs["bbox"] = bbox
+    if has_coordinates is not None:
+        kwargs["has_coordinates"] = has_coordinates.lower() == "true"
     if is_favorite is not None:
         kwargs["is_favorite"] = is_favorite.lower() == "true"
     if is_trashed is not None:

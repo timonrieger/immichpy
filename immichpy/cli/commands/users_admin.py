@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID
 
@@ -29,8 +29,9 @@ app = typer.Typer(
 )
 
 
-class CreateUserAdminUnset(str, Enum):
+class CreateUserAdminUnset(StrEnum):
     AVATAR_COLOR = "avatar-color"
+    NAME = "name"
     PIN_CODE = "pin-code"
     QUOTA_SIZE_IN_BYTES = "quota-size-in-bytes"
     STORAGE_LABEL = "storage-label"
@@ -39,7 +40,7 @@ class CreateUserAdminUnset(str, Enum):
 @app.command("create-user-admin", deprecated=False, rich_help_panel="API commands")
 def create_user_admin(
     ctx: typer.Context,
-    avatar_color: str | None = typer.Option(
+    avatar_color: UserAvatarColor | None = typer.Option(
         None, "--avatar-color", help=r"""User avatar color"""
     ),
     email: str = typer.Option(..., "--email", help=r"""User email"""),
@@ -50,7 +51,9 @@ def create_user_admin(
     notify: Literal["true", "false"] | None = typer.Option(
         None, "--notify", help=r"""Send notification email"""
     ),
-    password: str = typer.Option(..., "--password", help=r"""User password"""),
+    password: str | None = typer.Option(
+        None, "--password", help=r"""User password (required unless OAuth is enabled)"""
+    ),
     pin_code: str | None = typer.Option(
         None,
         "--pin-code",
@@ -91,7 +94,8 @@ Example: 123456""",
     set_nested(json_data, ["name"], name)
     if notify is not None:
         set_nested(json_data, ["notify"], notify.lower() == "true")
-    set_nested(json_data, ["password"], password)
+    if password is not None:
+        set_nested(json_data, ["password"], password)
     if pin_code is not None:
         set_nested(json_data, ["pinCode"], pin_code)
     if quota_size_in_bytes is not None:
@@ -109,6 +113,7 @@ Example: 123456""",
             json_data,
             {
                 "avatar-color": ["avatarColor"],
+                "name": ["name"],
                 "pin-code": ["pinCode"],
                 "quota-size-in-bytes": ["quotaSizeInBytes"],
                 "storage-label": ["storageLabel"],
@@ -314,8 +319,9 @@ def search_users_admin(
     print_response(result, ctx=ctx)
 
 
-class UpdateUserAdminUnset(str, Enum):
+class UpdateUserAdminUnset(StrEnum):
     AVATAR_COLOR = "avatar-color"
+    NAME = "name"
     PIN_CODE = "pin-code"
     QUOTA_SIZE_IN_BYTES = "quota-size-in-bytes"
     STORAGE_LABEL = "storage-label"
@@ -325,7 +331,7 @@ class UpdateUserAdminUnset(str, Enum):
 def update_user_admin(
     ctx: typer.Context,
     id: UUID = typer.Argument(..., help=r""""""),
-    avatar_color: str | None = typer.Option(
+    avatar_color: UserAvatarColor | None = typer.Option(
         None, "--avatar-color", help=r"""User avatar color"""
     ),
     email: str | None = typer.Option(None, "--email", help=r"""User email"""),
@@ -394,6 +400,7 @@ Example: 123456""",
             json_data,
             {
                 "avatar-color": ["avatarColor"],
+                "name": ["name"],
                 "pin-code": ["pinCode"],
                 "quota-size-in-bytes": ["quotaSizeInBytes"],
                 "storage-label": ["storageLabel"],
@@ -415,6 +422,35 @@ def update_user_preferences_admin(
     id: UUID = typer.Argument(..., help=r""""""),
     albums_default_asset_order: AssetOrder | None = typer.Option(
         None, "--albums-default-asset-order", help=r"""Asset sort order"""
+    ),
+    apprise_notifications_album_invite: Literal["true", "false"] | None = typer.Option(
+        None,
+        "--apprise-notifications-album-invite",
+        help=r"""Whether to receive Apprise notifications for album invites""",
+    ),
+    apprise_notifications_album_update: Literal["true", "false"] | None = typer.Option(
+        None,
+        "--apprise-notifications-album-update",
+        help=r"""Whether to receive Apprise notifications for album updates""",
+    ),
+    apprise_notifications_enabled: Literal["true", "false"] | None = typer.Option(
+        None,
+        "--apprise-notifications-enabled",
+        help=r"""Whether Apprise notifications are enabled""",
+    ),
+    apprise_notifications_tag: str | None = typer.Option(
+        None,
+        "--apprise-notifications-tag",
+        help=r"""Tag to notify in that configuration""",
+    ),
+    apprise_notifications_urls: list[str] | None = typer.Option(
+        None, "--apprise-notifications-urls", help=r"""Apprise URLs to notify"""
+    ),
+    apprise_notifications_use_server_config: Literal["true", "false"]
+    | None = typer.Option(
+        None,
+        "--apprise-notifications-use-server-config",
+        help=r"""Whether to notify through the Apprise configuration set by the administrator instead of the URLs""",
     ),
     avatar_color: UserAvatarColor | None = typer.Option(
         None, "--avatar-color", help=r"""User avatar color"""
@@ -529,6 +565,38 @@ def update_user_preferences_admin(
     if albums_default_asset_order is not None:
         set_nested(
             json_data, ["albums", "defaultAssetOrder"], albums_default_asset_order
+        )
+    if apprise_notifications_album_invite is not None:
+        set_nested(
+            json_data,
+            ["appriseNotifications", "albumInvite"],
+            apprise_notifications_album_invite.lower() == "true",
+        )
+    if apprise_notifications_album_update is not None:
+        set_nested(
+            json_data,
+            ["appriseNotifications", "albumUpdate"],
+            apprise_notifications_album_update.lower() == "true",
+        )
+    if apprise_notifications_enabled is not None:
+        set_nested(
+            json_data,
+            ["appriseNotifications", "enabled"],
+            apprise_notifications_enabled.lower() == "true",
+        )
+    if apprise_notifications_tag is not None:
+        set_nested(
+            json_data, ["appriseNotifications", "tag"], apprise_notifications_tag
+        )
+    if apprise_notifications_urls is not None:
+        set_nested(
+            json_data, ["appriseNotifications", "urls"], apprise_notifications_urls
+        )
+    if apprise_notifications_use_server_config is not None:
+        set_nested(
+            json_data,
+            ["appriseNotifications", "useServerConfig"],
+            apprise_notifications_use_server_config.lower() == "true",
         )
     if avatar_color is not None:
         set_nested(json_data, ["avatar", "color"], avatar_color)

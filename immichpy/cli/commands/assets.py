@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID
@@ -528,7 +528,8 @@ def run_asset_jobs(
     print_response(result, ctx=ctx)
 
 
-class UpdateAssetUnset(str, Enum):
+class UpdateAssetUnset(StrEnum):
+    DESCRIPTION = "description"
     LIVE_PHOTO_VIDEO_ID = "live-photo-video-id"
     RATING = "rating"
 
@@ -595,9 +596,11 @@ def update_asset(
     for field in unset:
         set_nested(
             json_data,
-            {"live-photo-video-id": ["livePhotoVideoId"], "rating": ["rating"]}[
-                field.value
-            ],
+            {
+                "description": ["description"],
+                "live-photo-video-id": ["livePhotoVideoId"],
+                "rating": ["rating"],
+            }[field.value],
             None,
         )
     update_asset_dto = UpdateAssetDto.model_validate(json_data)
@@ -635,7 +638,8 @@ As a JSON string with keys: key (string), value (object)""",
     print_response(result, ctx=ctx)
 
 
-class UpdateAssetsUnset(str, Enum):
+class UpdateAssetsUnset(StrEnum):
+    DESCRIPTION = "description"
     DUPLICATE_ID = "duplicate-id"
     RATING = "rating"
 
@@ -716,7 +720,11 @@ def update_assets(
     for field in unset:
         set_nested(
             json_data,
-            {"duplicate-id": ["duplicateId"], "rating": ["rating"]}[field.value],
+            {
+                "description": ["description"],
+                "duplicate-id": ["duplicateId"],
+                "rating": ["rating"],
+            }[field.value],
             None,
         )
     asset_bulk_update_dto = AssetBulkUpdateDto.model_validate(json_data)

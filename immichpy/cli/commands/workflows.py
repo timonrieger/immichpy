@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID
 
@@ -31,7 +31,7 @@ app = typer.Typer(
 )
 
 
-class CreateWorkflowUnset(str, Enum):
+class CreateWorkflowUnset(StrEnum):
     DESCRIPTION = "description"
     NAME = "name"
 
@@ -154,7 +154,7 @@ Example: 2024-01-01T00:00:00.000Z""",
         metavar="<ISO 8601>",
     ),
     limit: int | None = typer.Option(
-        None, "--limit", help=r"""Maximum number of logs""", min=0, max=9007199254740991
+        None, "--limit", help=r"""Maximum number of logs""", max=9007199254740991
     ),
     result: WorkflowResult | None = typer.Option(
         None, "--result", help=r"""Filter by run result"""
@@ -231,7 +231,7 @@ def search_workflows(
     print_response(result, ctx=ctx)
 
 
-class UpdateWorkflowUnset(str, Enum):
+class UpdateWorkflowUnset(StrEnum):
     DESCRIPTION = "description"
     NAME = "name"
 

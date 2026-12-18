@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID
 
@@ -37,9 +37,10 @@ app = typer.Typer(
 )
 
 
-class CreatePersonUnset(str, Enum):
+class CreatePersonUnset(StrEnum):
     BIRTH_DATE = "birth-date"
     COLOR = "color"
+    NAME = "name"
 
 
 @app.command("create-person", deprecated=False, rich_help_panel="API commands")
@@ -79,7 +80,9 @@ def create_person(
     for field in unset:
         set_nested(
             json_data,
-            {"birth-date": ["birthDate"], "color": ["color"]}[field.value],
+            {"birth-date": ["birthDate"], "color": ["color"], "name": ["name"]}[
+                field.value
+            ],
             None,
         )
     person_create_dto = PersonCreateDto.model_validate(json_data)
@@ -411,9 +414,10 @@ As a JSON string with keys: birthDate (string), color (string), featureFaceAsset
     print_response(result, ctx=ctx)
 
 
-class UpdatePersonUnset(str, Enum):
+class UpdatePersonUnset(StrEnum):
     BIRTH_DATE = "birth-date"
     COLOR = "color"
+    NAME = "name"
 
 
 @app.command("update-person", deprecated=False, rich_help_panel="API commands")
@@ -469,7 +473,9 @@ def update_person(
     for field in unset:
         set_nested(
             json_data,
-            {"birth-date": ["birthDate"], "color": ["color"]}[field.value],
+            {"birth-date": ["birthDate"], "color": ["color"], "name": ["name"]}[
+                field.value
+            ],
             None,
         )
     person_update_dto = PersonUpdateDto.model_validate(json_data)

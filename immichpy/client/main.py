@@ -52,6 +52,7 @@ if TYPE_CHECKING:
     from immichpy.client.generated.api.tags_api import TagsApi
     from immichpy.client.generated.api.timeline_api import TimelineApi
     from immichpy.client.generated.api.trash_api import TrashApi
+    from immichpy.client.generated.api.upload_api import UploadApi
     from immichpy.client.generated.api.users_admin_api import UsersAdminApi
     from immichpy.client.generated.api.views_api import ViewsApi
     from immichpy.client.generated.api.workflows_api import WorkflowsApi
@@ -158,7 +159,7 @@ class AsyncClient:
     def assets(self) -> AssetsApiWrapped:
         """An asset is an image or video that has been uploaded to Immich.
 
-        See [AssetsApiWrapped][immichpy.client.wrapper.assets_api_wrapped.AssetsApiWrapped] for available methods and [Immich API Documentation](https://api.immich.app/endpoints/assets) for more information.
+        See [AssetsApiWrapped][immichpy.client.wrapper.assets_api_wrapped.AssetsApiWrapped] for available methods and [Immich API Documentation](https://api.immich.app/endpoints/assets) for more information. For chunked uploads of large files, see [Resumable uploads](../resumable-uploads.md).
         """
         from immichpy.client.wrapper.assets_api_wrapped import AssetsApiWrapped
 
@@ -511,6 +512,16 @@ class AsyncClient:
         from immichpy.client.generated.api.trash_api import TrashApi
 
         return TrashApi(self.base_client)
+
+    @cached_property
+    def upload(self) -> UploadApi:
+        """Endpoints for resumable uploads, which transfer an asset over one or more requests and can continue after an interruption.
+
+        See [UploadApi][immichpy.client.generated.api.upload_api.UploadApi] for available methods, [Resumable uploads](../resumable-uploads.md) for the flow and [Immich API Documentation](https://api.immich.app/endpoints/upload) for more information.
+        """
+        from immichpy.client.generated.api.upload_api import UploadApi
+
+        return UploadApi(self.base_client)
 
     @cached_property
     def users(self) -> UsersApiWrapped:

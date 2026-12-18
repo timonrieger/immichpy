@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from typing import TYPE_CHECKING
 from uuid import UUID
 
@@ -152,7 +152,7 @@ def start_registration(
     print_response(result, ctx=ctx)
 
 
-class UpdatePasskeyUnset(str, Enum):
+class UpdatePasskeyUnset(StrEnum):
     NAME = "name"
 
 

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from typing import TYPE_CHECKING
 from uuid import UUID
 
@@ -16,6 +16,7 @@ from immichpy.client.generated.models import (
     BulkIdsDto,
     TagBulkAssetsDto,
     TagCreateDto,
+    TagsForAssetsDto,
     TagUpdateDto,
     TagUpsertDto,
 )
@@ -46,7 +47,28 @@ def bulk_tag_assets(
     print_response(result, ctx=ctx)
 
 
-class CreateTagUnset(str, Enum):
+@app.command("bulk-untag-assets", deprecated=False, rich_help_panel="API commands")
+def bulk_untag_assets(
+    ctx: typer.Context,
+    asset_ids: list[UUID] = typer.Option(..., "--asset-ids", help=r"""Asset IDs"""),
+    tag_ids: list[UUID] = typer.Option(..., "--tag-ids", help=r"""Tag IDs"""),
+) -> None:
+    """Untag assets
+
+    [link=https://api.immich.app/endpoints/tags/bulkUntagAssets]Immich API documentation[/link]
+    """
+    kwargs = {}
+    json_data = {}
+    set_nested(json_data, ["assetIds"], asset_ids)
+    set_nested(json_data, ["tagIds"], tag_ids)
+    tag_bulk_assets_dto = TagBulkAssetsDto.model_validate(json_data)
+    kwargs["tag_bulk_assets_dto"] = tag_bulk_assets_dto
+    client: AsyncClient = ctx.obj["client"]
+    result = run_command(client.tags.bulk_untag_assets, ctx=ctx, **kwargs)
+    print_response(result, ctx=ctx)
+
+
+class CreateTagUnset(StrEnum):
     COLOR = "color"
     PARENT_ID = "parent-id"
 
@@ -133,6 +155,27 @@ def get_tag_by_id(
     print_response(result, ctx=ctx)
 
 
+@app.command("query-tags-for-assets", deprecated=False, rich_help_panel="API commands")
+def query_tags_for_assets(
+    ctx: typer.Context,
+    asset_ids: list[UUID] = typer.Option(
+        ..., "--asset-ids", help=r"""Asset IDs to retrieve tags for"""
+    ),
+) -> None:
+    """Retrieve tags for assets
+
+    [link=https://api.immich.app/endpoints/tags/queryTagsForAssets]Immich API documentation[/link]
+    """
+    kwargs = {}
+    json_data = {}
+    set_nested(json_data, ["assetIds"], asset_ids)
+    tags_for_assets_dto = TagsForAssetsDto.model_validate(json_data)
+    kwargs["tags_for_assets_dto"] = tags_for_assets_dto
+    client: AsyncClient = ctx.obj["client"]
+    result = run_command(client.tags.query_tags_for_assets, ctx=ctx, **kwargs)
+    print_response(result, ctx=ctx)
+
+
 @app.command("tag-assets", deprecated=False, rich_help_panel="API commands")
 def tag_assets(
     ctx: typer.Context,
@@ -175,7 +218,7 @@ def untag_assets(
     print_response(result, ctx=ctx)
 
 
-class UpdateTagUnset(str, Enum):
+class UpdateTagUnset(StrEnum):
     COLOR = "color"
 
 

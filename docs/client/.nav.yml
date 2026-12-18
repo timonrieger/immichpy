@@ -3,5 +3,6 @@ nav:
   - integration-guide.md
   - response-types.md
   - exception-handling.md
+  - resumable-uploads.md
   - configuration.md
   - Reference: reference

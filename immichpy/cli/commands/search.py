@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID
 
@@ -108,7 +108,7 @@ def get_search_suggestions(
     print_response(result, ctx=ctx)
 
 
-class SearchAssetStatisticsUnset(str, Enum):
+class SearchAssetStatisticsUnset(StrEnum):
     CITY = "city"
     COUNTRY = "country"
     FILTER_CITY_EQ = "filter-city-eq"
@@ -1235,7 +1235,7 @@ Example: 2024-01-01T00:00:00.000Z""",
     print_response(result, ctx=ctx)
 
 
-class SearchAssetsUnset(str, Enum):
+class SearchAssetsUnset(StrEnum):
     CITY = "city"
     COUNTRY = "country"
     FILTER_CITY_EQ = "filter-city-eq"
@@ -2705,7 +2705,7 @@ def search_places(
     print_response(result, ctx=ctx)
 
 
-class SearchRandomUnset(str, Enum):
+class SearchRandomUnset(StrEnum):
     CITY = "city"
     COUNTRY = "country"
     FILTER_CITY_EQ = "filter-city-eq"
@@ -3850,7 +3850,7 @@ Example: 2024-01-01T00:00:00.000Z""",
     print_response(result, ctx=ctx)
 
 
-class SearchSmartUnset(str, Enum):
+class SearchSmartUnset(StrEnum):
     CITY = "city"
     COUNTRY = "country"
     FILTER_CITY_EQ = "filter-city-eq"
@@ -3913,6 +3913,9 @@ Example: 2024-01-01T00:00:00.000Z""",
 Example: 2024-01-01T00:00:00.000Z""",
         parser=parse_datetime,
         metavar="<ISO 8601>",
+    ),
+    cursor: str | None = typer.Option(
+        None, "--cursor", help=r"""Cursor for the next page of results"""
     ),
     filter_album_ids_all: list[UUID] | None = typer.Option(
         None, "--filter-album-ids-all", help=r""""""
@@ -4513,6 +4516,8 @@ Example: 2024-01-01T00:00:00.000Z""",
         set_nested(json_data, ["createdAfter"], created_after)
     if created_before is not None:
         set_nested(json_data, ["createdBefore"], created_before)
+    if cursor is not None:
+        set_nested(json_data, ["cursor"], cursor)
     if filter_album_ids_all is not None:
         set_nested(json_data, ["filter", "albumIds", "all"], filter_album_ids_all)
     if filter_album_ids_any is not None:

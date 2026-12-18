@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID
 
@@ -47,7 +47,7 @@ def add_shared_link_assets(
     print_response(result, ctx=ctx)
 
 
-class CreateSharedLinkUnset(str, Enum):
+class CreateSharedLinkUnset(StrEnum):
     DESCRIPTION = "description"
     EXPIRES_AT = "expires-at"
     PASSWORD = "password"  # nosec B105
@@ -264,7 +264,7 @@ Example: password""",
     print_response(result, ctx=ctx)
 
 
-class UpdateSharedLinkUnset(str, Enum):
+class UpdateSharedLinkUnset(StrEnum):
     DESCRIPTION = "description"
     EXPIRES_AT = "expires-at"
     PASSWORD = "password"  # nosec B105

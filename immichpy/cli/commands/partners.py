@@ -43,24 +43,6 @@ def create_partner(
     print_response(result, ctx=ctx)
 
 
-@app.command(
-    "create-partner-deprecated", deprecated=True, rich_help_panel="API commands"
-)
-def create_partner_deprecated(
-    ctx: typer.Context,
-    id: UUID = typer.Argument(..., help=r""""""),
-) -> None:
-    """Create a partner
-
-    [link=https://api.immich.app/endpoints/partners/createPartnerDeprecated]Immich API documentation[/link]
-    """
-    kwargs = {}
-    kwargs["id"] = id
-    client: AsyncClient = ctx.obj["client"]
-    result = run_command(client.partners.create_partner_deprecated, ctx=ctx, **kwargs)
-    print_response(result, ctx=ctx)
-
-
 @app.command("get-partners", deprecated=False, rich_help_panel="API commands")
 def get_partners(
     ctx: typer.Context,

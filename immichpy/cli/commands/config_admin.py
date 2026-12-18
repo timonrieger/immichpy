@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from typing import TYPE_CHECKING, Literal
 
 import typer
@@ -17,10 +17,12 @@ from immichpy.client.generated.models import (
     Colorspace,
     CQMode,
     HlsVideoResolution,
+    ImageEffort,
     ImageFormat,
     LogLevel,
     OAuthTokenEndpointAuthMethod,
     ReleaseChannel,
+    StorageTemplatePreviewDto,
     ToneMapping,
     TranscodeHWAccel,
     TranscodePolicy,
@@ -65,17 +67,76 @@ def get_admin_config_defaults(
     print_response(result, ctx=ctx)
 
 
-class UpdateAdminConfigUnset(str, Enum):
+@app.command(
+    "get-admin-config-fields", deprecated=False, rich_help_panel="API commands"
+)
+def get_admin_config_fields(
+    ctx: typer.Context,
+) -> None:
+    """Get the admin configuration fields
+
+    [link=https://api.immich.app/endpoints/config-admin/getAdminConfigFields]Immich API documentation[/link]
+    """
+    kwargs = {}
+    client: AsyncClient = ctx.obj["client"]
+    result = run_command(client.config_admin.get_admin_config_fields, ctx=ctx, **kwargs)
+    print_response(result, ctx=ctx)
+
+
+@app.command(
+    "get-admin-storage-template-options",
+    deprecated=False,
+    rich_help_panel="API commands",
+)
+def get_admin_storage_template_options(
+    ctx: typer.Context,
+) -> None:
+    """Get storage template options
+
+    [link=https://api.immich.app/endpoints/config-admin/getAdminStorageTemplateOptions]Immich API documentation[/link]
+    """
+    kwargs = {}
+    client: AsyncClient = ctx.obj["client"]
+    result = run_command(
+        client.config_admin.get_admin_storage_template_options, ctx=ctx, **kwargs
+    )
+    print_response(result, ctx=ctx)
+
+
+@app.command(
+    "preview-storage-template", deprecated=False, rich_help_panel="API commands"
+)
+def preview_storage_template(
+    ctx: typer.Context,
+    template: str = typer.Option(..., "--template", help=r"""Storage template"""),
+) -> None:
+    """Preview a storage template
+
+    [link=https://api.immich.app/endpoints/config-admin/previewStorageTemplate]Immich API documentation[/link]
+    """
+    kwargs = {}
+    json_data = {}
+    set_nested(json_data, ["template"], template)
+    storage_template_preview_dto = StorageTemplatePreviewDto.model_validate(json_data)
+    kwargs["storage_template_preview_dto"] = storage_template_preview_dto
+    client: AsyncClient = ctx.obj["client"]
+    result = run_command(
+        client.config_admin.preview_storage_template, ctx=ctx, **kwargs
+    )
+    print_response(result, ctx=ctx)
+
+
+class UpdateAdminConfigUnset(StrEnum):
     OAUTH_DEFAULT_STORAGE_QUOTA = "oauth-default-storage-quota"
     PASSKEY_DOMAIN = "passkey-domain"
+    UPLOAD_MAX_APPEND_SIZE = "upload-max-append-size"
+    UPLOAD_MAX_SIZE = "upload-max-size"
+    UPLOAD_MIN_APPEND_SIZE = "upload-min-append-size"
 
 
 @app.command("update-admin-config", deprecated=False, rich_help_panel="API commands")
 def update_admin_config(
     ctx: typer.Context,
-    backup_beta: Literal["true", "false"] | None = typer.Option(
-        None, "--backup-beta", help=r"""Whether the backups feature is enabled"""
-    ),
     backup_database_cron_expression: str = typer.Option(
         ..., "--backup-database-cron-expression", help=r"""Cron expression"""
     ),
@@ -167,6 +228,9 @@ def update_admin_config(
     image_extract_embedded: bool = typer.Option(
         ..., "--image-extract-embedded", help=r"""Extract embedded"""
     ),
+    image_fullsize_effort: ImageEffort = typer.Option(
+        ..., "--image-fullsize-effort", help=r"""Image effort"""
+    ),
     image_fullsize_enabled: bool = typer.Option(
         ..., "--image-fullsize-enabled", help=r"""Enabled"""
     ),
@@ -179,6 +243,9 @@ def update_admin_config(
     image_fullsize_quality: int = typer.Option(
         ..., "--image-fullsize-quality", help=r"""Quality""", min=1, max=100
     ),
+    image_preview_effort: ImageEffort = typer.Option(
+        ..., "--image-preview-effort", help=r"""Image effort"""
+    ),
     image_preview_format: ImageFormat = typer.Option(
         ..., "--image-preview-format", help=r"""Image format"""
     ),
@@ -190,6 +257,9 @@ def update_admin_config(
     ),
     image_preview_size: int = typer.Option(
         ..., "--image-preview-size", help=r"""Size""", min=1, max=9007199254740991
+    ),
+    image_thumbnail_effort: ImageEffort = typer.Option(
+        ..., "--image-thumbnail-effort", help=r"""Image effort"""
     ),
     image_thumbnail_format: ImageFormat = typer.Option(
         ..., "--image-thumbnail-format", help=r"""Image format"""
@@ -486,11 +556,40 @@ def update_admin_config(
     nightly_tasks_missing_thumbnails: bool = typer.Option(
         ..., "--nightly-tasks-missing-thumbnails", help=r"""Missing thumbnails"""
     ),
+    nightly_tasks_remove_stale_uploads: bool = typer.Option(
+        ..., "--nightly-tasks-remove-stale-uploads", help=r"""Remove stale uploads"""
+    ),
     nightly_tasks_start_time: str = typer.Option(
         ..., "--nightly-tasks-start-time", help=r"""Start time (HH:MM)"""
     ),
     nightly_tasks_sync_quota_usage: bool = typer.Option(
         ..., "--nightly-tasks-sync-quota-usage", help=r"""Sync quota usage"""
+    ),
+    notifications_apprise_config_id: str = typer.Option(
+        ...,
+        "--notifications-apprise-config-id",
+        help=r"""Apprise configuration ID the username and password belong to""",
+    ),
+    notifications_apprise_enabled: bool = typer.Option(
+        ...,
+        "--notifications-apprise-enabled",
+        help=r"""Whether Apprise notifications are enabled""",
+    ),
+    notifications_apprise_password: str = typer.Option(
+        ..., "--notifications-apprise-password", help=r"""Apprise API password"""
+    ),
+    notifications_apprise_timeout: int = typer.Option(
+        ...,
+        "--notifications-apprise-timeout",
+        help=r"""Request timeout in seconds""",
+        min=1,
+        max=300,
+    ),
+    notifications_apprise_url: str = typer.Option(
+        ..., "--notifications-apprise-url", help=r"""Apprise API server URL"""
+    ),
+    notifications_apprise_username: str = typer.Option(
+        ..., "--notifications-apprise-username", help=r"""Apprise API username"""
     ),
     notifications_smtp_enabled: bool = typer.Option(
         ...,
@@ -654,6 +753,41 @@ def update_admin_config(
         ..., "--trash-days", help=r"""Days""", min=0, max=9007199254740991
     ),
     trash_enabled: bool = typer.Option(..., "--trash-enabled", help=r"""Enabled"""),
+    upload_max_age: int = typer.Option(
+        ...,
+        "--upload-max-age",
+        help=r"""Lifetime of an incomplete upload in seconds""",
+        min=1,
+        max=9007199254740991,
+    ),
+    upload_max_append_size: int = typer.Option(
+        ...,
+        "--upload-max-append-size",
+        help=r"""Maximum content size of a single upload request in bytes""",
+        min=1,
+        max=9007199254740991,
+    ),
+    upload_max_size: int = typer.Option(
+        ...,
+        "--upload-max-size",
+        help=r"""Maximum upload size in bytes""",
+        min=1,
+        max=9007199254740991,
+    ),
+    upload_min_append_size: int = typer.Option(
+        ...,
+        "--upload-min-append-size",
+        help=r"""Minimum content size of a single upload request in bytes""",
+        min=0,
+        max=9007199254740991,
+    ),
+    upload_min_size: int = typer.Option(
+        ...,
+        "--upload-min-size",
+        help=r"""Minimum size in bytes of an upload that is not sent in one request""",
+        min=1,
+        max=9007199254740991,
+    ),
     user_delete_delay: int = typer.Option(
         ...,
         "--user-delete-delay",
@@ -671,8 +805,6 @@ def update_admin_config(
     """
     kwargs = {}
     json_data = {}
-    if backup_beta is not None:
-        set_nested(json_data, ["backup", "beta"], backup_beta.lower() == "true")
     set_nested(
         json_data,
         ["backup", "database", "cronExpression"],
@@ -718,6 +850,7 @@ def update_admin_config(
     set_nested(json_data, ["ffmpeg", "twoPass"], ffmpeg_two_pass)
     set_nested(json_data, ["image", "colorspace"], image_colorspace)
     set_nested(json_data, ["image", "extractEmbedded"], image_extract_embedded)
+    set_nested(json_data, ["image", "fullsize", "effort"], image_fullsize_effort)
     set_nested(json_data, ["image", "fullsize", "enabled"], image_fullsize_enabled)
     set_nested(json_data, ["image", "fullsize", "format"], image_fullsize_format)
     if image_fullsize_progressive is not None:
@@ -727,6 +860,7 @@ def update_admin_config(
             image_fullsize_progressive.lower() == "true",
         )
     set_nested(json_data, ["image", "fullsize", "quality"], image_fullsize_quality)
+    set_nested(json_data, ["image", "preview", "effort"], image_preview_effort)
     set_nested(json_data, ["image", "preview", "format"], image_preview_format)
     if image_preview_progressive is not None:
         set_nested(
@@ -736,6 +870,7 @@ def update_admin_config(
         )
     set_nested(json_data, ["image", "preview", "quality"], image_preview_quality)
     set_nested(json_data, ["image", "preview", "size"], image_preview_size)
+    set_nested(json_data, ["image", "thumbnail", "effort"], image_thumbnail_effort)
     set_nested(json_data, ["image", "thumbnail", "format"], image_thumbnail_format)
     if image_thumbnail_progressive is not None:
         set_nested(
@@ -942,9 +1077,42 @@ def update_admin_config(
         ["nightlyTasks", "missingThumbnails"],
         nightly_tasks_missing_thumbnails,
     )
+    set_nested(
+        json_data,
+        ["nightlyTasks", "removeStaleUploads"],
+        nightly_tasks_remove_stale_uploads,
+    )
     set_nested(json_data, ["nightlyTasks", "startTime"], nightly_tasks_start_time)
     set_nested(
         json_data, ["nightlyTasks", "syncQuotaUsage"], nightly_tasks_sync_quota_usage
+    )
+    set_nested(
+        json_data,
+        ["notifications", "apprise", "configId"],
+        notifications_apprise_config_id,
+    )
+    set_nested(
+        json_data,
+        ["notifications", "apprise", "enabled"],
+        notifications_apprise_enabled,
+    )
+    set_nested(
+        json_data,
+        ["notifications", "apprise", "password"],
+        notifications_apprise_password,
+    )
+    set_nested(
+        json_data,
+        ["notifications", "apprise", "timeout"],
+        notifications_apprise_timeout,
+    )
+    set_nested(
+        json_data, ["notifications", "apprise", "url"], notifications_apprise_url
+    )
+    set_nested(
+        json_data,
+        ["notifications", "apprise", "username"],
+        notifications_apprise_username,
     )
     set_nested(
         json_data, ["notifications", "smtp", "enabled"], notifications_smtp_enabled
@@ -1051,6 +1219,11 @@ def update_admin_config(
     set_nested(json_data, ["theme", "customCss"], theme_custom_css)
     set_nested(json_data, ["trash", "days"], trash_days)
     set_nested(json_data, ["trash", "enabled"], trash_enabled)
+    set_nested(json_data, ["upload", "maxAge"], upload_max_age)
+    set_nested(json_data, ["upload", "maxAppendSize"], upload_max_append_size)
+    set_nested(json_data, ["upload", "maxSize"], upload_max_size)
+    set_nested(json_data, ["upload", "minAppendSize"], upload_min_append_size)
+    set_nested(json_data, ["upload", "minSize"], upload_min_size)
     set_nested(json_data, ["user", "deleteDelay"], user_delete_delay)
     for field in unset:
         set_nested(
@@ -1058,6 +1231,9 @@ def update_admin_config(
             {
                 "oauth-default-storage-quota": ["oauth", "defaultStorageQuota"],
                 "passkey-domain": ["passkey", "domain"],
+                "upload-max-append-size": ["upload", "maxAppendSize"],
+                "upload-max-size": ["upload", "maxSize"],
+                "upload-min-append-size": ["upload", "minAppendSize"],
             }[field.value],
             None,
         )

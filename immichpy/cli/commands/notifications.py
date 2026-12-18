@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID
 
@@ -63,6 +63,20 @@ def delete_notifications(
     print_response(result, ctx=ctx)
 
 
+@app.command("get-apprise-tags", deprecated=False, rich_help_panel="API commands")
+def get_apprise_tags(
+    ctx: typer.Context,
+) -> None:
+    """Retrieve Apprise tags
+
+    [link=https://api.immich.app/endpoints/notifications/getAppriseTags]Immich API documentation[/link]
+    """
+    kwargs = {}
+    client: AsyncClient = ctx.obj["client"]
+    result = run_command(client.notifications.get_apprise_tags, ctx=ctx, **kwargs)
+    print_response(result, ctx=ctx)
+
+
 @app.command("get-notification", deprecated=False, rich_help_panel="API commands")
 def get_notification(
     ctx: typer.Context,
@@ -107,7 +121,7 @@ def get_notifications(
     print_response(result, ctx=ctx)
 
 
-class UpdateNotificationUnset(str, Enum):
+class UpdateNotificationUnset(StrEnum):
     READ_AT = "read-at"
 
 
@@ -146,7 +160,7 @@ Example: 2024-01-01T00:00:00.000Z""",
     print_response(result, ctx=ctx)
 
 
-class UpdateNotificationsUnset(str, Enum):
+class UpdateNotificationsUnset(StrEnum):
     READ_AT = "read-at"
 
 

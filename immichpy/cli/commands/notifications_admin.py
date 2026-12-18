@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 from typing import TYPE_CHECKING
 from uuid import UUID
 
@@ -20,7 +20,9 @@ from immichpy.cli.runtime import (
     set_nested,
 )
 from immichpy.client.generated.models import (
+    AdminConfigAppriseDto,
     AdminConfigSmtpDto,
+    EmailTemplate,
     NotificationCreateDto,
     NotificationLevel,
     NotificationType,
@@ -32,7 +34,7 @@ app = typer.Typer(
 )
 
 
-class CreateNotificationUnset(str, Enum):
+class CreateNotificationUnset(StrEnum):
     DESCRIPTION = "description"
     READ_AT = "read-at"
 
@@ -108,7 +110,7 @@ Example: 2024-01-01T00:00:00.000Z""",
 
 
 @app.command(
-    "get-notification-template-admin", deprecated=False, rich_help_panel="API commands"
+    "get-notification-template-admin", deprecated=True, rich_help_panel="API commands"
 )
 def get_notification_template_admin(
     ctx: typer.Context,
@@ -128,6 +130,76 @@ def get_notification_template_admin(
     client: AsyncClient = ctx.obj["client"]
     result = run_command(
         client.notifications_admin.get_notification_template_admin, ctx=ctx, **kwargs
+    )
+    print_response(result, ctx=ctx)
+
+
+@app.command(
+    "preview-notification-template-admin",
+    deprecated=False,
+    rich_help_panel="API commands",
+)
+def preview_notification_template_admin(
+    ctx: typer.Context,
+    name: EmailTemplate = typer.Argument(..., help=r""""""),
+    template: str = typer.Option(..., "--template", help=r"""Template name"""),
+) -> None:
+    """Preview email template
+
+    [link=https://api.immich.app/endpoints/notifications-admin/previewNotificationTemplateAdmin]Immich API documentation[/link]
+    """
+    kwargs = {}
+    json_data = {}
+    kwargs["name"] = name
+    set_nested(json_data, ["template"], template)
+    template_dto = TemplateDto.model_validate(json_data)
+    kwargs["template_dto"] = template_dto
+    client: AsyncClient = ctx.obj["client"]
+    result = run_command(
+        client.notifications_admin.preview_notification_template_admin,
+        ctx=ctx,
+        **kwargs,
+    )
+    print_response(result, ctx=ctx)
+
+
+@app.command(
+    "send-test-apprise-admin", deprecated=False, rich_help_panel="API commands"
+)
+def send_test_apprise_admin(
+    ctx: typer.Context,
+    config_id: str = typer.Option(
+        ...,
+        "--config-id",
+        help=r"""Apprise configuration ID the username and password belong to""",
+    ),
+    enabled: bool = typer.Option(
+        ..., "--enabled", help=r"""Whether Apprise notifications are enabled"""
+    ),
+    password: str = typer.Option(..., "--password", help=r"""Apprise API password"""),
+    timeout: int = typer.Option(
+        ..., "--timeout", help=r"""Request timeout in seconds""", min=1, max=300
+    ),
+    url: str = typer.Option(..., "--url", help=r"""Apprise API server URL"""),
+    username: str = typer.Option(..., "--username", help=r"""Apprise API username"""),
+) -> None:
+    """Test Apprise connection
+
+    [link=https://api.immich.app/endpoints/notifications-admin/sendTestAppriseAdmin]Immich API documentation[/link]
+    """
+    kwargs = {}
+    json_data = {}
+    set_nested(json_data, ["configId"], config_id)
+    set_nested(json_data, ["enabled"], enabled)
+    set_nested(json_data, ["password"], password)
+    set_nested(json_data, ["timeout"], timeout)
+    set_nested(json_data, ["url"], url)
+    set_nested(json_data, ["username"], username)
+    admin_config_apprise_dto = AdminConfigAppriseDto.model_validate(json_data)
+    kwargs["admin_config_apprise_dto"] = admin_config_apprise_dto
+    client: AsyncClient = ctx.obj["client"]
+    result = run_command(
+        client.notifications_admin.send_test_apprise_admin, ctx=ctx, **kwargs
     )
     print_response(result, ctx=ctx)
 

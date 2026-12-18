@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID
 
@@ -103,7 +103,7 @@ As a JSON string with keys: role (string), userId (string)""",
     print_response(result, ctx=ctx)
 
 
-class CreateAlbumUnset(str, Enum):
+class CreateAlbumUnset(StrEnum):
     DESCRIPTION = "description"
 
 
@@ -295,9 +295,7 @@ def remove_asset_from_album(
 def remove_user_from_album(
     ctx: typer.Context,
     id: UUID = typer.Argument(..., help=r"""Album ID"""),
-    user_id: str = typer.Argument(
-        ..., help=r"""Album user ID, or "me" to reference the current user."""
-    ),
+    user_id: UUID = typer.Argument(..., help=r"""Album user ID"""),
 ) -> None:
     """Remove user from album
 
@@ -311,7 +309,7 @@ def remove_user_from_album(
     print_response(result, ctx=ctx)
 
 
-class UpdateAlbumInfoUnset(str, Enum):
+class UpdateAlbumInfoUnset(StrEnum):
     DESCRIPTION = "description"
 
 
@@ -328,6 +326,9 @@ def update_album_info(
     ),
     is_activity_enabled: Literal["true", "false"] | None = typer.Option(
         None, "--is-activity-enabled", help=r"""Enable activity feed"""
+    ),
+    is_pinned: Literal["true", "false"] | None = typer.Option(
+        None, "--is-pinned", help=r"""Is album pinned"""
     ),
     order: AssetOrder | None = typer.Option(
         None, "--order", help=r"""Asset sort order"""
@@ -353,6 +354,8 @@ def update_album_info(
         set_nested(
             json_data, ["isActivityEnabled"], is_activity_enabled.lower() == "true"
         )
+    if is_pinned is not None:
+        set_nested(json_data, ["isPinned"], is_pinned.lower() == "true")
     if order is not None:
         set_nested(json_data, ["order"], order)
     for field in unset:
@@ -368,9 +371,7 @@ def update_album_info(
 def update_album_user(
     ctx: typer.Context,
     id: UUID = typer.Argument(..., help=r"""Album ID"""),
-    user_id: str = typer.Argument(
-        ..., help=r"""Album user ID, or "me" to reference the current user."""
-    ),
+    user_id: UUID = typer.Argument(..., help=r"""Album user ID"""),
     role: AlbumUserRole = typer.Option(..., "--role", help=r"""Album user role"""),
 ) -> None:
     """Update user role

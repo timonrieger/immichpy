@@ -60,6 +60,7 @@ immichpy [OPTIONS] COMMAND [ARGS]...
 * `tags`: A tag is a user-defined label that can be...
 * `timeline`: Specialized endpoints related to the...
 * `trash`: Endpoints for managing the trash can,...
+* `upload`: Endpoints for resumable uploads, which...
 * `users`: Endpoints for viewing and updating the...
 * `users-admin`: Administrative endpoints for managing...
 * `views`: Endpoints for specialized views, such as...
@@ -601,7 +602,7 @@ immichpy albums remove-user-from-album [OPTIONS] {id} {user_id}
 **Arguments**:
 
 * `id`: Album ID  [required]
-* `user_id`: Album user ID, or &quot;me&quot; to reference the current user.  [required]
+* `user_id`: Album user ID  [required]
 
 **Options**:
 
@@ -629,6 +630,7 @@ immichpy albums update-album-info [OPTIONS] {id}
 * `--album-thumbnail-asset-id <uuid>`: Album thumbnail asset ID
 * `--description <str>`: Album description
 * `--is-activity-enabled <true|false>`: Enable activity feed
+* `--is-pinned <true|false>`: Is album pinned
 * `--order <asc|desc>`: Asset sort order
 * `--unset <description>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
@@ -648,7 +650,7 @@ immichpy albums update-album-user [OPTIONS] {id} {user_id}
 **Arguments**:
 
 * `id`: Album ID  [required]
-* `user_id`: Album user ID, or &quot;me&quot; to reference the current user.  [required]
+* `user_id`: Album user ID  [required]
 
 **Options**:
 
@@ -1157,7 +1159,7 @@ immichpy assets update-asset [OPTIONS] {id}
 * `--longitude <float range>`: Longitude coordinate  [-180&lt;=x&lt;=180]
 * `--rating <int range>`: Rating in range [1-5] (starred), -1 (rejected), or null (unrated)  [-1&lt;=x&lt;=5]
 * `--visibility <archive|timeline|hidden|locked>`: Asset visibility
-* `--unset <live-photo-video-id|rating>`: Set a field to null, repeat for several
+* `--unset <description|live-photo-video-id|rating>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy assets update-asset-metadata`
@@ -1209,7 +1211,7 @@ immichpy assets update-assets [OPTIONS]
 * `--rating <int range>`: Rating in range [1-5] (starred), -1 (rejected), or null (unrated)  [-1&lt;=x&lt;=5]
 * `--time-zone <str>`: Time zone (IANA timezone)
 * `--visibility <archive|timeline|hidden|locked>`: Asset visibility
-* `--unset <duplicate-id|rating>`: Set a field to null, repeat for several
+* `--unset <description|duplicate-id|rating>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy assets update-bulk-asset-metadata`
@@ -1290,7 +1292,7 @@ immichpy assets view-asset [OPTIONS] {id}
 
 * `--edited <true|false>`: Return edited asset if available
 * `--key <str>`
-* `--size <original|fullsize|preview|thumbnail>`
+* `--size <fullsize|preview|thumbnail>`
 * `--slug <str>`
 * `--help`: Show this message and exit.
 
@@ -1528,6 +1530,8 @@ immichpy auth [OPTIONS] COMMAND [ARGS]...
 
 * `change-password`: Change password
 * `change-pin-code`: Change pin code
+* `create-auth-code`: Create app login code
+* `exchange-auth-code`: Exchange app login code
 * `finish-o-auth`: Finish OAuth
 * `get-auth-status`: Retrieve auth status
 * `link-o-auth-account`: Link OAuth account
@@ -1583,15 +1587,53 @@ immichpy auth change-pin-code [OPTIONS]
 
 **Options**:
 
-* `--new-pin-code <str>`: New PIN code (4-6 digits)  [required]
+* `--new-pin-code <str>`: New PIN code (6 digits)
+
+Example: 123456  [required]
+
 * `--password <str>`: User password (required if PIN code is not provided)
 
 Example: password
 
-* `--pin-code <str>`: New PIN code (4-6 digits)
+* `--pin-code <str>`: New PIN code (6 digits)
 
 Example: 123456
 
+* `--help`: Show this message and exit.
+
+### `immichpy auth create-auth-code`
+
+Create app login code
+
+<a href="https://api.immich.app/endpoints/authentication/createAuthCode">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy auth create-auth-code [OPTIONS]
+```
+
+**Options**:
+
+* `--code-challenge <str>`: PKCE code challenge (S256, base64url)  [required]
+* `--help`: Show this message and exit.
+
+### `immichpy auth exchange-auth-code`
+
+Exchange app login code
+
+<a href="https://api.immich.app/endpoints/authentication/exchangeAuthCode">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy auth exchange-auth-code [OPTIONS]
+```
+
+**Options**:
+
+* `--code <str>`: One-time code  [required]
+* `--code-verifier <str>`: PKCE code verifier (base64url)  [required]
 * `--help`: Show this message and exit.
 
 ### `immichpy auth finish-o-auth`
@@ -1755,7 +1797,7 @@ immichpy auth reset-pin-code [OPTIONS]
 
 Example: password
 
-* `--pin-code <str>`: New PIN code (4-6 digits)
+* `--pin-code <str>`: New PIN code (6 digits)
 
 Example: 123456
 
@@ -1775,7 +1817,7 @@ immichpy auth setup-pin-code [OPTIONS]
 
 **Options**:
 
-* `--pin-code <str>`: PIN code (4-6 digits)
+* `--pin-code <str>`: PIN code (6 digits)
 
 Example: 123456  [required]
 
@@ -1807,6 +1849,7 @@ Example: Admin  [required]
 
 Example: password  [required]
 
+* `--unset <name>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy auth start-o-auth`
@@ -1862,7 +1905,7 @@ immichpy auth unlock-auth-session [OPTIONS]
 
 Example: password
 
-* `--pin-code <str>`: New PIN code (4-6 digits)
+* `--pin-code <str>`: New PIN code (6 digits)
 
 Example: 123456
 
@@ -2124,6 +2167,9 @@ immichpy config-admin [OPTIONS] COMMAND [ARGS]...
 
 * `get-admin-config`: Get the admin configuration
 * `get-admin-config-defaults`: Get the system configuration defaults
+* `get-admin-config-fields`: Get the admin configuration fields
+* `get-admin-storage-template-options`: Get storage template options
+* `preview-storage-template`: Preview a storage template
 * `update-admin-config`: Update the system configuration
 
 ### `immichpy config-admin get-admin-config`
@@ -2158,6 +2204,55 @@ immichpy config-admin get-admin-config-defaults [OPTIONS]
 
 * `--help`: Show this message and exit.
 
+### `immichpy config-admin get-admin-config-fields`
+
+Get the admin configuration fields
+
+<a href="https://api.immich.app/endpoints/config-admin/getAdminConfigFields">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy config-admin get-admin-config-fields [OPTIONS]
+```
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+### `immichpy config-admin get-admin-storage-template-options`
+
+Get storage template options
+
+<a href="https://api.immich.app/endpoints/config-admin/getAdminStorageTemplateOptions">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy config-admin get-admin-storage-template-options [OPTIONS]
+```
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+### `immichpy config-admin preview-storage-template`
+
+Preview a storage template
+
+<a href="https://api.immich.app/endpoints/config-admin/previewStorageTemplate">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy config-admin preview-storage-template [OPTIONS]
+```
+
+**Options**:
+
+* `--template <str>`: Storage template  [required]
+* `--help`: Show this message and exit.
+
 ### `immichpy config-admin update-admin-config`
 
 Update the system configuration
@@ -2172,7 +2267,6 @@ immichpy config-admin update-admin-config [OPTIONS]
 
 **Options**:
 
-* `--backup-beta <true|false>`: Whether the backups feature is enabled
 * `--backup-database-cron-expression <str>`: Cron expression  [required]
 * `--backup-database-enabled`: Enabled  [required]
 * `--backup-database-keep-last-amount <int range>`: Keep last amount  [1&lt;=x&lt;=9007199254740991; required]
@@ -2202,14 +2296,17 @@ immichpy config-admin update-admin-config [OPTIONS]
 * `--ffmpeg-two-pass`: Two pass  [required]
 * `--image-colorspace <srgb|p3>`: Colorspace  [required]
 * `--image-extract-embedded`: Extract embedded  [required]
+* `--image-fullsize-effort <low|medium|high|max>`: Image effort  [required]
 * `--image-fullsize-enabled`: Enabled  [required]
 * `--image-fullsize-format <jpeg|jxl|webp>`: Image format  [required]
 * `--image-fullsize-progressive <true|false>`: Progressive
 * `--image-fullsize-quality <int range>`: Quality  [1&lt;=x&lt;=100; required]
+* `--image-preview-effort <low|medium|high|max>`: Image effort  [required]
 * `--image-preview-format <jpeg|jxl|webp>`: Image format  [required]
 * `--image-preview-progressive <true|false>`: Progressive
 * `--image-preview-quality <int range>`: Quality  [1&lt;=x&lt;=100; required]
 * `--image-preview-size <int range>`: Size  [1&lt;=x&lt;=9007199254740991; required]
+* `--image-thumbnail-effort <low|medium|high|max>`: Image effort  [required]
 * `--image-thumbnail-format <jpeg|jxl|webp>`: Image format  [required]
 * `--image-thumbnail-progressive <true|false>`: Progressive
 * `--image-thumbnail-quality <int range>`: Quality  [1&lt;=x&lt;=100; required]
@@ -2271,8 +2368,15 @@ immichpy config-admin update-admin-config [OPTIONS]
 * `--nightly-tasks-database-cleanup`: Database cleanup  [required]
 * `--nightly-tasks-generate-memories`: Generate memories  [required]
 * `--nightly-tasks-missing-thumbnails`: Missing thumbnails  [required]
+* `--nightly-tasks-remove-stale-uploads`: Remove stale uploads  [required]
 * `--nightly-tasks-start-time <str>`: Start time (HH:MM)  [required]
 * `--nightly-tasks-sync-quota-usage`: Sync quota usage  [required]
+* `--notifications-apprise-config-id <str>`: Apprise configuration ID the username and password belong to  [required]
+* `--notifications-apprise-enabled`: Whether Apprise notifications are enabled  [required]
+* `--notifications-apprise-password <str>`: Apprise API password  [required]
+* `--notifications-apprise-timeout <int range>`: Request timeout in seconds  [1&lt;=x&lt;=300; required]
+* `--notifications-apprise-url <str>`: Apprise API server URL  [required]
+* `--notifications-apprise-username <str>`: Apprise API username  [required]
 * `--notifications-smtp-enabled`: Whether SMTP email notifications are enabled  [required]
 * `--notifications-smtp-from <str>`: Email address to send from  [required]
 * `--notifications-smtp-reply-to <str>`: Email address for replies  [required]
@@ -2321,8 +2425,13 @@ immichpy config-admin update-admin-config [OPTIONS]
 * `--theme-custom-css <str>`: Custom CSS for theming  [required]
 * `--trash-days <int range>`: Days  [0&lt;=x&lt;=9007199254740991; required]
 * `--trash-enabled`: Enabled  [required]
+* `--upload-max-age <int range>`: Lifetime of an incomplete upload in seconds  [1&lt;=x&lt;=9007199254740991; required]
+* `--upload-max-append-size <int range>`: Maximum content size of a single upload request in bytes  [1&lt;=x&lt;=9007199254740991; required]
+* `--upload-max-size <int range>`: Maximum upload size in bytes  [1&lt;=x&lt;=9007199254740991; required]
+* `--upload-min-append-size <int range>`: Minimum content size of a single upload request in bytes  [0&lt;=x&lt;=9007199254740991; required]
+* `--upload-min-size <int range>`: Minimum size in bytes of an upload that is not sent in one request  [1&lt;=x&lt;=9007199254740991; required]
 * `--user-delete-delay <int range>`: Delete delay  [1&lt;=x&lt;=9007199254740991; required]
-* `--unset <oauth-default-storage-quota|passkey-domain>`: Set a field to null, repeat for several
+* `--unset <oauth-default-storage-quota|passkey-domain|upload-max-append-size|upload-max-size|upload-min-append-size>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ## `immichpy config-public`
@@ -3159,7 +3268,7 @@ immichpy maintenance-admin get-integrity-report [OPTIONS]
 **Options**:
 
 * `--cursor <str>`: Cursor for pagination
-* `--limit <int range>`: Number of items per page  [0&lt;=x&lt;=9007199254740991]
+* `--limit <int range>`: Number of items per page  [x&lt;=9007199254740991]
 * `--type <untracked_file|missing_file|checksum_mismatch>`: [required]
 * `--help`: Show this message and exit.
 
@@ -3591,6 +3700,7 @@ immichpy notifications [OPTIONS] COMMAND [ARGS]...
 
 * `delete-notification`: Delete a notification
 * `delete-notifications`: Delete notifications
+* `get-apprise-tags`: Retrieve Apprise tags
 * `get-notification`: Get a notification
 * `get-notifications`: Retrieve notifications
 * `update-notification`: Update a notification
@@ -3631,6 +3741,22 @@ immichpy notifications delete-notifications [OPTIONS]
 **Options**:
 
 * `--ids <uuid>`: Notification IDs to delete  [required]
+* `--help`: Show this message and exit.
+
+### `immichpy notifications get-apprise-tags`
+
+Retrieve Apprise tags
+
+<a href="https://api.immich.app/endpoints/notifications/getAppriseTags">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy notifications get-apprise-tags [OPTIONS]
+```
+
+**Options**:
+
 * `--help`: Show this message and exit.
 
 ### `immichpy notifications get-notification`
@@ -3739,7 +3865,9 @@ immichpy notifications-admin [OPTIONS] COMMAND [ARGS]...
 **Commands**:
 
 * `create-notification`: Create a notification
-* `get-notification-template-admin`: Render email template
+* `get-notification-template-admin`: Render email template (DEPRECATED)
+* `preview-notification-template-admin`: Preview email template
+* `send-test-apprise-admin`: Test Apprise connection
 * `send-test-email-admin`: Send test email
 
 ### `immichpy notifications-admin create-notification`
@@ -3793,6 +3921,49 @@ immichpy notifications-admin get-notification-template-admin [OPTIONS] {name}
 * `--template <str>`: Template name  [required]
 * `--help`: Show this message and exit.
 
+### `immichpy notifications-admin preview-notification-template-admin`
+
+Preview email template
+
+<a href="https://api.immich.app/endpoints/notifications-admin/previewNotificationTemplateAdmin">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy notifications-admin preview-notification-template-admin [OPTIONS] {name}:<test|welcome|reset-password|album-invite|album-update>
+```
+
+**Arguments**:
+
+* `name:<test|welcome|reset-password|album-invite|album-update>`: [required]
+
+**Options**:
+
+* `--template <str>`: Template name  [required]
+* `--help`: Show this message and exit.
+
+### `immichpy notifications-admin send-test-apprise-admin`
+
+Test Apprise connection
+
+<a href="https://api.immich.app/endpoints/notifications-admin/sendTestAppriseAdmin">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy notifications-admin send-test-apprise-admin [OPTIONS]
+```
+
+**Options**:
+
+* `--config-id <str>`: Apprise configuration ID the username and password belong to  [required]
+* `--enabled`: Whether Apprise notifications are enabled  [required]
+* `--password <str>`: Apprise API password  [required]
+* `--timeout <int range>`: Request timeout in seconds  [1&lt;=x&lt;=300; required]
+* `--url <str>`: Apprise API server URL  [required]
+* `--username <str>`: Apprise API username  [required]
+* `--help`: Show this message and exit.
+
 ### `immichpy notifications-admin send-test-email-admin`
 
 Send test email
@@ -3837,7 +4008,6 @@ immichpy partners [OPTIONS] COMMAND [ARGS]...
 **Commands**:
 
 * `create-partner`: Create a partner
-* `create-partner-deprecated`: Create a partner (DEPRECATED)
 * `get-partners`: Retrieve partners
 * `remove-partner`: Remove a partner
 * `update-partner`: Update a partner
@@ -3857,26 +4027,6 @@ immichpy partners create-partner [OPTIONS]
 **Options**:
 
 * `--shared-with-id <uuid>`: User ID to share with  [required]
-* `--help`: Show this message and exit.
-
-### `immichpy partners create-partner-deprecated`
-
-Create a partner
-
-<a href="https://api.immich.app/endpoints/partners/createPartnerDeprecated">Immich API documentation</a>
-
-**Usage**:
-
-```console
-immichpy partners create-partner-deprecated [OPTIONS] {id}
-```
-
-**Arguments**:
-
-* `id`: [required]
-
-**Options**:
-
 * `--help`: Show this message and exit.
 
 ### `immichpy partners get-partners`
@@ -4163,7 +4313,7 @@ immichpy people create-person [OPTIONS]
 * `--is-favorite <true|false>`: Mark as favorite
 * `--is-hidden <true|false>`: Person visibility (hidden)
 * `--name <str>`: Person name
-* `--unset <birth-date|color>`: Set a field to null, repeat for several
+* `--unset <birth-date|color|name>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy people delete-people`
@@ -4436,7 +4586,7 @@ immichpy people update-person [OPTIONS] {id}
 * `--is-hidden <true|false>`: Person visibility (hidden)
 * `--name <str>`: Person name
 * `--user-id <uuid>`: Restrict the update to the person record of this User ID
-* `--unset <birth-date|color>`: Set a field to null, repeat for several
+* `--unset <birth-date|color|name>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy people upsert-people-users`
@@ -4648,7 +4798,7 @@ immichpy queues get-queue-jobs [OPTIONS] {name}:<thumbnailGeneration|metadataExt
 
 **Options**:
 
-* `--status <active|failed|completed|delayed|waiting|paused>`: Filter jobs by status
+* `--status <active|failed|completed|delayed|waiting>`: Filter jobs by status
 * `--help`: Show this message and exit.
 
 ### `immichpy queues get-queues`
@@ -5511,6 +5661,7 @@ Example: 2024-01-01T00:00:00.000Z
 
 Example: 2024-01-01T00:00:00.000Z
 
+* `--cursor <str>`: Cursor for the next page of results
 * `--filter-album-ids-all <uuid>`
 * `--filter-album-ids-any <uuid>`
 * `--filter-album-ids-none <uuid>`
@@ -5988,6 +6139,7 @@ immichpy sessions create-session [OPTIONS]
 * `--device-os <str>`: Device OS
 * `--device-type <str>`: Device type
 * `--duration <int range>`: Session duration in seconds  [1&lt;=x&lt;=9007199254740991]
+* `--unset <device-os|device-type>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy sessions delete-all-sessions`
@@ -6508,7 +6660,7 @@ immichpy sync delete-sync-ack [OPTIONS]
 
 **Options**:
 
-* `--types <AuthUserV1|AuthUserV2|UserV1|UserDeleteV1|AssetV1|AssetV2|AssetDeleteV1|AssetExifV1|AssetEditV1|AssetEditDeleteV1|AssetMetadataV1|AssetMetadataDeleteV1|AssetOcrV1|AssetOcrDeleteV1|PartnerV1|PartnerDeleteV1|PartnerAssetV1|PartnerAssetV2|PartnerAssetBackfillV1|PartnerAssetBackfillV2|PartnerAssetDeleteV1|PartnerAssetExifV1|PartnerAssetExifBackfillV1|PartnerStackBackfillV1|PartnerStackDeleteV1|PartnerStackV1|AlbumV1|AlbumV2|AlbumDeleteV1|AlbumUserV1|AlbumUserBackfillV1|AlbumUserDeleteV1|AlbumAssetCreateV1|AlbumAssetCreateV2|AlbumAssetUpdateV1|AlbumAssetUpdateV2|AlbumAssetBackfillV1|AlbumAssetBackfillV2|AlbumAssetExifCreateV1|AlbumAssetExifUpdateV1|AlbumAssetExifBackfillV1|AlbumToAssetV1|AlbumToAssetDeleteV1|AlbumToAssetBackfillV1|MemoryV1|MemoryV2|MemoryDeleteV1|MemoryToAssetV1|MemoryToAssetV2|MemoryToAssetDeleteV1|StackV1|StackDeleteV1|PersonV1|PersonDeleteV1|AssetFaceV1|AssetFaceV2|AssetFaceV3|AssetFaceDeleteV1|UserMetadataV1|UserMetadataDeleteV1|SyncAckV1|SyncResetV1|SyncCompleteV1>`: Sync entity types to delete acks for
+* `--types <AuthUserV1|AuthUserV2|UserV1|UserDeleteV1|AssetV1|AssetV2|AssetDeleteV1|AssetExifV1|AssetEditV1|AssetEditDeleteV1|AssetMetadataV1|AssetMetadataDeleteV1|AssetOcrV1|AssetOcrDeleteV1|PartnerV1|PartnerDeleteV1|PartnerAssetV1|PartnerAssetV2|PartnerAssetBackfillV1|PartnerAssetBackfillV2|PartnerAssetDeleteV1|PartnerAssetExifV1|PartnerAssetExifBackfillV1|PartnerStackBackfillV1|PartnerStackDeleteV1|PartnerStackV1|AlbumV1|AlbumV2|AlbumV3|AlbumDeleteV1|AlbumUserV1|AlbumUserBackfillV1|AlbumUserDeleteV1|AlbumAssetCreateV1|AlbumAssetCreateV2|AlbumAssetUpdateV1|AlbumAssetUpdateV2|AlbumAssetBackfillV1|AlbumAssetBackfillV2|AlbumAssetExifCreateV1|AlbumAssetExifUpdateV1|AlbumAssetExifBackfillV1|AlbumToAssetV1|AlbumToAssetDeleteV1|AlbumToAssetBackfillV1|MemoryV1|MemoryV2|MemoryDeleteV1|MemoryToAssetV1|MemoryToAssetV2|MemoryToAssetDeleteV1|StackV1|StackDeleteV1|PersonV1|PersonDeleteV1|AssetFaceV1|AssetFaceV2|AssetFaceV3|AssetFaceDeleteV1|UserMetadataV1|UserMetadataDeleteV1|SyncAckV1|SyncResetV1|SyncCompleteV1|SyncPendingResetV1>`: Sync entity types to delete acks for
 * `--help`: Show this message and exit.
 
 ### `immichpy sync get-sync-ack`
@@ -6542,7 +6694,7 @@ immichpy sync get-sync-stream [OPTIONS]
 **Options**:
 
 * `--reset <true|false>`: Reset sync state
-* `--types <AlbumsV1|AlbumsV2|AlbumUsersV1|AlbumToAssetsV1|AlbumAssetsV1|AlbumAssetsV2|AlbumAssetExifsV1|AssetsV1|AssetsV2|AssetExifsV1|AssetEditsV1|AssetMetadataV1|AssetOcrV1|AuthUsersV1|AuthUsersV2|MemoriesV1|MemoriesV2|MemoryToAssetsV1|MemoryToAssetsV2|PartnersV1|PartnerAssetsV1|PartnerAssetsV2|PartnerAssetExifsV1|PartnerStacksV1|StacksV1|UsersV1|PeopleV1|AssetFacesV1|AssetFacesV2|AssetFacesV3|UserMetadataV1>`: Sync request types  [required]
+* `--types <AlbumsV2|AlbumsV3|AlbumUsersV1|AlbumToAssetsV1|AlbumAssetsV2|AlbumAssetExifsV1|AssetsV2|AssetExifsV1|AssetEditsV1|AssetMetadataV1|AssetOcrV1|AuthUsersV1|AuthUsersV2|MemoriesV1|MemoriesV2|MemoryToAssetsV1|MemoryToAssetsV2|PartnersV1|PartnerAssetsV2|PartnerAssetExifsV1|PartnerStacksV1|StacksV1|UsersV1|PeopleV1|AssetFacesV2|AssetFacesV3|UserMetadataV1|PendingResetV1>`: Sync request types  [required]
 * `--help`: Show this message and exit.
 
 ### `immichpy sync send-sync-ack`
@@ -6582,7 +6734,7 @@ immichpy system-config [OPTIONS] COMMAND [ARGS]...
 
 * `get-config`: Get system configuration (DEPRECATED)
 * `get-config-defaults`: Get system configuration defaults (DEPRECATED)
-* `get-storage-template-options`: Get storage template options
+* `get-storage-template-options`: Get storage template options (DEPRECATED)
 * `update-config`: Update system configuration (DEPRECATED)
 
 ### `immichpy system-config get-config`
@@ -6647,7 +6799,6 @@ immichpy system-config update-config [OPTIONS]
 
 **Options**:
 
-* `--backup-beta <true|false>`: Whether the backups feature is enabled
 * `--backup-database-cron-expression <str>`: Cron expression  [required]
 * `--backup-database-enabled`: Enabled  [required]
 * `--backup-database-keep-last-amount <int range>`: Keep last amount  [1&lt;=x&lt;=9007199254740991; required]
@@ -6677,14 +6828,17 @@ immichpy system-config update-config [OPTIONS]
 * `--ffmpeg-two-pass`: Two pass  [required]
 * `--image-colorspace <srgb|p3>`: Colorspace  [required]
 * `--image-extract-embedded`: Extract embedded  [required]
+* `--image-fullsize-effort <low|medium|high|max>`: Image effort  [required]
 * `--image-fullsize-enabled`: Enabled  [required]
 * `--image-fullsize-format <jpeg|jxl|webp>`: Image format  [required]
 * `--image-fullsize-progressive <true|false>`: Progressive
 * `--image-fullsize-quality <int range>`: Quality  [1&lt;=x&lt;=100; required]
+* `--image-preview-effort <low|medium|high|max>`: Image effort  [required]
 * `--image-preview-format <jpeg|jxl|webp>`: Image format  [required]
 * `--image-preview-progressive <true|false>`: Progressive
 * `--image-preview-quality <int range>`: Quality  [1&lt;=x&lt;=100; required]
 * `--image-preview-size <int range>`: Size  [1&lt;=x&lt;=9007199254740991; required]
+* `--image-thumbnail-effort <low|medium|high|max>`: Image effort  [required]
 * `--image-thumbnail-format <jpeg|jxl|webp>`: Image format  [required]
 * `--image-thumbnail-progressive <true|false>`: Progressive
 * `--image-thumbnail-quality <int range>`: Quality  [1&lt;=x&lt;=100; required]
@@ -6746,8 +6900,15 @@ immichpy system-config update-config [OPTIONS]
 * `--nightly-tasks-database-cleanup`: Database cleanup  [required]
 * `--nightly-tasks-generate-memories`: Generate memories  [required]
 * `--nightly-tasks-missing-thumbnails`: Missing thumbnails  [required]
+* `--nightly-tasks-remove-stale-uploads`: Remove stale uploads  [required]
 * `--nightly-tasks-start-time <str>`: Start time (HH:MM)  [required]
 * `--nightly-tasks-sync-quota-usage`: Sync quota usage  [required]
+* `--notifications-apprise-config-id <str>`: Apprise configuration ID the username and password belong to  [required]
+* `--notifications-apprise-enabled`: Whether Apprise notifications are enabled  [required]
+* `--notifications-apprise-password <str>`: Apprise API password  [required]
+* `--notifications-apprise-timeout <int range>`: Request timeout in seconds  [1&lt;=x&lt;=300; required]
+* `--notifications-apprise-url <str>`: Apprise API server URL  [required]
+* `--notifications-apprise-username <str>`: Apprise API username  [required]
 * `--notifications-smtp-enabled`: Whether SMTP email notifications are enabled  [required]
 * `--notifications-smtp-from <str>`: Email address to send from  [required]
 * `--notifications-smtp-reply-to <str>`: Email address for replies  [required]
@@ -6796,8 +6957,13 @@ immichpy system-config update-config [OPTIONS]
 * `--theme-custom-css <str>`: Custom CSS for theming  [required]
 * `--trash-days <int range>`: Days  [0&lt;=x&lt;=9007199254740991; required]
 * `--trash-enabled`: Enabled  [required]
+* `--upload-max-age <int range>`: Lifetime of an incomplete upload in seconds  [1&lt;=x&lt;=9007199254740991; required]
+* `--upload-max-append-size <int range>`: Maximum content size of a single upload request in bytes  [1&lt;=x&lt;=9007199254740991; required]
+* `--upload-max-size <int range>`: Maximum upload size in bytes  [1&lt;=x&lt;=9007199254740991; required]
+* `--upload-min-append-size <int range>`: Minimum content size of a single upload request in bytes  [0&lt;=x&lt;=9007199254740991; required]
+* `--upload-min-size <int range>`: Minimum size in bytes of an upload that is not sent in one request  [1&lt;=x&lt;=9007199254740991; required]
 * `--user-delete-delay <int range>`: Delete delay  [1&lt;=x&lt;=9007199254740991; required]
-* `--unset <oauth-default-storage-quota|passkey-domain>`: Set a field to null, repeat for several
+* `--unset <oauth-default-storage-quota|passkey-domain|upload-max-append-size|upload-max-size|upload-min-append-size>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ## `immichpy system-metadata`
@@ -6907,10 +7073,12 @@ immichpy tags [OPTIONS] COMMAND [ARGS]...
 **Commands**:
 
 * `bulk-tag-assets`: Tag assets
+* `bulk-untag-assets`: Untag assets
 * `create-tag`: Create a tag
 * `delete-tag`: Delete a tag
 * `get-all-tags`: Retrieve tags
 * `get-tag-by-id`: Retrieve a tag
+* `query-tags-for-assets`: Retrieve tags for assets
 * `tag-assets`: Tag assets
 * `untag-assets`: Untag assets
 * `update-tag`: Update a tag
@@ -6926,6 +7094,24 @@ Tag assets
 
 ```console
 immichpy tags bulk-tag-assets [OPTIONS]
+```
+
+**Options**:
+
+* `--asset-ids <uuid>`: Asset IDs  [required]
+* `--tag-ids <uuid>`: Tag IDs  [required]
+* `--help`: Show this message and exit.
+
+### `immichpy tags bulk-untag-assets`
+
+Untag assets
+
+<a href="https://api.immich.app/endpoints/tags/bulkUntagAssets">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy tags bulk-untag-assets [OPTIONS]
 ```
 
 **Options**:
@@ -7008,6 +7194,23 @@ immichpy tags get-tag-by-id [OPTIONS] {id}
 
 **Options**:
 
+* `--help`: Show this message and exit.
+
+### `immichpy tags query-tags-for-assets`
+
+Retrieve tags for assets
+
+<a href="https://api.immich.app/endpoints/tags/queryTagsForAssets">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy tags query-tags-for-assets [OPTIONS]
+```
+
+**Options**:
+
+* `--asset-ids <uuid>`: Asset IDs to retrieve tags for  [required]
 * `--help`: Show this message and exit.
 
 ### `immichpy tags tag-assets`
@@ -7132,6 +7335,7 @@ immichpy timeline get-time-bucket [OPTIONS]
 
 Example: 11.075683,49.416711,11.117589,49.454875
 
+* `--has-coordinates <true|false>`: Filter by GPS coordinates (true for assets with coordinates only, false for assets without)
 * `--is-favorite <true|false>`: Filter by favorite status (true for favorites only, false for non-favorites only)
 * `--is-trashed <true|false>`: Filter by trash status (true for trashed assets only, false for non-trashed only)
 * `--key <str>`
@@ -7170,6 +7374,7 @@ immichpy timeline get-time-buckets [OPTIONS]
 
 Example: 11.075683,49.416711,11.117589,49.454875
 
+* `--has-coordinates <true|false>`: Filter by GPS coordinates (true for assets with coordinates only, false for assets without)
 * `--is-favorite <true|false>`: Filter by favorite status (true for favorites only, false for non-favorites only)
 * `--is-trashed <true|false>`: Filter by trash status (true for trashed assets only, false for non-trashed only)
 * `--key <str>`
@@ -7254,6 +7459,167 @@ immichpy trash restore-trash [OPTIONS]
 
 **Options**:
 
+* `--help`: Show this message and exit.
+
+## `immichpy upload`
+
+Endpoints for resumable uploads, which transfer an asset over one or more requests and can continue after an interruption.
+
+<a href="https://api.immich.app/endpoints/upload">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy upload [OPTIONS] COMMAND [ARGS]...
+```
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+**Commands**:
+
+* `cancel-upload`: Cancel an upload
+* `get-upload-options`: Get upload options
+* `get-upload-status`: Get upload status
+* `resume-upload`: Resume an upload
+* `start-upload`: Start an upload
+* `upload-sidecar`: Upload a sidecar
+
+### `immichpy upload cancel-upload`
+
+Cancel an upload
+
+<a href="https://api.immich.app/endpoints/upload/cancelUpload">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy upload cancel-upload [OPTIONS] {id}
+```
+
+**Arguments**:
+
+* `id`: [required]
+
+**Options**:
+
+* `--key <str>`
+* `--slug <str>`
+* `--help`: Show this message and exit.
+
+### `immichpy upload get-upload-options`
+
+Get upload options
+
+<a href="https://api.immich.app/endpoints/upload/getUploadOptions">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy upload get-upload-options [OPTIONS]
+```
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+### `immichpy upload get-upload-status`
+
+Get upload status
+
+<a href="https://api.immich.app/endpoints/upload/getUploadStatus">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy upload get-upload-status [OPTIONS] {id}
+```
+
+**Arguments**:
+
+* `id`: [required]
+
+**Options**:
+
+* `--key <str>`
+* `--slug <str>`
+* `--help`: Show this message and exit.
+
+### `immichpy upload resume-upload`
+
+Resume an upload
+
+<a href="https://api.immich.app/endpoints/upload/resumeUpload">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy upload resume-upload [OPTIONS] {id}
+```
+
+**Arguments**:
+
+* `id`: [required]
+
+**Options**:
+
+* `--body <path>`
+* `--key <str>`
+* `--slug <str>`
+* `--upload-complete <str>`: Structured boolean indicating whether this request completes the file.  [required]
+* `--upload-length <int range>`: [x&gt;=0]
+* `--upload-offset <int range>`: Non-negative byte offset indicating the starting position of the data in the request body within the entire file.  [x&gt;=0; required]
+* `--help`: Show this message and exit.
+
+### `immichpy upload start-upload`
+
+Start an upload
+
+<a href="https://api.immich.app/endpoints/upload/startUpload">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy upload start-upload [OPTIONS]
+```
+
+**Options**:
+
+* `--body <path>`
+* `--key <str>`
+* `--repr-digest <str>`: RFC 9651 structured dictionary containing an `sha` (bytesequence) checksum used to detect duplicate files and validate data integrity.  [required]
+* `--slug <str>`
+* `--upload-complete <str>`: Structured boolean indicating whether this request completes the file.
+* `--upload-draft-interop-version <int range>`: Indicates the draft version of the RUFH protocol implemented by the client. Clients of the final RFC omit it.  [6&lt;=x&lt;=11]
+* `--upload-length <int range>`: [x&gt;=0]
+* `--x-immich-asset-data <str>`: RFC 9651 structured dictionary with the keys of UploadAssetData
+
+Example: original-file-name=&quot;photo.jpg&quot;, file-created-at=&quot;2024-01-01T00:00:00Z&quot;, file-modified-at=&quot;2024-01-01T00:00:00Z&quot;  [required]
+
+* `--help`: Show this message and exit.
+
+### `immichpy upload upload-sidecar`
+
+Upload a sidecar
+
+<a href="https://api.immich.app/endpoints/upload/uploadSidecar">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy upload upload-sidecar [OPTIONS] {id}
+```
+
+**Arguments**:
+
+* `id`: [required]
+
+**Options**:
+
+* `--body <path>`: [required]
+* `--key <str>`
+* `--slug <str>`
 * `--help`: Show this message and exit.
 
 ## `immichpy users`
@@ -7552,6 +7918,12 @@ immichpy users update-my-preferences [OPTIONS]
 **Options**:
 
 * `--albums-default-asset-order <asc|desc>`: Asset sort order
+* `--apprise-notifications-album-invite <true|false>`: Whether to receive Apprise notifications for album invites
+* `--apprise-notifications-album-update <true|false>`: Whether to receive Apprise notifications for album updates
+* `--apprise-notifications-enabled <true|false>`: Whether Apprise notifications are enabled
+* `--apprise-notifications-tag <str>`: Tag to notify in that configuration
+* `--apprise-notifications-urls <str>`: Apprise URLs to notify
+* `--apprise-notifications-use-server-config <true|false>`: Whether to notify through the Apprise configuration set by the administrator instead of the URLs
 * `--avatar-color <primary|pink|red|yellow|blue|green|purple|orange|gray|amber>`: User avatar color
 * `--cast-g-cast-enabled <true|false>`: Whether Google Cast is enabled
 * `--download-archive-size <int range>`: Maximum archive size in bytes  [1&lt;=x&lt;=9007199254740991]
@@ -7592,11 +7964,10 @@ immichpy users update-my-user [OPTIONS]
 
 **Options**:
 
-* `--avatar-color <str>`: User avatar color
+* `--avatar-color <primary|pink|red|yellow|blue|green|purple|orange|gray|amber>`: User avatar color
 * `--email <str>`: User email
 * `--name <str>`: User name
-* `--password <str>`: User password (deprecated, use change password endpoint)
-* `--unset <avatar-color>`: Set a field to null, repeat for several
+* `--unset <avatar-color|name>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy users get-profile-image-to-file`
@@ -7667,12 +8038,12 @@ immichpy users-admin create-user-admin [OPTIONS]
 
 **Options**:
 
-* `--avatar-color <str>`: User avatar color
+* `--avatar-color <primary|pink|red|yellow|blue|green|purple|orange|gray|amber>`: User avatar color
 * `--email <str>`: User email  [required]
 * `--is-admin <true|false>`: Grant admin privileges
 * `--name <str>`: User name  [required]
 * `--notify <true|false>`: Send notification email
-* `--password <str>`: User password  [required]
+* `--password <str>`: User password (required unless OAuth is enabled)
 * `--pin-code <str>`: PIN code
 
 Example: 123456
@@ -7680,7 +8051,7 @@ Example: 123456
 * `--quota-size-in-bytes <int range>`: Storage quota in bytes  [0&lt;=x&lt;=9007199254740991]
 * `--should-change-password <true|false>`: Require password change on next login
 * `--storage-label <str>`: Storage label
-* `--unset <avatar-color|pin-code|quota-size-in-bytes|storage-label>`: Set a field to null, repeat for several
+* `--unset <avatar-color|name|pin-code|quota-size-in-bytes|storage-label>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy users-admin delete-user-admin`
@@ -7872,7 +8243,7 @@ immichpy users-admin update-user-admin [OPTIONS] {id}
 
 **Options**:
 
-* `--avatar-color <str>`: User avatar color
+* `--avatar-color <primary|pink|red|yellow|blue|green|purple|orange|gray|amber>`: User avatar color
 * `--email <str>`: User email
 * `--is-admin <true|false>`: Grant admin privileges
 * `--name <str>`: User name
@@ -7884,7 +8255,7 @@ Example: 123456
 * `--quota-size-in-bytes <int range>`: Storage quota in bytes  [0&lt;=x&lt;=9007199254740991]
 * `--should-change-password <true|false>`: Require password change on next login
 * `--storage-label <str>`: Storage label
-* `--unset <avatar-color|pin-code|quota-size-in-bytes|storage-label>`: Set a field to null, repeat for several
+* `--unset <avatar-color|name|pin-code|quota-size-in-bytes|storage-label>`: Set a field to null, repeat for several
 * `--help`: Show this message and exit.
 
 ### `immichpy users-admin update-user-preferences-admin`
@@ -7906,6 +8277,12 @@ immichpy users-admin update-user-preferences-admin [OPTIONS] {id}
 **Options**:
 
 * `--albums-default-asset-order <asc|desc>`: Asset sort order
+* `--apprise-notifications-album-invite <true|false>`: Whether to receive Apprise notifications for album invites
+* `--apprise-notifications-album-update <true|false>`: Whether to receive Apprise notifications for album updates
+* `--apprise-notifications-enabled <true|false>`: Whether Apprise notifications are enabled
+* `--apprise-notifications-tag <str>`: Tag to notify in that configuration
+* `--apprise-notifications-urls <str>`: Apprise URLs to notify
+* `--apprise-notifications-use-server-config <true|false>`: Whether to notify through the Apprise configuration set by the administrator instead of the URLs
 * `--avatar-color <primary|pink|red|yellow|blue|green|purple|orange|gray|amber>`: User avatar color
 * `--cast-g-cast-enabled <true|false>`: Whether Google Cast is enabled
 * `--download-archive-size <int range>`: Maximum archive size in bytes  [1&lt;=x&lt;=9007199254740991]
@@ -8118,7 +8495,7 @@ immichpy workflows get-workflow-logs [OPTIONS] {id}
 
 Example: 2024-01-01T00:00:00.000Z
 
-* `--limit <int range>`: Maximum number of logs  [0&lt;=x&lt;=9007199254740991]
+* `--limit <int range>`: Maximum number of logs  [x&lt;=9007199254740991]
 * `--result <completed|halted|error>`: Filter by run result
 * `--help`: Show this message and exit.
 

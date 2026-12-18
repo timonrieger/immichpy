@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID
 
@@ -18,6 +19,11 @@ app = typer.Typer(
 )
 
 
+class CreateSessionUnset(StrEnum):
+    DEVICE_OS = "device-os"
+    DEVICE_TYPE = "device-type"
+
+
 @app.command("create-session", deprecated=False, rich_help_panel="API commands")
 def create_session(
     ctx: typer.Context,
@@ -32,6 +38,9 @@ def create_session(
         min=1,
         max=9007199254740991,
     ),
+    unset: list[CreateSessionUnset] = typer.Option(
+        [], "--unset", help="Set a field to null, repeat for several"
+    ),
 ) -> None:
     """Create a session
 
@@ -45,6 +54,12 @@ def create_session(
         set_nested(json_data, ["deviceType"], device_type)
     if duration is not None:
         set_nested(json_data, ["duration"], duration)
+    for field in unset:
+        set_nested(
+            json_data,
+            {"device-os": ["deviceOS"], "device-type": ["deviceType"]}[field.value],
+            None,
+        )
     session_create_dto = SessionCreateDto.model_validate(json_data)
     kwargs["session_create_dto"] = session_create_dto
     client: AsyncClient = ctx.obj["client"]

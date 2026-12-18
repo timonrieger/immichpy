@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
 from typing import TYPE_CHECKING, Literal
 
 import typer
@@ -11,6 +12,8 @@ if TYPE_CHECKING:
 
 from immichpy.cli.runtime import print_response, run_command, set_nested
 from immichpy.client.generated.models import (
+    AuthCodeCreateDto,
+    AuthCodeExchangeDto,
     ChangePasswordDto,
     LoginCredentialDto,
     OAuthCallbackDto,
@@ -71,7 +74,11 @@ Example: password""",
 def change_pin_code(
     ctx: typer.Context,
     new_pin_code: str = typer.Option(
-        ..., "--new-pin-code", help=r"""New PIN code (4-6 digits)"""
+        ...,
+        "--new-pin-code",
+        help=r"""New PIN code (6 digits)
+
+Example: 123456""",
     ),
     password: str | None = typer.Option(
         None,
@@ -83,7 +90,7 @@ Example: password""",
     pin_code: str | None = typer.Option(
         None,
         "--pin-code",
-        help=r"""New PIN code (4-6 digits)
+        help=r"""New PIN code (6 digits)
 
 Example: 123456""",
     ),
@@ -103,6 +110,50 @@ Example: 123456""",
     kwargs["pin_code_change_dto"] = pin_code_change_dto
     client: AsyncClient = ctx.obj["client"]
     result = run_command(client.auth.change_pin_code, ctx=ctx, **kwargs)
+    print_response(result, ctx=ctx)
+
+
+@app.command("create-auth-code", deprecated=False, rich_help_panel="API commands")
+def create_auth_code(
+    ctx: typer.Context,
+    code_challenge: str = typer.Option(
+        ..., "--code-challenge", help=r"""PKCE code challenge (S256, base64url)"""
+    ),
+) -> None:
+    """Create app login code
+
+    [link=https://api.immich.app/endpoints/authentication/createAuthCode]Immich API documentation[/link]
+    """
+    kwargs = {}
+    json_data = {}
+    set_nested(json_data, ["codeChallenge"], code_challenge)
+    auth_code_create_dto = AuthCodeCreateDto.model_validate(json_data)
+    kwargs["auth_code_create_dto"] = auth_code_create_dto
+    client: AsyncClient = ctx.obj["client"]
+    result = run_command(client.auth.create_auth_code, ctx=ctx, **kwargs)
+    print_response(result, ctx=ctx)
+
+
+@app.command("exchange-auth-code", deprecated=False, rich_help_panel="API commands")
+def exchange_auth_code(
+    ctx: typer.Context,
+    code: str = typer.Option(..., "--code", help=r"""One-time code"""),
+    code_verifier: str = typer.Option(
+        ..., "--code-verifier", help=r"""PKCE code verifier (base64url)"""
+    ),
+) -> None:
+    """Exchange app login code
+
+    [link=https://api.immich.app/endpoints/authentication/exchangeAuthCode]Immich API documentation[/link]
+    """
+    kwargs = {}
+    json_data = {}
+    set_nested(json_data, ["code"], code)
+    set_nested(json_data, ["codeVerifier"], code_verifier)
+    auth_code_exchange_dto = AuthCodeExchangeDto.model_validate(json_data)
+    kwargs["auth_code_exchange_dto"] = auth_code_exchange_dto
+    client: AsyncClient = ctx.obj["client"]
+    result = run_command(client.auth.exchange_auth_code, ctx=ctx, **kwargs)
     print_response(result, ctx=ctx)
 
 
@@ -288,7 +339,7 @@ Example: password""",
     pin_code: str | None = typer.Option(
         None,
         "--pin-code",
-        help=r"""New PIN code (4-6 digits)
+        help=r"""New PIN code (6 digits)
 
 Example: 123456""",
     ),
@@ -316,7 +367,7 @@ def setup_pin_code(
     pin_code: str = typer.Option(
         ...,
         "--pin-code",
-        help=r"""PIN code (4-6 digits)
+        help=r"""PIN code (6 digits)
 
 Example: 123456""",
     ),
@@ -333,6 +384,10 @@ Example: 123456""",
     client: AsyncClient = ctx.obj["client"]
     result = run_command(client.auth.setup_pin_code, ctx=ctx, **kwargs)
     print_response(result, ctx=ctx)
+
+
+class SignUpAdminUnset(StrEnum):
+    NAME = "name"
 
 
 @app.command("sign-up-admin", deprecated=False, rich_help_panel="API commands")
@@ -359,6 +414,9 @@ Example: Admin""",
 
 Example: password""",
     ),
+    unset: list[SignUpAdminUnset] = typer.Option(
+        [], "--unset", help="Set a field to null, repeat for several"
+    ),
 ) -> None:
     """Register admin
 
@@ -369,6 +427,8 @@ Example: password""",
     set_nested(json_data, ["email"], email)
     set_nested(json_data, ["name"], name)
     set_nested(json_data, ["password"], password)
+    for field in unset:
+        set_nested(json_data, {"name": ["name"]}[field.value], None)
     sign_up_dto = SignUpDto.model_validate(json_data)
     kwargs["sign_up_dto"] = sign_up_dto
     client: AsyncClient = ctx.obj["client"]
@@ -434,7 +494,7 @@ Example: password""",
     pin_code: str | None = typer.Option(
         None,
         "--pin-code",
-        help=r"""New PIN code (4-6 digits)
+        help=r"""New PIN code (6 digits)
 
 Example: 123456""",
     ),
