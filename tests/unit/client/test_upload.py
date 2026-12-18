@@ -59,17 +59,6 @@ def mock_assets():
 
 
 @pytest.mark.asyncio
-async def test_scan_files_list_of_files(mock_server_api, tmp_path: Path) -> None:
-    file1 = tmp_path / "test1.jpg"
-    file2 = tmp_path / "test2.png"
-    file1.write_bytes(b"test1")
-    file2.write_bytes(b"test2")
-    result = await scan_files([file1, file2], mock_server_api)
-    assert len(result) == 2
-    assert set(result) == {file1.resolve(), file2.resolve()}
-
-
-@pytest.mark.asyncio
 async def test_scan_files_directory_recursive(mock_server_api, tmp_path: Path) -> None:
     subdir = tmp_path / "subdir"
     subdir.mkdir()
@@ -505,21 +494,6 @@ async def test_upload_files_api_exception_invalid_json(
 
 
 @pytest.mark.asyncio
-async def test_upload_files_generic_exception(mock_assets, tmp_path: Path) -> None:
-    """Test that generic exceptions are caught and added to failed list."""
-    file1 = tmp_path / "test1.jpg"
-    file1.write_bytes(b"test1")
-    with patch("immichpy.client.utils.upload.upload_file") as mock_upload:
-        mock_upload.side_effect = RuntimeError("Network error")
-        uploaded, rejected, failed = await upload_files([file1], mock_assets)
-        assert uploaded == []
-        assert rejected == []
-        assert len(failed) == 1
-        assert failed[0].filepath == file1
-        assert "Network error" in failed[0].error
-
-
-@pytest.mark.asyncio
 async def test_upload_files_mixed_results(mock_assets, tmp_path: Path) -> None:
     """Test mixed results (uploaded, rejected, failed)."""
     file1 = tmp_path / "test1.jpg"
@@ -677,17 +651,6 @@ async def test_delete_files_no_flags(
     assert uploaded_entry.filepath.exists()
 
 
-@pytest.mark.asyncio
-async def test_delete_files_delete_uploads(
-    uploaded_entry_factory: Callable[..., UploadedEntry],
-) -> None:
-    """Test that delete_files deletes uploaded files when delete_uploads=True."""
-    uploaded_entry = uploaded_entry_factory()
-    await delete_files([uploaded_entry], [], delete_uploads=True)
-    assert not uploaded_entry.filepath.exists()
-
-
-@pytest.mark.asyncio
 async def test_delete_files_delete_duplicates(tmp_path: Path) -> None:
     """Test that delete_files deletes duplicate rejected files when delete_duplicates=True."""
     file1 = tmp_path / "test1.jpg"

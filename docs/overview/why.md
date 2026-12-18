@@ -1,3 +1,7 @@
+---
+description: Why use immichpy instead of hand-written HTTP calls to the Immich API. It is generated from the OpenAPI schema, tracks every Immich release and keeps lock-in minimal.
+---
+
 # Why immichpy?
 
 ## 1. Thin, schema-driven design

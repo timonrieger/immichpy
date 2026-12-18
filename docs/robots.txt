@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://immichpy.timonrieger.de/sitemap.xml

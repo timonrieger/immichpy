@@ -1,4 +1,4 @@
-# Reference
+# CLI Reference
 
 **Usage**:
 
@@ -9,7 +9,7 @@ immichpy [OPTIONS] COMMAND [ARGS]...
 **Options**:
 
 * `-v, --verbose`: Show verbose output.
-* `--format <pretty|json|table>`: Output format of the CLI.  [env var: IMMICH_FORMAT; default: pretty]
+* `--format <pretty|json|table|toml>`: Output format of the CLI.  [env var: IMMICH_FORMAT; default: pretty]
 * `--api-key <str>`: Authorize via API key (get one <a href="https://my.immich.app/user-settings?isOpen=api-keys">here</a>).  [env var: IMMICH_API_KEY]
 * `--access-token <str>`: Authorize via access token.  [env var: IMMICH_ACCESS_TOKEN]
 * `--base-url <str>`: The server to connect to.  [env var: IMMICH_API_URL]

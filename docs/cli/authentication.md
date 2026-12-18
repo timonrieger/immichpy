@@ -1,4 +1,4 @@
-# Authentication
+# CLI Authentication
 
 The CLI supports three ways to provide credentials, applied in this priority order (highest first):
 
@@ -20,6 +20,6 @@ See [Getting Started](getting-started.md#create-a-profile) for a walkthrough.
 | `IMMICH_API_KEY` | API key | `--api-key` |
 | `IMMICH_ACCESS_TOKEN` | Access token | `--access-token` |
 | `IMMICH_PROFILE` | Profile name | `--profile` |
-| `IMMICH_FORMAT` | Output format (`pretty`, `json`, `table`) | `--format` |
+| `IMMICH_FORMAT` | Output format (`pretty`, `json`, `table`, `toml`) | `--format` |
 
 See the [CLI Reference](./reference.md) for full details on each flag.

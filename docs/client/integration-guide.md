@@ -55,6 +55,12 @@ If you use a synchronous HTTP client (e.g. `requests`) to fetch server version, 
     1. Here we pass a callable that returns the result of the API call. Python knows the return type from the function signature…
     2. …so we can safely access attributes without type errors.
 
+Other ways to call the async client from sync code:
+
+- [`asyncio.Runner`](https://docs.python.org/3/library/asyncio-runner.html#asyncio.Runner) runs several calls on one event loop and reuses the session.
+- Top-level `await` where an event loop is already running, e.g. in Jupyter.
+- [`asyncio.run_coroutine_threadsafe`](https://docs.python.org/3/library/asyncio-task.html#asyncio.run_coroutine_threadsafe) submits calls to an event loop running in a background thread.
+
 ## Asynchronous clients
 
 If you use an async HTTP client (`aiohttp` or `httpx`) to talk to the Immich API, you can swap to `AsyncClient`.

@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import rtoml
@@ -57,6 +58,21 @@ class TestConfigSet:
         assert result.exit_code == 0
         config_data = rtoml.load(mock_config_path)
         assert config_data["key"] == "new-value"
+
+    def test_set_through_value(
+        self, runner_without_auth: CliRunner, mock_config_path: Path
+    ):
+        """Test that setting below a non-table prints an error."""
+        mock_config_path.parent.mkdir(parents=True, exist_ok=True)
+        mock_config_path.write_text('key = "value"')
+
+        result = runner_without_auth.invoke(
+            config_commands.app,
+            ["set", "key.sub", "--value", "x"],
+        )
+
+        assert result.exit_code == 1
+        assert "'key' is not a table" in result.stdout
 
 
 class TestConfigGet:
@@ -136,6 +152,50 @@ class TestConfigGet:
         )
 
         assert result.exit_code != 0
+
+    def test_get_without_config_file(
+        self, runner_without_auth: CliRunner, mock_config_path: Path
+    ):
+        """Test that get fails when the config file doesn't exist."""
+        result = runner_without_auth.invoke(config_commands.app, ["get", "key"])
+
+        assert result.exit_code == 1
+        assert "Config file does not exist" in result.stdout
+
+    def test_get_missing_profile(
+        self, runner_without_auth: CliRunner, mock_config_path: Path
+    ):
+        """Test that a missing nested key prints an error instead of a traceback."""
+        mock_config_path.parent.mkdir(parents=True, exist_ok=True)
+        mock_config_path.write_text('[profiles.work]\nbase_url = "x"')
+
+        result = runner_without_auth.invoke(
+            config_commands.app,
+            ["get", "profiles.default"],
+        )
+
+        assert result.exit_code == 1
+        assert result.exception is None or isinstance(result.exception, SystemExit)
+        assert "no 'default' under 'profiles'" in result.stdout
+
+    def test_get_table_as_json(
+        self, runner_without_auth: CliRunner, mock_config_path: Path
+    ):
+        """Test that a table prints as JSON with secrets masked."""
+        mock_config_path.parent.mkdir(parents=True, exist_ok=True)
+        mock_config_path.write_text(
+            '[profiles.work]\nbase_url = "x"\napi_key = "secret-key-123"'
+        )
+
+        result = runner_without_auth.invoke(
+            config_commands.app,
+            ["get", "profiles"],
+        )
+
+        assert result.exit_code == 0
+        assert json.loads(result.stdout) == {
+            "work": {"base_url": "x", "api_key": "sec********123"}
+        }
 
 
 class TestConfigReset:

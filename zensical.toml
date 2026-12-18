@@ -16,7 +16,7 @@ site_name = "immichpy"
 # meaningful description of the site content for use by search engines.
 #
 # Read more: https://zensical.org/docs/setup/basics/#site_description
-site_description = "The stable, typed Python API layer for Immich automation and integrations."
+site_description = "Typed Python client and CLI for the Immich API."
 
 # The site_author attribute. This is used in the HTML head element.
 #
@@ -26,7 +26,7 @@ site_author = "Timon Rieger"
 # The site_url is the canonical URL for your site. When building online
 # documentation you should set this.
 # Read more: https://zensical.org/docs/setup/basics/#site_url
-#site_url = "https://www.example.com/"
+site_url = "https://immichpy.timonrieger.de/"
 
 # The copyright notice appears in the page footer and can contain an HTML
 # fragment.
@@ -115,6 +115,7 @@ features = [
     # will generate an edit button for the page. This works for common
     # repository hosting services.
     # https://zensical.org/docs/setup/repository/#code-actions
+    "content.action.copy",
     "content.action.edit",
 
     # If you have a repository configured and turn on this feature, Zensical
@@ -321,6 +322,18 @@ name = "View on PyPI"
 # - https://lukasgeiter.github.io/mkdocs-awesome-nav/
 # ----------------------------------------------------------------------------
 [project.plugins.awesome-nav]
+
+[project.plugins.meta-descriptions]
+
+[project.plugins.llmstxt.sections]
+Overview = ["overview/*.md"]
+CLI = ["cli/*.md"]
+Client = ["client/getting-started.md", "client/integration-guide.md", "client/response-types.md", "client/exception-handling.md", "client/configuration.md", "client/reference/index.md", "client/reference/api/*.md"]
+
+[project.plugins.redirects.redirect_maps]
+"overview/index.md" = "overview/getting-started.md"
+"cli/index.md" = "cli/getting-started.md"
+"client/index.md" = "client/getting-started.md"
 
 # ----------------------------------------------------------------------------
 # mkdocstrings plugin configuration for autogenerating API reference docs

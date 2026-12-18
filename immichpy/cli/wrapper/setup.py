@@ -2,14 +2,14 @@ import os
 
 import typer
 
+from immichpy.cli.config_file import ConfigFile
 from immichpy.cli.consts import (
-    CONFIG_FILE,
     DEFAULT_PROFILE,
     DEMO_API_URL,
     IMMICH_API_URL,
 )
 from immichpy.cli.runtime import run_command
-from immichpy.cli.utils import load_config, print_, set_path, write_config
+from immichpy.cli.utils import print_
 
 
 def setup(
@@ -49,8 +49,6 @@ def setup(
     ),
 ) -> None:  # pragma: no cover
     """Interactively set up a profile for the CLI to connect to an Immich server."""
-    data = load_config()
-
     if not skip_validation:
         from immichpy import AsyncClient
 
@@ -67,8 +65,8 @@ def setup(
             )
             raise
 
-    set_path(
-        data,
+    config = ConfigFile()
+    config.set(
         f"profiles.{profile}",
         {
             "base_url": base_url,
@@ -77,11 +75,9 @@ def setup(
         },
     )
 
-    write_config(data)
-
     print()
     print_(
-        f"Profile [bold]{profile}[/bold] written to [bold]{CONFIG_FILE}[/bold].",
+        f"Profile [bold]{profile}[/bold] written to [bold]{config.path}[/bold].",
         type="success",
     )
     print_(

@@ -1,4 +1,4 @@
-# Examples
+# CLI Examples
 
 This page contains practical examples of using the immichpy CLI for common tasks.
 

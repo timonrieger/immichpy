@@ -5,8 +5,9 @@ from __future__ import annotations
 import ast
 import inspect
 from collections.abc import Iterator
+from functools import cached_property
 from pathlib import Path
-from typing import Any, get_type_hints
+from typing import Any
 
 import pytest
 from typer.main import get_command
@@ -16,7 +17,12 @@ from immichpy.cli import commands
 from immichpy.cli.main import app
 
 COMMAND_FILES = sorted(Path(next(iter(commands.__path__))).glob("*.py"))
-CLIENT_APIS = get_type_hints(AsyncClient)
+_CLIENT = AsyncClient(base_url="http://localhost:2283/api")
+CLIENT_APIS = {
+    name: type(getattr(_CLIENT, name))
+    for name, attr in vars(AsyncClient).items()
+    if isinstance(attr, cached_property)
+}
 
 
 def _client_calls(path: Path) -> Iterator[tuple[str, str, set[str]]]:
