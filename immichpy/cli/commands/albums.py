@@ -167,6 +167,24 @@ def delete_album(
     print_response(result, ctx=ctx)
 
 
+@app.command(
+    "get-album-contributions", deprecated=False, rich_help_panel="API commands"
+)
+def get_album_contributions(
+    ctx: typer.Context,
+    id: UUID = typer.Argument(..., help=r""""""),
+) -> None:
+    """Retrieve album contributions
+
+    [link=https://api.immich.app/endpoints/albums/getAlbumContributions]Immich API documentation[/link]
+    """
+    kwargs = {}
+    kwargs["id"] = id
+    client: AsyncClient = ctx.obj["client"]
+    result = run_command(client.albums.get_album_contributions, ctx=ctx, **kwargs)
+    print_response(result, ctx=ctx)
+
+
 @app.command("get-album-info", deprecated=False, rich_help_panel="API commands")
 def get_album_info(
     ctx: typer.Context,
