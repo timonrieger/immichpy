@@ -369,6 +369,7 @@ immichpy albums [OPTIONS] COMMAND [ARGS]...
 * `add-users-to-album`: Share album with users
 * `create-album`: Create an album
 * `delete-album`: Delete an album
+* `get-album-contributions`: Retrieve album contributions
 * `get-album-info`: Retrieve an album
 * `get-album-map-markers`: Retrieve album map markers
 * `get-album-statistics`: Retrieve album statistics
@@ -475,6 +476,26 @@ Delete an album
 
 ```console
 immichpy albums delete-album [OPTIONS] {id}
+```
+
+**Arguments**:
+
+* `id`: [required]
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+### `immichpy albums get-album-contributions`
+
+Retrieve album contributions
+
+<a href="https://api.immich.app/endpoints/albums/getAlbumContributions">Immich API documentation</a>
+
+**Usage**:
+
+```console
+immichpy albums get-album-contributions [OPTIONS] {id}
 ```
 
 **Arguments**:

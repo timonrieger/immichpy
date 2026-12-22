@@ -100,6 +100,7 @@ generated/models/admin_config_trash_dto.py
 generated/models/admin_config_upload_dto.py
 generated/models/admin_config_user_dto.py
 generated/models/admin_onboarding_update_dto.py
+generated/models/album_contribution_response_dto.py
 generated/models/album_response_dto.py
 generated/models/album_statistics_response_dto.py
 generated/models/album_user_add_dto.py
