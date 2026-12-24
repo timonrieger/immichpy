@@ -1065,7 +1065,7 @@ class AssetFilesApi:
             _query_params.append(("isTransparent", is_transparent))
 
         if type is not None:
-            _query_params.append(("type", type.value))
+            _query_params.append(("type", type))
 
         # process the header parameters
         # process the form parameters

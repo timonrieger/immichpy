@@ -30,8 +30,8 @@ def project_root() -> Path:
 
 # openapi-generator release plus our open upstream PRs, built from
 # https://github.com/timonrieger/openapi-generator/tree/immichpy/immichpy
-GENERATOR_RELEASE = "immichpy-v7.28.0-2"
-GENERATOR_SHA256 = "aafbff3b0edfea1434fc8a2cfdde1d60e3cb502265efdca251d9615275542d21"
+GENERATOR_RELEASE = "immichpy-v7.29.0-1"
+GENERATOR_SHA256 = "48d45b8f24a9e9a57e796f891f60becea866208822b2c1d024e487da4dda99c4"
 
 
 def generator_jar() -> Path:

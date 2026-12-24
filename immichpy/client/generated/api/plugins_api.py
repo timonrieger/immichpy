@@ -656,10 +656,10 @@ class PluginsApi:
             _query_params.append(("title", title))
 
         if trigger is not None:
-            _query_params.append(("trigger", trigger.value))
+            _query_params.append(("trigger", trigger))
 
         if type is not None:
-            _query_params.append(("type", type.value))
+            _query_params.append(("type", type))
 
         # process the header parameters
         # process the form parameters

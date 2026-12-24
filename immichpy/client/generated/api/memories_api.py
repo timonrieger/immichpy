@@ -1422,7 +1422,7 @@ class MemoriesApi:
             _query_params.append(("isUpcoming", is_upcoming))
 
         if order is not None:
-            _query_params.append(("order", order.value))
+            _query_params.append(("order", order))
 
         if page is not None:
             _query_params.append(("page", page))
@@ -1431,7 +1431,7 @@ class MemoriesApi:
             _query_params.append(("size", size))
 
         if type is not None:
-            _query_params.append(("type", type.value))
+            _query_params.append(("type", type))
 
         # process the header parameters
         # process the form parameters
@@ -2106,7 +2106,7 @@ class MemoriesApi:
             _query_params.append(("isUpcoming", is_upcoming))
 
         if order is not None:
-            _query_params.append(("order", order.value))
+            _query_params.append(("order", order))
 
         if page is not None:
             _query_params.append(("page", page))
@@ -2115,7 +2115,7 @@ class MemoriesApi:
             _query_params.append(("size", size))
 
         if type is not None:
-            _query_params.append(("type", type.value))
+            _query_params.append(("type", type))
 
         # process the header parameters
         # process the form parameters

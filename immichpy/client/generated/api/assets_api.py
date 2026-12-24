@@ -3689,7 +3689,7 @@ class AssetsApi:
             _query_params.append(("isTrashed", is_trashed))
 
         if visibility is not None:
-            _query_params.append(("visibility", visibility.value))
+            _query_params.append(("visibility", visibility))
 
         # process the header parameters
         # process the form parameters
@@ -7260,7 +7260,7 @@ class AssetsApi:
             _query_params.append(("key", key))
 
         if size is not None:
-            _query_params.append(("size", size.value))
+            _query_params.append(("size", size))
 
         if slug is not None:
             _query_params.append(("slug", slug))

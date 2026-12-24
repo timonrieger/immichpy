@@ -2294,13 +2294,13 @@ class PeopleApi:
         # process the path parameters
         # process the query parameters
         if direction is not None:
-            _query_params.append(("direction", direction.value))
+            _query_params.append(("direction", direction))
 
         if person_id is not None:
             _query_params.append(("personId", person_id))
 
         if role is not None:
-            _query_params.append(("role", role.value))
+            _query_params.append(("role", role))
 
         if shared_by_id is not None:
             _query_params.append(("sharedById", shared_by_id))

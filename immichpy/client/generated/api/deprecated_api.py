@@ -2226,7 +2226,7 @@ class DeprecatedApi:
 
         # process the path parameters
         if name is not None:
-            _path_params["name"] = name.value
+            _path_params["name"] = name
         # process the query parameters
         # process the header parameters
         # process the form parameters
@@ -3210,7 +3210,7 @@ class DeprecatedApi:
                 _query_params.append(("trashedBefore", trashed_before))
 
         if type is not None:
-            _query_params.append(("type", type.value))
+            _query_params.append(("type", type))
 
         if updated_after is not None:
             if isinstance(updated_after, datetime):
@@ -3243,7 +3243,7 @@ class DeprecatedApi:
                 _query_params.append(("updatedBefore", updated_before))
 
         if visibility is not None:
-            _query_params.append(("visibility", visibility.value))
+            _query_params.append(("visibility", visibility))
 
         if with_deleted is not None:
             _query_params.append(("withDeleted", with_deleted))

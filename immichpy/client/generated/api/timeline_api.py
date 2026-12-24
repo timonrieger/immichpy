@@ -668,10 +668,10 @@ class TimelineApi:
             _query_params.append(("key", key))
 
         if order is not None:
-            _query_params.append(("order", order.value))
+            _query_params.append(("order", order))
 
         if order_by is not None:
-            _query_params.append(("orderBy", order_by.value))
+            _query_params.append(("orderBy", order_by))
 
         if person_id is not None:
             _query_params.append(("personId", person_id))
@@ -689,7 +689,7 @@ class TimelineApi:
             _query_params.append(("userId", user_id))
 
         if visibility is not None:
-            _query_params.append(("visibility", visibility.value))
+            _query_params.append(("visibility", visibility))
 
         if with_coordinates is not None:
             _query_params.append(("withCoordinates", with_coordinates))
@@ -1325,10 +1325,10 @@ class TimelineApi:
             _query_params.append(("key", key))
 
         if order is not None:
-            _query_params.append(("order", order.value))
+            _query_params.append(("order", order))
 
         if order_by is not None:
-            _query_params.append(("orderBy", order_by.value))
+            _query_params.append(("orderBy", order_by))
 
         if person_id is not None:
             _query_params.append(("personId", person_id))
@@ -1343,7 +1343,7 @@ class TimelineApi:
             _query_params.append(("userId", user_id))
 
         if visibility is not None:
-            _query_params.append(("visibility", visibility.value))
+            _query_params.append(("visibility", visibility))
 
         if with_coordinates is not None:
             _query_params.append(("withCoordinates", with_coordinates))

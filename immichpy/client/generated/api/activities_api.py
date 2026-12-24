@@ -814,10 +814,10 @@ class ActivitiesApi:
             _query_params.append(("assetId", asset_id))
 
         if level is not None:
-            _query_params.append(("level", level.value))
+            _query_params.append(("level", level))
 
         if type is not None:
-            _query_params.append(("type", type.value))
+            _query_params.append(("type", type))
 
         if user_id is not None:
             _query_params.append(("userId", user_id))

@@ -1249,7 +1249,7 @@ class UsersApi:
                 _query_params.append(("to", to))
 
         if type is not None:
-            _query_params.append(("type", type.value))
+            _query_params.append(("type", type))
 
         # process the header parameters
         # process the form parameters

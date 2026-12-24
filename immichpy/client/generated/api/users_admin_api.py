@@ -1100,7 +1100,7 @@ class UsersAdminApi:
                 _query_params.append(("to", to))
 
         if type is not None:
-            _query_params.append(("type", type.value))
+            _query_params.append(("type", type))
 
         # process the header parameters
         # process the form parameters
@@ -1886,7 +1886,7 @@ class UsersAdminApi:
             _query_params.append(("isTrashed", is_trashed))
 
         if visibility is not None:
-            _query_params.append(("visibility", visibility.value))
+            _query_params.append(("visibility", visibility))
 
         # process the header parameters
         # process the form parameters
