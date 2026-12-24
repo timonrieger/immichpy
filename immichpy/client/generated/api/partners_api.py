@@ -504,7 +504,7 @@ class PartnersApi:
         # process the path parameters
         # process the query parameters
         if direction is not None:
-            _query_params.append(("direction", direction.value))
+            _query_params.append(("direction", direction))
 
         # process the header parameters
         # process the form parameters

@@ -775,7 +775,7 @@ class MaintenanceAdminApi:
             _query_params.append(("limit", limit))
 
         if type is not None:
-            _query_params.append(("type", type.value))
+            _query_params.append(("type", type))
 
         # process the header parameters
         # process the form parameters
@@ -1017,7 +1017,7 @@ class MaintenanceAdminApi:
 
         # process the path parameters
         if type is not None:
-            _path_params["type"] = type.value
+            _path_params["type"] = type
         # process the query parameters
         # process the header parameters
         # process the form parameters

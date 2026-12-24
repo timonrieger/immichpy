@@ -1269,10 +1269,10 @@ class NotificationsApi:
             _query_params.append(("id", id))
 
         if level is not None:
-            _query_params.append(("level", level.value))
+            _query_params.append(("level", level))
 
         if type is not None:
-            _query_params.append(("type", type.value))
+            _query_params.append(("type", type))
 
         if unread is not None:
             _query_params.append(("unread", unread))

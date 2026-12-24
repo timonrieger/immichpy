@@ -806,7 +806,7 @@ class NotificationsAdminApi:
 
         # process the path parameters
         if name is not None:
-            _path_params["name"] = name.value
+            _path_params["name"] = name
         # process the query parameters
         # process the header parameters
         # process the form parameters

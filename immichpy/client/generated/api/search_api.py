@@ -854,7 +854,7 @@ class SearchApi:
             _query_params.append(("state", state))
 
         if type is not None:
-            _query_params.append(("type", type.value))
+            _query_params.append(("type", type))
 
         # process the header parameters
         # process the form parameters
@@ -2364,7 +2364,7 @@ class SearchApi:
                 _query_params.append(("trashedBefore", trashed_before))
 
         if type is not None:
-            _query_params.append(("type", type.value))
+            _query_params.append(("type", type))
 
         if updated_after is not None:
             if isinstance(updated_after, datetime):
@@ -2397,7 +2397,7 @@ class SearchApi:
                 _query_params.append(("updatedBefore", updated_before))
 
         if visibility is not None:
-            _query_params.append(("visibility", visibility.value))
+            _query_params.append(("visibility", visibility))
 
         if with_deleted is not None:
             _query_params.append(("withDeleted", with_deleted))

@@ -1314,7 +1314,7 @@ class WorkflowsApi:
             _query_params.append(("limit", limit))
 
         if result is not None:
-            _query_params.append(("result", result.value))
+            _query_params.append(("result", result))
 
         # process the header parameters
         # process the form parameters
@@ -1888,7 +1888,7 @@ class WorkflowsApi:
             _query_params.append(("name", name))
 
         if trigger is not None:
-            _query_params.append(("trigger", trigger.value))
+            _query_params.append(("trigger", trigger))
 
         # process the header parameters
         # process the form parameters
